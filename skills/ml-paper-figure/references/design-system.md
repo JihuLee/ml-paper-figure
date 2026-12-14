@@ -161,7 +161,7 @@ per figure is the sweet spot.
 | attention / affinity / similarity | attention-matrix thumbnail |
 | uncertainty, saliency, confidence map | heatmap thumbnail; distribution → bell glyph |
 | segmentation / dense prediction | segmentation-map thumbnail |
-| add / multiply / concatenate | vector operator circles ⊕ ⊗ ∥ (never Unicode glyphs) |
+| add / multiply / element-wise product / concatenate | vector operator circles ⊕ ⊗ ⊙ ∥, matching the paper's symbol (never Unicode glyphs) |
 | loss / objective | pill (`rx` = h/2) in the `loss` palette, label `ℒ_name` |
 | text prompt | `data` chip with the prompt in quotes |
 
