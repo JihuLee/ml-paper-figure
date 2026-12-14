@@ -44,13 +44,14 @@
       <path d="M10 0V40M20 0V40M30 0V40M0 10H40M0 20H40M0 30H40" stroke="#FFFFFF" stroke-width="1.2"/>
     </g>
     <g id="thumb-seg">
-      <rect width="40" height="40" rx="3" fill="#B7D3EE"/>
-      <path d="M0 30L11 18L19 26L26 20L40 31V37Q40 40 37 40H3Q0 40 0 37Z" fill="#A8D5BF"/>
-      <path d="M0 35L9 29L18 34L27 28L40 36V37Q40 40 37 40H3Q0 40 0 37Z" fill="#E8D99A"/>
-      <circle cx="29" cy="11" r="4.5" fill="#F2B98A"/>
+      <rect width="40" height="40" rx="3" fill="#9DC3E6"/>
+      <path d="M0 30L11 18L19 26L26 20L40 31V37Q40 40 37 40H3Q0 40 0 37Z" fill="#6FB394"/>
+      <path d="M0 35L9 29L18 34L27 28L40 36V37Q40 40 37 40H3Q0 40 0 37Z" fill="#E3C36A"/>
+      <path d="M0 30L11 18L19 26L26 20L40 31M0 35L9 29L18 34L27 28L40 36" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
       <rect width="40" height="40" rx="3" fill="none" stroke="#A3AEBD" stroke-width="1"/>
     </g>
     <g id="thumb-noise">
+      <rect x="-1.5" y="-1.5" width="39" height="39" rx="3" fill="#FFFFFF"/>
       <path fill="#4B5563" fill-opacity="0.17" d="M24.53 0h5.33v5.33h-5.33zM0 12.27h5.33v5.33h-5.33zM24.53 12.27h5.33v5.33h-5.33zM30.67 12.27h5.33v5.33h-5.33zM0 18.4h5.33v5.33h-5.33z"/>
       <path fill="#4B5563" fill-opacity="0.33" d="M0 0h5.33v5.33h-5.33zM12.27 0h5.33v5.33h-5.33zM18.4 0h5.33v5.33h-5.33zM30.67 0h5.33v5.33h-5.33zM6.13 18.4h5.33v5.33h-5.33zM30.67 18.4h5.33v5.33h-5.33zM12.27 24.53h5.33v5.33h-5.33zM0 30.67h5.33v5.33h-5.33zM6.13 30.67h5.33v5.33h-5.33zM12.27 30.67h5.33v5.33h-5.33z"/>
       <path fill="#4B5563" fill-opacity="0.50" d="M18.4 6.13h5.33v5.33h-5.33zM30.67 6.13h5.33v5.33h-5.33zM12.27 18.4h5.33v5.33h-5.33zM18.4 18.4h5.33v5.33h-5.33zM0 24.53h5.33v5.33h-5.33zM18.4 30.67h5.33v5.33h-5.33zM30.67 30.67h5.33v5.33h-5.33z"/>
@@ -59,11 +60,12 @@
       <rect x="-1.5" y="-1.5" width="39" height="39" rx="3" fill="none" stroke="#A3AEBD" stroke-width="1"/>
     </g>
     <g id="thumb-heat">
-      <path fill="#D9772F" fill-opacity="0.17" d="M0 0h5.33v5.33h-5.33zM0 6.13h5.33v5.33h-5.33zM0 12.27h5.33v5.33h-5.33zM0 18.4h5.33v5.33h-5.33zM0 24.53h5.33v5.33h-5.33zM0 30.67h5.33v5.33h-5.33zM6.13 30.67h5.33v5.33h-5.33z"/>
-      <path fill="#D9772F" fill-opacity="0.33" d="M6.13 0h5.33v5.33h-5.33zM6.13 6.13h5.33v5.33h-5.33zM6.13 12.27h5.33v5.33h-5.33zM6.13 18.4h5.33v5.33h-5.33zM6.13 24.53h5.33v5.33h-5.33zM12.27 30.67h5.33v5.33h-5.33z"/>
-      <path fill="#D9772F" fill-opacity="0.50" d="M12.27 0h5.33v5.33h-5.33zM30.67 0h5.33v5.33h-5.33zM12.27 24.53h5.33v5.33h-5.33zM18.4 30.67h5.33v5.33h-5.33zM24.53 30.67h5.33v5.33h-5.33zM30.67 30.67h5.33v5.33h-5.33z"/>
-      <path fill="#D9772F" fill-opacity="0.67" d="M18.4 0h5.33v5.33h-5.33zM24.53 0h5.33v5.33h-5.33zM12.27 6.13h5.33v5.33h-5.33zM30.67 6.13h5.33v5.33h-5.33zM12.27 12.27h5.33v5.33h-5.33zM30.67 12.27h5.33v5.33h-5.33zM12.27 18.4h5.33v5.33h-5.33zM30.67 18.4h5.33v5.33h-5.33zM18.4 24.53h5.33v5.33h-5.33zM24.53 24.53h5.33v5.33h-5.33zM30.67 24.53h5.33v5.33h-5.33z"/>
-      <path fill="#D9772F" fill-opacity="0.83" d="M18.4 6.13h5.33v5.33h-5.33zM24.53 6.13h5.33v5.33h-5.33zM18.4 12.27h5.33v5.33h-5.33zM24.53 12.27h5.33v5.33h-5.33zM18.4 18.4h5.33v5.33h-5.33zM24.53 18.4h5.33v5.33h-5.33z"/>
+      <rect x="-1.5" y="-1.5" width="39" height="39" rx="3" fill="#FFFFFF"/>
+      <path fill="#D9772F" fill-opacity="0.15" d="M0 0h5.33v5.33h-5.33zM0 6.13h5.33v5.33h-5.33zM0 12.27h5.33v5.33h-5.33zM0 18.4h5.33v5.33h-5.33zM0 24.53h5.33v5.33h-5.33zM0 30.67h5.33v5.33h-5.33zM6.13 30.67h5.33v5.33h-5.33z"/>
+      <path fill="#D9772F" fill-opacity="0.35" d="M6.13 0h5.33v5.33h-5.33zM6.13 6.13h5.33v5.33h-5.33zM6.13 12.27h5.33v5.33h-5.33zM6.13 18.4h5.33v5.33h-5.33zM6.13 24.53h5.33v5.33h-5.33zM12.27 30.67h5.33v5.33h-5.33z"/>
+      <path fill="#D9772F" fill-opacity="0.55" d="M12.27 0h5.33v5.33h-5.33zM30.67 0h5.33v5.33h-5.33zM12.27 24.53h5.33v5.33h-5.33zM18.4 30.67h5.33v5.33h-5.33zM24.53 30.67h5.33v5.33h-5.33zM30.67 30.67h5.33v5.33h-5.33z"/>
+      <path fill="#D9772F" fill-opacity="0.75" d="M18.4 0h5.33v5.33h-5.33zM24.53 0h5.33v5.33h-5.33zM12.27 6.13h5.33v5.33h-5.33zM30.67 6.13h5.33v5.33h-5.33zM12.27 12.27h5.33v5.33h-5.33zM30.67 12.27h5.33v5.33h-5.33zM12.27 18.4h5.33v5.33h-5.33zM30.67 18.4h5.33v5.33h-5.33zM18.4 24.53h5.33v5.33h-5.33zM24.53 24.53h5.33v5.33h-5.33zM30.67 24.53h5.33v5.33h-5.33z"/>
+      <path fill="#D9772F" fill-opacity="0.95" d="M18.4 6.13h5.33v5.33h-5.33zM24.53 6.13h5.33v5.33h-5.33zM18.4 12.27h5.33v5.33h-5.33zM24.53 12.27h5.33v5.33h-5.33zM18.4 18.4h5.33v5.33h-5.33zM24.53 18.4h5.33v5.33h-5.33z"/>
       <rect x="-1.5" y="-1.5" width="39" height="39" rx="3" fill="none" stroke="#A3AEBD" stroke-width="1"/>
     </g>
     <g id="thumb-attn">
