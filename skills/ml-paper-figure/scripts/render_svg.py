@@ -136,6 +136,32 @@ def r1(v):
 # ----------------------------------------------------------------------------- static lint
 
 
+def _style_of(el):
+    st = {k.strip().lower(): v.strip() for k, v in (p.split(":", 1) for p in (el.get("style") or "").split(";") if ":" in p)}
+    for k in ("baseline-shift", "font-style", "font-size", "font-family"):
+        if el.get(k) is not None and k not in st:
+            st[k] = el.get(k)
+    return st
+
+
+def fake_math_reason(text_el):
+    """Why a <text> looks like hand-made math (italic letter tspans, shifted sub/superscripts), or None."""
+    for t in text_el.iter():
+        if not isinstance(t.tag, str) or local(t.tag) != "tspan":
+            continue
+        st = _style_of(t)
+        word = "".join(t.itertext()).strip()
+        if st.get("baseline-shift") and st["baseline-shift"] not in ("0", "baseline"):
+            return f"draws a sub/superscript with baseline-shift ({word!r})"
+        if t.get("dy") and t.get("x") is None and re.search(r"[1-9]", t.get("dy")) and st.get("font-size"):
+            return f"draws a sub/superscript with a smaller, dy-shifted <tspan> ({word!r})"
+        if st.get("font-style") == "italic" and 0 < len(word) <= 2 and word.isalpha():
+            return f"sets the symbol {word!r} as an italic <tspan>"
+        if "t-math" in (t.get("class") or "").split():
+            return "uses the old .t-math italic class"
+    return None
+
+
 def static_lint(svg_path: Path):
     text = svg_path.read_text(encoding="utf-8")
     issues, meta = [], {"text": text}
@@ -209,6 +235,11 @@ def static_lint(svg_path: Path):
             content = "".join(el.itertext())
             if EMOJI_RE.search(content):
                 issues.append(issue("warn", "emoji", f"text {content.strip()[:40]!r} contains emoji/dingbat glyphs; they render as bitmaps or tofu in PDF. Use the vector badges from svg-primitives.md"))
+            if el.get("data-tex") != "src" and not tex_math.has_math(content):
+                fake = fake_math_reason(el)
+                if fake:
+                    issues.append(issue("warn", "fake-math", f"text {content.strip()[:40]!r} {fake}; write the math as $...$ "
+                                        "so LaTeX sets it in the paper's math font with real script sizes"))
             if el.get("data-tex") != "src" and tex_math.has_math(content):
                 issues.append(issue("error", "math-untypeset", f"text {content.strip()[:50]!r} has $...$ math that was not typeset "
                                     "(see the 'math' note); never fake it with italic tspans"))
@@ -581,16 +612,37 @@ JS_ANALYZE = r"""async (opt) => {
     if (!byBox.has(T.container)) byBox.set(T.container, []);
     byBox.get(T.container).push(T);
   }
+  const ignoredBoxes = [];
+  for (const el of svg.querySelectorAll('[data-lint="ignore"]')) {
+    if (el.closest('defs, marker, symbol')) continue;
+    let bb; try { bb = el.getBBox(); } catch (e) { continue; }
+    const m = matOf(el); if (!m || !(bb.width > 0 || bb.height > 0)) continue;
+    ignoredBoxes.push(bboxPts(corners(bb).map(([x, y]) => tp(m, x, y))));
+  }
+  const wordsOf = T => (T.math ? 1 : (T.el.textContent || '').trim().split(/\s+/).filter(Boolean).length);
+  const textOf = T => (T.math ? '$' + (T.el.dataset.tex || '') + '$' : (T.el.textContent || '').replace(/\s+/g, ' ').trim());
   for (const [C, Ts] of byBox) {
     if (C.el.closest('.legend')) continue;
-    const holdsMore = shapes.some(S => S !== C && !S.bg && S.area < C.area * 0.95 && !S.el.closest('.badge')
-      && inBox(C.box, (S.box.x0 + S.box.x1) / 2, (S.box.y0 + S.box.y1) / 2));
+    const centreIn = b => inBox(C.box, (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2);
+    const holdsMore = shapes.some(S => S !== C && !S.bg && S.area < C.area * 0.95 && !S.el.closest('.badge') && centreIn(S.box))
+      || ignoredBoxes.some(b => area(b) < C.area * 0.95 && centreIn(b));
     if (holdsMore) continue;   // a card, or a box that already shows something besides its label
-    const txt = Ts.map(T => T.math ? '$' + (T.el.dataset.tex || '') + '$' : (T.el.textContent || '').replace(/\s+/g, ' ').trim()).join(' ').trim();
-    const words = Ts.reduce((n, T) => n + (T.math ? 1 : (T.el.textContent || '').trim().split(/\s+/).filter(Boolean).length), 0);
-    const lines = new Set(Ts.map(T => T.line || T.el)).size;
-    if (words > opt.maxLabelWords || lines > opt.maxLabelLines)
-      add('warn', 'verbose-label', `${C.name} holds ${words} words on ${lines} lines ("${short(txt)}"); a box label is a name (<= 3 words, <= 2 lines). Show the content as a picture or move the explanation to the caption`, C.box);
+    const txt = Ts.map(textOf).join(' ').trim();
+    // label blocks: lines stacked in one column belong together; side-by-side captions are separate labels
+    const units = [];
+    for (const T of Ts) { const u = units.find(v => v.key === (T.line || T.el)); if (u) { u.box = union(u.box, T.box); u.words += wordsOf(T); u.fs = Math.max(u.fs, T.fs); u.ts.push(T); } else units.push({ key: T.line || T.el, box: T.box, words: wordsOf(T), fs: T.fs, ts: [T] }); }
+    const parent = units.map((_, i) => i), find = i => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+    for (let i = 0; i < units.length; i++) for (let j = i + 1; j < units.length; j++) {
+      const a = units[i].box, b = units[j].box;
+      const xo = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), gap = Math.max(a.y0, b.y0) - Math.min(a.y1, b.y1);
+      if (xo > 0 && gap < 1.2 * Math.max(units[i].fs, units[j].fs)) parent[find(i)] = find(j);
+    }
+    const blocks = new Map();
+    for (let i = 0; i < units.length; i++) { const r = find(i), b = blocks.get(r) || { words: 0, lines: 0, box: units[i].box, text: [] };
+      b.words += units[i].words; b.lines += 1; b.box = union(b.box, units[i].box); b.text.push(units[i].ts.map(textOf).join(' ')); blocks.set(r, b); }
+    const worst = [...blocks.values()].sort((p, q) => q.words - p.words)[0];
+    if (worst && (worst.words > opt.maxLabelWords || worst.lines > opt.maxLabelLines))
+      add('warn', 'verbose-label', `${C.name} holds a label of ${worst.words} words on ${worst.lines} lines ("${short(worst.text.join(' '))}"); a box label is a name (<= 3 words, <= 2 lines). Show the content as a picture or move the explanation to the caption`, worst.box);
     else if (C.tag === 'rect' && COMPONENT.test(txt))
       add('warn', 'plain-component', `${C.name} "${short(txt)}" is drawn as a plain text box; use the conventional shape for this component (design-system.md §6: layer stack for a pretrained model, small trapezoid with its function for a head, segmented bar for a feature vector)`, C.box);
   }
@@ -637,14 +689,27 @@ JS_ANALYZE = r"""async (opt) => {
     }
   }
 
-  // ---- arrowheads must land on a border
+  // ---- arrowheads must land on a border (filled shapes, and outline-only frames such as dashed group boxes)
+  const outlines = [];
+  for (const el of svg.querySelectorAll('rect, circle, ellipse, polygon, path')) {
+    if (!shown(el)) continue;
+    const cs = getComputedStyle(el);
+    if (isEdgeEl(el, cs) || paintOn(cs.fill) || !paintOn(cs.stroke)) continue;
+    if (el.tagName.toLowerCase() === 'path' && !/z\s*$/i.test((el.getAttribute('d') || '').trim())) continue;
+    let bb; try { bb = el.getBBox(); } catch (e) { continue; }
+    const m = matOf(el); if (!m || !(bb.width > 0 && bb.height > 0)) continue;
+    const box = bboxPts(corners(bb).map(([x, y]) => tp(m, x, y)));
+    const sw = (parseFloat(cs.strokeWidth) || 0) * scaleOf(m);
+    outlines.push({ el, tag: el.tagName.toLowerCase(), geom: true, box, vis: grow(box, sw / 2), m, inv: m.inverse(), area: area(box), name: label(el), bg: area(box) >= 0.9 * VW * VH });
+  }
+  const tipTargets = shapes.concat(outlines);
   for (const E of edges) {
     if (!E.mEnd) continue;
     const n = E.pts.length; const [ex, ey] = E.end; let k = n - 2;
     while (k > 0 && near(E.pts[k], E.end, 1.5)) k--;
     let dx = ex - E.pts[k][0], dy = ey - E.pts[k][1]; const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
     const lo = -3, hi = opt.tipOffset + 6; let best = null;
-    for (const S of shapes) {
+    for (const S of tipTargets) {
       if (S.bg || !inBox(grow(S.vis, hi + 2), ex, ey)) continue;
       let prev = inside(S, ex + dx * lo, ey + dy * lo);
       for (let s = lo + 0.5; s <= hi + 1e-9; s += 0.5) { const cur = inside(S, ex + dx * s, ey + dy * s);
@@ -1638,6 +1703,7 @@ def typeset_math(svg_path, svg_text, target_pt, VW, VH, chromium, chromium_path,
         anchor = (r.get("anchor") or ad.get("text-anchor") or "start").strip()
         cx = x - {"middle": total / 2, "end": total}.get(anchor, 0.0)
         sc, _ = tex_math.effective_sizes(pt, preamble)
+        tex_sizes = comp.get("sizes") or []
         keep = [(k, v) for k, v in pairs if k not in ("id", "x", "y", "dx", "dy", "text-anchor", "transform", "textLength", "lengthAdjust")]
         style = re.sub(r"text-anchor\s*:[^;]*;?", "", dict(keep).get("style", "")).strip().rstrip(";")
         keep = [(k, v) for k, v in keep if k != "style"] + [("style", (style + ";" if style else "") + "text-anchor:start")]
@@ -1649,6 +1715,8 @@ def typeset_math(svg_path, svg_text, target_pt, VW, VH, chromium, chromium_path,
                 cx += pc[2]
             else:
                 _, t, j, wdu, htu, dpu = pc
+                if tex_sizes:   # the script size LaTeX actually set, not the table value
+                    sc = tex_sizes[j][1]
                 parts.append(
                     f'<g class="tex-math" data-tex="{html.escape(t, quote=True)}" data-pt="{pt:g}" data-script-pt="{sc:g}" '
                     f'data-size="{r["fs"]:g}" data-script-size="{sc * 72 / 72.27 * k_u:.4f}" data-x="{cx:.3f}" data-y="{y:g}" '
@@ -1989,6 +2057,11 @@ def main(argv=None):
                     outline_pdf_text(written["pdf"], chromium[0], a.chromium_path, tool)
                     pdf_info["text"] = (f"outlined with {tool} (vector glyphs, no fonts)"
                                         + (" - replaced Type 3 fonts" if has_t3 else ""))
+                    if has_t3:
+                        t3 = sorted({re.sub(r"^[A-Z]{6}\+", "", n) for n, t in types if "Type 3" in t})
+                        notes.append(f"fonts: only CFF (.otf) versions of {', '.join(t3)} were found, which Chromium embeds "
+                                     "as Type 3, so the text was outlined. To keep it as text, pass --font-dir with "
+                                     "TrueType (.ttf) copies (svg-primitives.md §9)")
                 except Exception as e:
                     why = f"outlining with {tool} failed: {str(e).splitlines()[-1][:200]}"
             else:

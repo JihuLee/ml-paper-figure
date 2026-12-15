@@ -110,6 +110,8 @@ python3 scripts/svg_geom.py elbow 382,140 412,100 --mode hvh --mid 390 --arrow -
 
 ## Status
 
+Run the regression tests with `python3 -m unittest discover -s tests` (the LaTeX ones are skipped without TeX).
+
 Tested: the Chromium path (Node and Python Playwright) for exact lint, rendering, debug overlays and vector PDF;
 approximate lint without a browser (`--no-browser`); Type 3 outlining with pdftocairo; `--font-dir` (TrueType fonts
 replace CFF fonts of the same family); the `glyph-fallback`, `verbose-label` and `plain-component` lints; `$…$` math
