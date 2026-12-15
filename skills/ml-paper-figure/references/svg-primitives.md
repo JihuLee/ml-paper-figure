@@ -136,7 +136,9 @@ Rules:
 - **Fonts and notation**: render with `--paper path/to/main.tex`. The script reads the preamble, the `\input` macro
   files and local `.sty`/`.cls` files, picks the math setup (Computer Modern unless the paper loads e.g.
   `newtxmath`/`mathptmx`; `\usepackage{times}` changes only the text font, so CVPR math stays Computer Modern),
-  copies math packages such as `amsmath`, `bm`, and every `\newcommand`/`\DeclareMathOperator`. If the paper writes
+  copies math packages such as `amsmath`, `bm`, and every `\newcommand`/`\DeclareMathOperator` from the main `.tex`
+  and its `\input` files (style files are read only to detect the math setup; their internals are not notation).
+  Snippets are set at the printed size, and the report gives the script size LaTeX actually used. If the paper writes
   `\lambda_{KL}`, write `$\lambda_{KL}$`, not `$\lambda_{\mathrm{KL}}$`. The setup is stored in `<metadata id="tex-setup">`, so later
   runs reuse it. Override with `--math cm|newtx|mathptmx|newpx|...` or verbatim LaTeX; `python3 scripts/tex_math.py
   --paper main.tex --show` prints the preamble.

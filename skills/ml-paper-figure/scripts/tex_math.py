@@ -295,7 +295,8 @@ def paper_preamble(paper=None, math=None, macros=True):
     Returns (preamble, info).
     """
     info = {"paper": str(paper) if paper else None, "sources": [], "math": None, "macros": 0, "packages": []}
-    texts = []
+    texts = []          # everything read: preamble, \input files, local .sty/.cls (package detection)
+    macro_texts = []    # only the paper's own .tex sources: a style file's internals are not figure notation
     if paper:
         p = Path(paper).resolve()
         if not p.exists():
@@ -304,6 +305,7 @@ def paper_preamble(paper=None, math=None, macros=True):
         cut = main.find(r"\begin{document}")
         pre = main[:cut] if cut >= 0 else main
         texts.append(pre)
+        macro_texts.append(pre)
         info["sources"].append(p.name)
         seen = {p}
         queue = [(p.parent, pre)]
@@ -324,6 +326,8 @@ def paper_preamble(paper=None, math=None, macros=True):
                         seen.add(q)
                         t = _strip_comments(_read(q))
                         texts.append(t)
+                        if q.suffix.lower() not in (".sty", ".cls"):
+                            macro_texts.append(t)
                         info["sources"].append(q.name)
                         queue.append((q.parent, t))
                         break
@@ -366,9 +370,13 @@ def paper_preamble(paper=None, math=None, macros=True):
     if math_line:
         lines.append(math_line)
     info["packages"] = helpers
-    if macros and alltext:
-        defs = [_safe_definition(d) for d in _extract_definitions(alltext)]
-        lines += defs
+    if macros and macro_texts:
+        defs = [_safe_definition(d) for d in _extract_definitions("\n".join(macro_texts))]
+        at = [d for d in defs if "@" in d]
+        plain = [d for d in defs if "@" not in d]
+        lines += plain
+        if at:   # internal (@) names in the paper's own files, e.g. after \makeatletter there
+            lines += [r"\makeatletter"] + at + [r"\makeatother"]
         info["macros"] = len(defs)
     return "\n".join(lines), info
 
@@ -384,16 +392,30 @@ def math_sizes(pt):
     return (max(MIN_SCRIPT_PT, round(0.7 * pt, 2)), max(MIN_SCRIPT_PT, round(0.5 * pt, 2)))
 
 
+def size_str(pt):
+    """Canonical font-size string used for both \\DeclareMathSizes and \\fontsize.
+
+    LaTeX looks math sizes up by the exact size string (\\S@<size>), so the two must match: a declaration for
+    6.55 does not apply to \\fontsize{6.552}, which then falls back to 0.7 x size scripts. Sizes within 0.005pt of
+    a size LaTeX declares itself snap to it; others are rounded to 3 decimals (how TeX prints a size in pt).
+    """
+    for k in LATEX_MATH_SIZES:
+        if abs(k - pt) < 0.005:
+            return _fmt(k)
+    return _fmt(round(pt, 3))
+
+
 def _declared_sizes(preamble):
     out = {}
     for m in re.finditer(r"\\DeclareMathSizes\s*\{([\d.]+)\}\s*\{([\d.]+)\}\s*\{([\d.]+)\}\s*\{([\d.]+)\}", preamble):
-        out[round(float(m.group(1)), 2)] = (float(m.group(3)), float(m.group(4)))
+        out[_fmt(float(m.group(1)))] = (float(m.group(3)), float(m.group(4)))
     return out
 
 
 def effective_sizes(pt, preamble):
+    """(script, scriptscript) for text size pt: a declaration with the same size string, else LaTeX's sizes."""
     d = _declared_sizes(preamble)
-    return d.get(round(pt, 2)) or math_sizes(pt)
+    return d.get(size_str(pt)) or math_sizes(float(size_str(pt)))
 
 
 # ----------------------------------------------------------------------------- compile
@@ -405,17 +427,18 @@ def _fmt(v):
 
 def build_document(snippets, preamble):
     r"""One page per snippet, cropped to its TeX box; \typeout logs the box metrics."""
-    sizes = sorted({round(s["pt"], 2) for s in snippets})
+    sizes = sorted({size_str(s["pt"]) for s in snippets}, key=float)
     declared = _declared_sizes(preamble)
+    standard = {_fmt(k) for k in LATEX_MATH_SIZES}
     decl = []
-    for pt in sizes:
-        if pt not in declared and not any(abs(k - pt) < 0.005 for k in LATEX_MATH_SIZES):
-            sc, ssc = math_sizes(pt)
-            decl.append(f"\\DeclareMathSizes{{{_fmt(pt)}}}{{{_fmt(pt)}}}{{{_fmt(sc)}}}{{{_fmt(ssc)}}}")
+    for key in sizes:
+        if key not in declared and key not in standard:
+            sc, ssc = math_sizes(float(key))
+            decl.append(f"\\DeclareMathSizes{{{key}}}{{{key}}}{{{_fmt(sc)}}}{{{_fmt(ssc)}}}")
     body = []
     for s in snippets:
         col = s.get("color") or "000000"
-        body.append(f"\\tmsnip{{{_fmt(s['pt'])}}}{{{col}}}{{{s['tex']}}}")
+        body.append(f"\\tmsnip{{{size_str(s['pt'])}}}{{{col}}}{{{s['tex']}}}")
     return "\n".join([
         r"\RequirePackage{fix-cm}",
         r"\documentclass{article}",
@@ -425,7 +448,8 @@ def build_document(snippets, preamble):
         r"\pagestyle{empty}",
         r"\newbox\tmbox",
         r"\makeatletter",
-        r"\newcommand\tmsnip[3]{\setbox\tmbox\hbox{\fontsize{#1}{#1}\selectfont\color[HTML]{#2}$#3$}%",
+        r"\newcommand\tmsnip[3]{\setbox\tmbox\hbox{\fontsize{#1}{#1}\selectfont"
+        r"\typeout{TMSIZE:\f@size,\sf@size,\ssf@size}\color[HTML]{#2}$#3$}%",
         r"  \typeout{TMBOX:\the\wd\tmbox,\the\ht\tmbox,\the\dp\tmbox}%",
         r"  \ifdim\wd\tmbox<0.01pt \setbox\tmbox\hbox to 0.01pt{\hss}\fi",
         r"  \pdfpagewidth=\wd\tmbox \pdfpageheight=\dimexpr\ht\tmbox+\dp\tmbox+0.01pt\relax",
@@ -497,6 +521,10 @@ def compile_snippets(snippets, preamble, workdir=None, svg=True, pdf=True):
     if len(mets) != len(snippets):
         raise TexError(f"expected {len(snippets)} boxes, LaTeX reported {len(mets)}")
     res["metrics"] = mets
+    # the text / script / scriptscript sizes LaTeX actually used (TeX pt), one triple per snippet
+    sizes = [tuple(float(v) for v in m.groups())
+             for m in re.finditer(r"TMSIZE:([\d.]+),([\d.]+),([\d.]+)", log or "")]
+    res["sizes"] = sizes if len(sizes) == len(snippets) else []
     if svg:
         n = len(snippets)
         width = len(str(n))
@@ -651,8 +679,13 @@ def main(argv=None):
     if a.test:
         r = compile_snippets([{"tex": a.test, "pt": a.pt, "color": "000000"}], pre)
         wd, ht, dp = r["metrics"][0]
-        sc, ssc = effective_sizes(a.pt, pre)
-        print(f"box {wd:.3f} x {ht:.3f} + {dp:.3f} bp; script {sc}pt, scriptscript {ssc}pt; files in {r['dir']}")
+        if r.get("sizes"):
+            fs, sc, ssc = r["sizes"][0]
+            src = f"set by LaTeX at {fs:g}pt"
+        else:
+            sc, ssc = effective_sizes(a.pt, pre)
+            src = "from the size table"
+        print(f"box {wd:.3f} x {ht:.3f} + {dp:.3f} bp; script {sc:g}pt, scriptscript {ssc:g}pt ({src}); files in {r['dir']}")
         if r.get("pdf"):
             print("fonts:", ", ".join(f"{n} ({t})" for n, t in pdf_fonts(r["pdf"])) if tex_env()["pymupdf"] else "-")
     return 0

@@ -76,7 +76,7 @@ Read `references/svg-primitives.md`, then write `<name>.svg`:
 - Draw order: background → cards → edges → modules → labels → badges → legend. Edges sit under modules so their ends tuck under borders.
 - Give modules ids (`id="enc"`), connectors `class="edge"` and `fill="none"`, and mini visuals `data-lint="ignore"`. Lint messages then name elements you can find.
 - Compute coordinates with the formulas or `svg_geom.py`, not by eye. Text centre baseline is `cy + 0.35 × font-size`. Paths end **2u before** the target border, since the standard arrowhead tip overshoots by 2u.
-- **Math is LaTeX**: write symbols between `$…$` inside a `<text>` (`weights $w_{ij}$`, `$\mathcal{L}_{\text{KL}}$`) in the paper's notation. The render script typesets them in the paper's math font and macros (`--paper main.tex`) and writes the result into the SVG. Edit only the source `<text>`; never fake math with italic serif text or `<tspan dy>` subscripts (svg-primitives.md §2).
+- **Math is LaTeX**: write symbols between `$…$` inside a `<text>` (`weights $w_{ij}$`, `$\mathcal{L}_{\text{KL}}$`) in the paper's notation. The render script typesets them in the paper's math font and macros (`--paper main.tex`) and writes the result into the SVG. Edit only the source `<text>`; never fake math with italic serif text or `<tspan dy>` subscripts (svg-primitives.md §2); the lint flags those as `fake-math`.
 
 ## Phase 3: Render & critique (loop, max 3 rounds)
 
