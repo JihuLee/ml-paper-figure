@@ -215,7 +215,8 @@ when the last run is too short for an arrowhead.
 ### 4.2 Ports, fan-out, junctions
 
 - Ports are side midpoints: right `(x+w, y+h/2)`, left `(x, y+h/2)`, top `(x+w/2, y)`, bottom `(x+w/2, y+h)`. For two edges on one side use `h/3` and `2h/3`.
-- Fan-out from one port: separate paths that share the start point and split after a ≥ 8u common stub. The lint does not flag a shared start. Add a junction dot where a trunk splits: `<circle cx= cy= r="2.2" fill="<ink>"/>`.
+- Fan-out from one port: separate paths that share the start point and split after a ≥ 8u common stub. The lint does not flag a shared start. Add a junction dot where a trunk splits: `<circle cx= cy= r="2.2" fill="<ink>"/>`, and start the second branch at the dot.
+- Arrows that end on a group of small items (patches, tokens, table cells) need a filled frame behind the items, outside any `data-lint="ignore"` group; otherwise the lint reports `arrow-tip-gap`.
 - Fan-in: separate paths into distinct ports, or merge onto an operator circle (§5.5).
 - Skip/residual connections arc over the spine: VHV upward with m = card.y + 48 or so, clear of titles.
 
@@ -479,7 +480,7 @@ Chromium, librsvg, cairosvg, resvg and Inkscape agree on:
 - `<use xlink:href="#g-id">` pointing at a `<g>` in `<defs>` (avoid `<symbol>` sizing), with `xmlns:xlink` declared on the root;
 - `<marker markerUnits="userSpaceOnUse" orient="auto">`, one marker per colour.
 
-Avoid these, which the lint warns about: `filter` (drop shadows rasterise in PDF), `mix-blend-mode`, `dominant-baseline`,
+Avoid `opacity` on a `<g>` (it rasterises in the PDF; use `fill-opacity` or pre-blended colours). Also avoid these, which the lint warns about: `filter` (drop shadows rasterise in PDF), `mix-blend-mode`, `dominant-baseline`,
 `alignment-baseline`, `textLength`, `context-stroke`, `orient="auto-start-reverse"`, CSS `var(--x)`, `<foreignObject>`,
 `@import`/`@font-face`, external `href`s, emoji. Use `clip-path` only when unavoidable.
 

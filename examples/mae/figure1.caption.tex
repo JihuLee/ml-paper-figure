@@ -1,0 +1,7 @@
+\textbf{MAE runs its encoder on only the visible patches of an image and leaves the missing ones to a lightweight decoder.}
+(a) An image is divided into patches, and a random 75\% of them are removed. The encoder receives only the visible
+patches (orange), without mask tokens. Mask tokens, all copies of one shared, learned vector, are added after the encoder,
+one at the position of each missing patch. From this full set, the decoder predicts the pixel values of the patches. The
+loss is the mean squared error (MSE) to the original pixels, computed only on the masked patches; faded patches do not count.
+(b) After pre-training, the decoder is discarded, and the encoder is applied to full, uncorrupted images for recognition
+tasks. The pictures are illustrative: a prediction is plausible, not exact, so the unseen sun is missing from it. Positional embeddings are not drawn.

@@ -1,0 +1,5 @@
+\textbf{SWE-bench turns pull requests into tasks and scores a model's patch by running the repository's tests.}
+(a)~Merged pull requests (PRs) that pass both filters become task instances. Orange marks the PR that is followed; dashed tiles are PRs that a filter drops.
+(b)~The model is given the issue and the codebase as it was before the PR; the PR's code change and tests stay hidden. With the PR's tests added to that codebase, the test files are run before and after the code change, which serves as the reference solution. This run decides the second filter and tells \emph{fail-to-pass} tests (orange rows) from \emph{pass-to-pass} tests.
+(c)~The model's patch is applied instead of the code change, and the same tests are run. The task is resolved only if the patch applies and all tests of both kinds pass. Patch~A is resolved; Patch~B fixes the issue but breaks a test that passed before, so it is not.
+The issue, tests, patches and tile counts are invented for illustration.

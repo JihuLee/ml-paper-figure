@@ -100,6 +100,7 @@ Text colours: primary `#1F2933` (module names, titles), secondary `#4B5563` (sub
 Rules:
 - **One accent.** The proposed orange appears only on the contribution (and the trainable flame badge).
 - **Arrow colour means the kind of flow, not the module it leaves.** All forward arrows use the `data` ink; only the arrows that the contribution adds may use the `proposed` ink (put "added by ours" in the legend if they mix with ordinary ones). Loss and supervision paths use the `loss` ink, conditioning the `aux` ink. Readers look for a meaning in every extra arrow colour, so do not add one per role.
+- **One style, one meaning.** Within a figure, a dashed outline, a fade or a tint always says the same thing. If dashed outlines mark removed items in one panel, do not use them for items that are merely left out of the loss in another.
 - The proposed module also gets a thicker outline (1.6u vs 1.2u), so it stays the focal point in grayscale print.
 - **Never encode meaning by colour alone.** Pair it with a label, line style (solid vs dashed), badge or shape. Blue vs orange is the primary contrast and is safe for all common colour-vision deficiencies.
 - Use at most 4–5 roles in one figure. Mini visualisations (thumbnails, heatmaps) may be slightly more saturated but stay soft.
@@ -149,7 +150,9 @@ per figure is the sweet spot.
 |---|---|
 | generic operation (fusion, pooling, sampling) | rounded rect, `rx` 6–8 |
 | pretrained / frozen large model (VLM, LLM, vision encoder) | layer stack: block of 3–5 slabs crossing the flow (§5.6), or an encoder trapezoid, + frozen badge |
-| encoder (compresses) | trapezoid, wide side toward the input |
+| encoder (compresses) | trapezoid, wide side toward the input. If it keeps the number of tokens (ViT, BERT), a layer stack is more faithful |
+| UNet | hourglass: two trapezoids meeting at a narrow waist; one glyph per drawn step when it runs repeatedly |
+| weight matrix, low-rank factors | cell grids in true proportions; for a product, one factor on top, one at the left and the result in the corner between them |
 | decoder / upsampler / generator | inverted trapezoid, wide side toward the output |
 | small trainable head (linear, logistic, MLP, classifier, probe) | small trapezoid narrowing to its output, with its function inside: sigmoid glyph, `$\sigma$`, `$\mathrm{softmax}$` (§5.8) |
 | feature / embedding vector | bar split into 6–8 cells, optionally shaded like values (§5.7) |
@@ -194,6 +197,8 @@ reduce the other to a label, an operator or a plain loop arrow.
 - Keep identity: a value that survives the operation has the same colour, position or letter on both sides.
 - Be consistent: compute the drawn output from the drawn inputs (`svg_geom.py grid … --values`). A random grid after an
   operator teaches the wrong thing.
+- A drawn prediction must be possible from the drawn input: do not let a model restore something it never saw.
+- When a panel zooms into one item of the panel before it, title it as an inside view ("Inside one task"), so the arrow does not read as the next step.
 - 3–6 values are enough. Do not print numbers that could pass for results; the small data of one example item is fine.
   If shades, counts or items are made up, the caption says "illustrative".
 - In an unfolded selection the chosen candidates may take the `proposed` accent even when the candidates themselves are

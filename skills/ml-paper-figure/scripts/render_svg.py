@@ -658,7 +658,7 @@ JS_ANALYZE = r"""async (opt) => {
     const exempt = new Set(shapes.filter(S => ends.some(([x, y]) => inBox(grow(S.vis, 4), x, y))));
     const N = E.pts.length - 1, sAt = k => E.L * k / N, mid = k => sAt(k) >= opt.endSkip && sAt(k) <= E.L - opt.endSkip;
     for (const S of shapes) {
-      if (S.bg || exempt.has(S) || S.el.matches('.on-edge') || !overlaps(E.box, S.box, -0.5)) continue;
+      if (S.bg || exempt.has(S) || (S.tag === 'circle' && S.box.x1 - S.box.x0 <= 6) /* junction dot */ || S.el.matches('.on-edge') || !overlaps(E.box, S.box, -0.5)) continue;
       for (let k = 0; k <= N; k++) { if (!mid(k)) continue; const [x, y] = E.pts[k];
         if (inside(S, x, y)) { add('warn', 'edge-through-shape', `${E.name} runs through ${S.name}`, { x0: x - 5, y0: y - 5, x1: x + 5, y1: y + 5 }); break; } }
     }
@@ -1486,7 +1486,7 @@ def check_pdf(pdf, wpt, hpt, png, first_family):
         n = max(0, len([l for l in r.stdout.splitlines()[2:] if l.strip()]))
         info["raster_images"] = n
         if n:
-            issues.append(issue("warn", "pdf-raster", f"PDF contains {n} raster image(s): filters, emoji or <image> were rasterised"))
+            issues.append(issue("warn", "pdf-raster", f"PDF contains {n} raster image(s): filters, emoji, <image> or opacity on a <g> were rasterised (use fill-opacity or pre-blended colours)"))
     if png and shutil.which("pdftoppm"):
         try:
             from PIL import Image, ImageChops, ImageStat
@@ -1897,7 +1897,7 @@ def main(argv=None):
                     help="extra font folder for the renderers (repeatable). TrueType fonts here replace CFF (.otf) fonts of the "
                          "same family, so Chromium PDFs embed TrueType instead of Type 3")
     ap.add_argument("--caption", help="caption draft to compare with the figure's symbols and panels (default: <svg stem>.caption.tex)")
-    ap.add_argument("--keep-review", action="store_true", help="with --export, keep .debug/.preview PNGs")
+    ap.add_argument("--keep-review", action="store_true", help="with --export, keep the .debug/.preview PNGs of the last review run (they are not redrawn)")
     ap.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
     ap.add_argument("--json", help="write the full report as JSON to this path")
     ap.add_argument("--no-browser", action="store_true", help="do not use Chromium (approximate geometry; for machines without Playwright or for testing)")
@@ -2143,6 +2143,11 @@ def main(argv=None):
             p = outdir / f"{stem}{suf}"
             if p.exists():
                 p.unlink()
+    elif a.export:
+        old = [p.name for p in (outdir / f"{stem}{suf}" for suf in (".debug.png", ".preview.png"))
+               if p.exists() and p.stat().st_mtime < svg_path.stat().st_mtime]
+        if old:
+            notes.append(f"{', '.join(old)} show an older version of the SVG; run once without --export to redraw them")
 
     be_desc = {"render": render_be, "pdf": pdf_be if want_pdf else None, "geometry": geometry}
     stats = analysis.get("stats", {})

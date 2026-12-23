@@ -90,7 +90,7 @@ Read `references/svg-primitives.md`, then write `<name>.svg`:
 - Give modules ids (`id="enc"`), connectors `class="edge"` and `fill="none"`, and mini visuals `data-lint="ignore"`. Lint messages then name elements you can find.
 - Compute coordinates with the formulas or `svg_geom.py`, not by eye. Text centre baseline is `cy + 0.35 × font-size`. Paths end **2u before** the target border, since the standard arrowhead tip overshoots by 2u.
 - **Math is LaTeX**: write symbols between `$…$` inside a `<text>` (`weights $w_{ij}$`, `$\mathcal{L}_{\text{KL}}$`) in the paper's notation. The render script typesets them in the paper's math font and macros (`--paper main.tex`) and writes the result into the SVG. Edit only the source `<text>`; never fake math with italic serif text or `<tspan dy>` subscripts (svg-primitives.md §2); the lint flags those as `fake-math`.
-  **Without TeX**, `$…$` cannot be typeset and stays a lint error. Then use words in the drawing ("threshold"), keep the symbols in the caption and say
+  **Without TeX**, `$…$` cannot be typeset and stays a lint error. Then use words in the drawing ("threshold"; single plain letters such as A, B and shapes such as H×W×3 are fine), keep the symbols in the caption and say
   there which word each one belongs to, and list the `$…$` labels to swap in later in the blueprint. Tell the user.
 - **Caption**: draft `<name>.caption.tex` together with the figure (`design-system.md` §12). It is half of the explanation, and the lint compares
   its symbols and panels with the drawing.

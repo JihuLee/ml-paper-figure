@@ -5,11 +5,10 @@ self-contained SVG, a vector PDF for LaTeX, and a high-res PNG. Instead of writi
 blueprint, drafts, then renders and critiques its own output (up to three rounds) with an offline lint script. A fresh
 reader who has not seen the paper then has to explain the method from the figure and its caption before it is exported.
 
-![Example Figure 1 produced by the skill](skills/ml-paper-figure/assets/example-figure1.png)
+![MAE redrawn by the skill: 75% of the patches are removed, the encoder sees the rest, mask tokens fill the gaps before a small decoder, and only the encoder is kept](examples/mae/figure1.png)
 
-<sub>Example: frozen encoder → proposed module → decoder with dashed loss paths, at NeurIPS width, with its
-<a href="skills/ml-paper-figure/assets/example-figure1.caption.tex">caption draft</a>. The first verification
-run is recorded in the <a href="examples/uncertainty-aware/critique-log.md">critique log</a>.</sub>
+<sub>[Masked Autoencoders](https://arxiv.org/abs/2111.06377) (He et al., 2021), redrawn by the skill from the paper's text.
+This is not the authors' figure. [More examples](#examples) below.</sub>
 
 ## Install
 
@@ -43,6 +42,37 @@ Ask your agent for a figure in plain language. Paste or point to Methods text, L
 
 The agent writes `figure1.blueprint.md`, `figure1.svg`, `figure1.caption.tex`, then `figure1.pdf` and `figure1.png`,
 and reports the smallest printed font size, what the readers found, and any accepted warnings.
+
+## Examples
+
+Four well-known papers, so you can judge the figures against what you already know. Agents following this skill drew them from
+the text of each paper, without opening the papers' own figures. Each was then compared with the source and shown to a
+reader who had only the image and the caption, and corrected. They are new illustrations, not the authors' figures. Each folder
+holds the blueprint, SVG, PDF, PNG and caption draft.
+
+The figure shows what the method **does** to its input, so each paper gets a different kind of picture:
+
+| Paper | What the figure unfolds | Files |
+|---|---|---|
+| [MAE](https://arxiv.org/abs/2111.06377) (He et al., 2021), shown above | **Select**: which patches are dropped, what the encoder sees, where mask tokens come in | [mae](examples/mae) |
+| [LoRA](https://arxiv.org/abs/2106.09685) (Hu et al., 2021) | **Combine**: two thin matrices make a full-size update that is added to a frozen weight | [lora](examples/lora) |
+| [Latent Diffusion](https://arxiv.org/abs/2112.10752) (Rombach et al., 2022) | **Iterate**: a small latent is denoised over many steps, then decoded once | [latent-diffusion](examples/latent-diffusion) |
+| [SWE-bench](https://arxiv.org/abs/2310.06770) (Jimenez et al., 2024) | **One item**: a pull request becomes a task, and two patches are scored | [swe-bench](examples/swe-bench) |
+
+**LoRA.** The output of the merged weight in (b) is computed from the drawn cells and equals the output in (a).
+
+![LoRA redrawn by the skill: a frozen weight plus the product of two thin trained matrices, merged into one weight for deployment](examples/lora/figure1.png)
+
+**Latent Diffusion.** The states in (c) are mixed from one clean latent and one noise pattern.
+
+![Latent Diffusion redrawn by the skill: train an autoencoder, train a UNet on noisy latents, then sample by removing predicted noise in latent space and decoding once](examples/latent-diffusion/figure1.png)
+
+**SWE-bench.** A benchmark has no model architecture to draw, so the figure follows one item through building and scoring.
+
+![SWE-bench redrawn by the skill: pull requests are filtered, one task instance is opened up, and two model patches are scored by its tests](examples/swe-bench/figure1.png)
+
+These four were drawn without LaTeX installed, so labels are words and the captions map them to the papers' symbols. With
+LaTeX, the skill typesets the symbols in the figure ([example](skills/ml-paper-figure/assets/example-figure1.png)).
 
 ## How it works
 
@@ -83,7 +113,7 @@ skills/ml-paper-figure/
 │   ├── caption_check.py         # symbols and panels drawn in the figure but missing from the caption
 │   └── svg_geom.py              # exact coordinates for paths, shapes, grids, labels
 └── assets/                      # primitives gallery, complete example figure
-examples/uncertainty-aware/      # verification run: input → blueprint → 3 rounds → outputs
+examples/                        # four redrawn papers, plus uncertainty-aware/: a logged run with every critique round
 docs/                            # diagram above (HTML source + PNGs)
 ```
 
