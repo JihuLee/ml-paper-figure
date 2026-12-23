@@ -62,19 +62,21 @@ agent its path.
 
 ## Examples
 
-Four well-known papers, so you can judge the figures against what you already know. Agents following this skill drew them from
+Six well-known papers, so you can judge the figures against what you already know. Agents following this skill drew them from
 the text of each paper, without opening the papers' own figures. Each was then compared with the source and shown to a
 reader who had only the image and the caption, and corrected. They are new illustrations, not the authors' figures. Each folder
 holds the blueprint, SVG, PDF, PNG and caption draft.
 
 The figure shows what the method **does** to its input, so each paper gets a different kind of picture:
 
-| Paper | What the figure unfolds | Files |
-|---|---|---|
-| [MAE](https://arxiv.org/abs/2111.06377) (He et al., 2021), shown above | **Select**: which patches are dropped, what the encoder sees, where mask tokens come in | [mae](examples/mae) |
-| [LoRA](https://arxiv.org/abs/2106.09685) (Hu et al., 2021) | **Combine**: two thin matrices make a full-size update that is added to a frozen weight | [lora](examples/lora) |
-| [Latent Diffusion](https://arxiv.org/abs/2112.10752) (Rombach et al., 2022) | **Iterate**: a small latent is denoised over many steps, then decoded once | [latent-diffusion](examples/latent-diffusion) |
-| [SWE-bench](https://arxiv.org/abs/2310.06770) (Jimenez et al., 2024) | **One item**: a pull request becomes a task, and two patches are scored | [swe-bench](examples/swe-bench) |
+| Paper | What the figure unfolds | Style | Files |
+|---|---|---|---|
+| [MAE](https://arxiv.org/abs/2111.06377) (He et al., 2021), shown above | **Select**: which patches are dropped, what the encoder sees, where mask tokens come in | `soft-pastel` | [mae](examples/mae) |
+| [LoRA](https://arxiv.org/abs/2106.09685) (Hu et al., 2021) | **Combine**: two thin matrices make a full-size update that is added to a frozen weight | `soft-pastel` | [lora](examples/lora) |
+| [Latent Diffusion](https://arxiv.org/abs/2112.10752) (Rombach et al., 2022) | **Iterate**: a small latent is denoised over many steps, then decoded once | `soft-pastel` | [latent-diffusion](examples/latent-diffusion) |
+| [SWE-bench](https://arxiv.org/abs/2310.06770) (Jimenez et al., 2024) | **One item**: a pull request becomes a task, and two patches are scored | `soft-pastel` | [swe-bench](examples/swe-bench) |
+| [ReAct](https://arxiv.org/abs/2210.03629) (Yao et al., 2023) | **Iterate**: one question followed through thought, action and observation until the answer | `friendly` | [react](examples/react) |
+| [SAM](https://arxiv.org/abs/2010.01412) (Foret et al., 2021) | **Move in space**: climb to the edge of a neighborhood, take the gradient there, step from the start | `textbook` | [sam](examples/sam) |
 
 **LoRA.** The output of the merged weight in (b) is computed from the drawn cells and equals the output in (a).
 
@@ -88,7 +90,15 @@ The figure shows what the method **does** to its input, so each paper gets a dif
 
 ![SWE-bench redrawn by the skill: pull requests are filtered, one task instance is opened up, and two model patches are scored by its tests](examples/swe-bench/figure1.png)
 
-These four were drawn without LaTeX installed, so labels are words and the captions map them to the papers' symbols. With
+**ReAct.** For these last two, the agent got only the paper and "Make Figure 1 for this paper". It proposed the style itself.
+
+![ReAct redrawn by the skill in the friendly style: thoughts and actions alternate inside a frozen language model, and observations from the environment feed the next thought](examples/react/figure1.png)
+
+**SAM** (Sharpness-Aware Minimization). Curves, contours and arrows are computed from two toy loss functions ([script](examples/sam/figure1_build.py)).
+
+![SAM redrawn by the skill in the textbook style: the SAM loss is the worst loss nearby, and one update climbs, takes the gradient there and steps from the original weights](examples/sam/figure1.png)
+
+These six were drawn without LaTeX installed, so labels are words and the captions map them to the papers' symbols. With
 LaTeX, the skill typesets the symbols in the figure ([example](skills/ml-paper-figure/assets/example-figure1.png)).
 
 ## How it works
@@ -131,7 +141,7 @@ skills/ml-paper-figure/
 │   ├── style.py                 # style presets: list, show, restyle a finished figure
 │   └── svg_geom.py              # exact coordinates for paths, shapes, grids, labels
 └── assets/                      # primitives gallery, complete example figure, styles/ (one JSON file per preset)
-examples/                        # four redrawn papers, plus uncertainty-aware/: a logged run with every critique round
+examples/                        # six redrawn papers, plus uncertainty-aware/: a logged run with every critique round
 docs/                            # diagram above (HTML source + PNGs)
 ```
 
