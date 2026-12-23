@@ -23,17 +23,26 @@ Examples:
   python svg_geom.py trapezoid 108 96 88 96 --inset 20 --kind encoder
   python svg_geom.py grid 30 30 40 40 --rows 6 --cols 6 --mode noise --seed 3
   python svg_geom.py label 300 92 96 36 "Mean Head" --fs 14 --weight 600
+
+Every command takes --style <preset> (style.py list) and then prints that preset's colours, outlines and corners.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import math
 import random
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import style  # noqa: E402
 
 # Arrowheads from references/svg-primitives.md put the tip ARROW_TIP units past
 # the path end, so a path must stop ARROW_TIP short of the target border.
 ARROW_TIP = 2.0
+PAD_X, PAD_Y = 8.0, 5.0   # text padding inside a module; a style preset may ask for more
 MIN_LAST_RUN = 12.0  # straight run needed after the last bend for an arrowhead
 
 # Inter advance widths (1/1000 em) for ASCII 32..126, measured from Inter 4.
@@ -473,8 +482,9 @@ def cmd_label(args):
     block_h = (len(lines) - 1) * lh + 0.95 * fs
     pad_x = (args.w - widest) / 2
     pad_y = (args.h - block_h) / 2
-    status = "OK" if pad_x >= 8 and pad_y >= 5 else "TIGHT"
-    print(f"<!-- est. text {f(widest)}x{f(block_h)}u -> padding x {f(pad_x)}u, y {f(pad_y)}u [{status}: want x>=8, y>=5] -->")
+    want_x, want_y = PAD_X, PAD_Y
+    status = "OK" if pad_x >= want_x and pad_y >= want_y else "TIGHT"
+    print(f"<!-- est. text {f(widest)}x{f(block_h)}u -> padding x {f(pad_x)}u, y {f(pad_y)}u [{status}: want x>={f(want_x)}, y>={f(want_y)}] -->")
 
 
 def cmd_width(args):
@@ -483,6 +493,8 @@ def cmd_width(args):
 
 
 def main(argv=None):
+    global PAD_X, PAD_Y
+    PAD_X, PAD_Y = 8.0, 5.0
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -605,10 +617,33 @@ def main(argv=None):
     sp.add_argument("--weight", default="400")
     sp.set_defaults(fn=cmd_width)
 
+    # --style may stand anywhere: the markup is printed in the base style and translated on the way out
+    argv = list(sys.argv[1:] if argv is None else argv)
+    preset = None
+    for i, a in enumerate(argv):
+        if a == "--style" or a.startswith("--style="):
+            n = 1 if "=" in a else 2
+            name = a.split("=", 1)[1] if n == 1 else (argv[i + 1] if i + 1 < len(argv) else "")
+            del argv[i:i + n]
+            try:
+                preset = style.load(name)
+            except (ValueError, OSError) as e:
+                p.error(str(e))
+            break
     args = p.parse_args(argv)
-    if args.cmd == "trapezoid" and args.inset is None:
-        args.inset = (args.h if args.flow == "lr" else args.w) / 5
-    args.fn(args)
+    if args.cmd == "trapezoid":
+        if args.inset is None:
+            args.inset = (args.h if args.flow == "lr" else args.w) / 5
+        if preset and args.r == 5.0:
+            args.r *= preset["geometry"]["radius"]
+    if not preset:
+        args.fn(args)
+        return
+    PAD_X, PAD_Y = preset["geometry"]["text_pad_x"], preset["geometry"]["text_pad_y"]
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        args.fn(args)
+    sys.stdout.write(style.restyle(buf.getvalue(), style.load(style.BASE), preset))
 
 
 if __name__ == "__main__":

@@ -40,8 +40,25 @@ Ask your agent for a figure in plain language. Paste or point to Methods text, L
 
 > Make Figure 1 for our NeurIPS paper from Section 3. The ViT encoder is frozen; our contribution is the gating module.
 
-The agent writes `figure1.blueprint.md`, `figure1.svg`, `figure1.caption.tex`, then `figure1.pdf` and `figure1.png`,
+Before drawing, the agent asks once which style you want, with a recommendation, and adds the venue or what is new only if
+the paper does not say. Name a style in your request to skip the question. The agent then writes `figure1.blueprint.md`, `figure1.svg`, `figure1.caption.tex`, then `figure1.pdf` and `figure1.png`,
 and reports the smallest printed font size, what the readers found, and any accepted warnings.
+
+## Styles
+
+A style preset sets colors, outlines, corners and padding. What the parts mean stays the same in every preset: one accent for the
+contribution, one arrow style per kind of flow, the same minimum text size and the same reader checks.
+
+| Preset | Look | Suits |
+|---|---|---|
+| `soft-pastel` (default) | muted fills, thin outlines, orange accent | most papers |
+| `textbook` | black, white and grey with one blue accent | theory, optimization, algorithms; black-and-white print |
+| `friendly` | strong outlines, bright flat fills, large corners | agents, LLMs, systems, demos |
+
+![The SWE-bench figure in the three presets: soft-pastel, textbook and friendly](skills/ml-paper-figure/assets/styles/preview.png)
+
+To use your own colors, copy a file from [`assets/styles/`](skills/ml-paper-figure/assets/styles), change the values and give the
+agent its path.
 
 ## Examples
 
@@ -81,7 +98,7 @@ LaTeX, the skill typesets the symbols in the figure ([example](skills/ml-paper-f
   <img alt="Architecture: the agent follows SKILL.md, uses svg_geom.py and render_svg.py, renders with local tools, and loops review images back" src="docs/architecture.png">
 </picture>
 
-1. **Plan.** Extract stages, modules, tensor shapes and flows. Write down the questions a reader should be able to
+1. **Plan.** Extract stages, modules, tensor shapes and flows, and settle the style. Write down the questions a reader should be able to
    answer from the figure (what goes in and out, what is new, what the new part does, and one question from the paper's
    own claim), and pick the one operation to unfold instead of naming it in a box. Fix the canvas (2 SVG units = 1 printed pt for the
    target venue) and every module's box before drawing.
@@ -111,8 +128,9 @@ skills/ml-paper-figure/
 │   ├── render_svg.py            # lint, render (PNG/PDF), review images, PDF checks
 │   ├── tex_math.py              # $…$ math: paper preamble/macros, latex -> dvisvgm, pdflatex snippets for the PDF
 │   ├── caption_check.py         # symbols and panels drawn in the figure but missing from the caption
+│   ├── style.py                 # style presets: list, show, restyle a finished figure
 │   └── svg_geom.py              # exact coordinates for paths, shapes, grids, labels
-└── assets/                      # primitives gallery, complete example figure
+└── assets/                      # primitives gallery, complete example figure, styles/ (one JSON file per preset)
 examples/                        # four redrawn papers, plus uncertainty-aware/: a logged run with every critique round
 docs/                            # diagram above (HTML source + PNGs)
 ```
@@ -142,6 +160,7 @@ python3 scripts/render_svg.py fig.svg --target cvpr-col --paper ../paper/main.te
 python3 scripts/render_svg.py fig.svg --export --font-dir ~/fonts/ttf               # keep real fonts: TrueType copies of .otf fonts
 python3 scripts/tex_math.py --paper ../paper/main.tex --show       # the math preamble and macros taken from the paper
 python3 scripts/caption_check.py fig.svg fig.caption.tex            # symbols and panels the caption never mentions
+python3 scripts/style.py apply fig.svg --style textbook -o fig-textbook.svg         # the same figure in another style
 python3 scripts/svg_geom.py elbow 382,140 412,100 --mode hvh --mid 390 --arrow --marker ah-proposed
 ```
 
@@ -155,7 +174,8 @@ Run the regression tests with `python3 -m unittest discover -s tests` (the LaTeX
 Tested: the Chromium path (Node and Python Playwright) for exact lint, rendering, debug overlays and vector PDF;
 approximate lint without a browser (`--no-browser`); Type 3 outlining with pdftocairo; `--font-dir` (TrueType fonts
 replace CFF fonts of the same family); the `glyph-fallback`, `verbose-label` and `plain-component` lints; `$…$` math
-with TinyTeX (latex, pdflatex, dvisvgm 3.6) and PyMuPDF; install and update with `npx skills`. Implemented but not yet
+with TinyTeX (latex, pdflatex, dvisvgm 3.6) and PyMuPDF; the three style presets (each rendered from the
+primitives gallery, the template and one example, and `textbook` and `friendly` also used for a figure drawn from scratch); install and update with `npx skills`. Implemented but not yet
 tested: the rsvg-convert, Inkscape, cairosvg and resvg backends, the PyMuPDF fallback that builds the SVG glyphs
 without dvisvgm, and the PyMuPDF outliner used when pdftocairo is missing.
 

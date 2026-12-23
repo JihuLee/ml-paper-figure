@@ -69,7 +69,7 @@ than ~6 sequential steps use two rows (row 1 left→right, a down-turn, row 2 le
 | between cards | 14–20 | equal everywhere |
 | between modules joined by an arrow | ≥ 28 | 2u start + ≥ 10u shaft + 8u head + 2u tip overshoot + slack |
 | …if the arrow carries a label | ≥ 40 | label sits above the shaft |
-| text padding inside a module | ≥ 8 horizontal, ≥ 5 vertical | ✓ warns below 3 |
+| text padding inside a module | ≥ 8 horizontal, ≥ 5 vertical (`friendly`: 10 and 7) | ✓ warns below 3 |
 | between separate text items | ≥ 2 | ✓ |
 
 **Alignment.**
@@ -80,7 +80,20 @@ than ~6 sequential steps use two rows (row 1 left→right, a down-turn, row 2 le
 
 ## 4. Colour palette
 
-Low-saturation pastels derived from the Okabe–Ito colour-blind-safe hues. Each role has a **fill** (box interior),
+Colours belong to **roles**; a **style preset** gives each role its values (`style.py list`, files in `assets/styles/`).
+What a role, an arrow or a dashed line means is the same in every preset. The table shows `soft-pastel`, the default:
+low-saturation pastels derived from the Okabe–Ito colour-blind-safe hues. For another preset take the values from
+`style.py show <style>`, and read every hex code, radius and line weight in this file as the `soft-pastel` one.
+
+| Preset | Look | Suits |
+|---|---|---|
+| `soft-pastel` | muted fills, thin outlines, rounded cards, orange accent | most papers |
+| `textbook` | black, white and grey, fine lines, square corners, one blue accent | theory, optimization, algorithms; black-and-white print |
+| `friendly` | strong navy outlines, bright flat fills, large corners | agents, LLMs, systems, demos |
+
+When a whole panel is the contribution, give the card the `proposed.wash` fill with the `proposed` stroke, and keep the modules inside it white or grey.
+
+Never mix two presets in one figure, and use one preset for all schematic figures of a paper. Each role has a **fill** (box interior),
 a **stroke** (box outline) and an **ink** (text accents, icons, and the arrows allowed in §7).
 
 | Role | Use for | Fill | Stroke | Ink |
@@ -98,11 +111,11 @@ Text colours: primary `#1F2933` (module names, titles), secondary `#4B5563` (sub
 (tensor shapes, notes). Never use pure black.
 
 Rules:
-- **One accent.** The proposed orange appears only on the contribution (and the trainable flame badge).
+- **One accent.** The `proposed` colour (orange; blue in `textbook`) appears only on the contribution (and the trainable flame badge).
 - **Arrow colour means the kind of flow, not the module it leaves.** All forward arrows use the `data` ink; only the arrows that the contribution adds may use the `proposed` ink (put "added by ours" in the legend if they mix with ordinary ones). Loss and supervision paths use the `loss` ink, conditioning the `aux` ink. Readers look for a meaning in every extra arrow colour, so do not add one per role.
 - **One style, one meaning.** Within a figure, a dashed outline, a fade or a tint always says the same thing. If dashed outlines mark removed items in one panel, do not use them for items that are merely left out of the loss in another.
-- The proposed module also gets a thicker outline (1.6u vs 1.2u), so it stays the focal point in grayscale print.
-- **Never encode meaning by colour alone.** Pair it with a label, line style (solid vs dashed), badge or shape. Blue vs orange is the primary contrast and is safe for all common colour-vision deficiencies.
+- The proposed module also gets a thicker outline (1.6u vs 1.2u, times the preset's factor), so it stays the focal point in grayscale print.
+- **Never encode meaning by colour alone.** Pair it with a label, line style (solid vs dashed), badge or shape. Blue vs orange is the primary contrast and is safe for all common colour-vision deficiencies. In `textbook` all roles but one are grey, so `frozen`, `train` and `loss` need a badge, a label or a line style every time.
 - Use at most 4–5 roles in one figure. Mini visualisations (thumbnails, heatmaps) may be slightly more saturated but stay soft.
 
 ## 5. Typography
@@ -168,6 +181,7 @@ per figure is the sweet spot.
 | add / multiply / element-wise product / concatenate | vector operator circles ⊕ ⊗ ⊙ ∥, matching the paper's symbol (never Unicode glyphs) |
 | loss / objective | pill (`rx` = h/2) in the `loss` palette, label `ℒ_name` |
 | data table, chart or document as an item | small real example: 2–4 rows, 3 bars or a few lines, with the relevant cell or line highlighted |
+| prompt, document, tool, user | chat bubble, page with a folded corner, terminal or magnifier, person outline (svg-primitives.md §5.10) |
 | document index, dataset, memory bank | stack of thin rows, retrieved ones filled and the rest ghosted (§6.1); feed the query into it, not out of it |
 | human annotator, user | simple head-and-shoulders glyph in `data` ink |
 | check outcome | vector tick in `train` ink, cross in `loss` ink, always with the value or word next to it |
@@ -203,7 +217,7 @@ reduce the other to a label, an operator or a plain loop arrow.
   If shades, counts or items are made up, the caption says "illustrative".
 - In an unfolded selection the chosen candidates may take the `proposed` accent even when the candidates themselves are
   standard modules, because the choice is the contribution.
-- **Ghost** = present but not used: white fill, dashed `3 2.5` outline in `#A3AEBD`, muted label. Do not delete the
+- **Ghost** = present but not used: white fill, dashed `3 2.5` outline in the `ghost` stroke (`#A8B1BF`), muted label. Do not delete the
   unused candidates, because without them there is no visible choice.
 - Unfold only what the paper describes. Everything else stays a compact shape, so the figure keeps one focal point.
 
@@ -215,7 +229,7 @@ reduce the other to a label, an operator or a plain loop arrow.
 
 | Flow | Style | Width | Colour |
 |---|---|---|---|
-| forward data | solid + arrowhead | 1.6u | `data` ink (`proposed` ink for what the contribution adds) |
+| forward data | solid + arrowhead | 1.6u, times the preset's arrow factor | `data` ink (`proposed` ink for what the contribution adds) |
 | loss / supervision | dashed `5 3.5` + arrowhead | 1.4u | `loss` ink |
 | gradient / feedback (optional) | dotted `2 2.5` + arrowhead | 1.2u | `loss` ink |
 | skip / residual | solid, routed above the spine | 1.2u | `data` ink |
@@ -225,7 +239,7 @@ reduce the other to a label, an operator or a plain loop arrow.
 - **Crossings.** Avoid them by reordering modules first. If one is unavoidable, cross at 90°, away from corners. Never let two edges share a segment unless it is a deliberate fan-out from one port.
 - **Edge labels.** T3, centred 6u above a horizontal segment or 6u right of a vertical one. A label never sits on the line, except with a white halo marked `class="on-edge"`.
 - **Decisions.** Leave the decision from separate ports, one per outcome, and label each branch with its condition (`below threshold`, `mismatch`). Never let a branch start without a condition.
-- **Control loops** (agents, decoding, self-training). One return arrow below the main flow, labelled with what repeats and when it stops (`next step, until solved`). Put the loop in its own container; a result that accumulates over the loop leaves the container, not the last step inside it.
+- **Control loops** (agents, decoding, self-training). One return arrow below the main flow, labelled with what repeats and when it stops (`next step, until solved`). Put the loop in its own container; a result that accumulates over the loop leaves the container, not the last step inside it. If you unroll the loop instead (step 1, 2, 3 side by side), the last output of each step feeds the next one, and no return arrow is drawn.
 - **Feedback paths** (loss → earlier module) run outside the main flow, through the gap below the cards.
 
 ## 8. Badges, legend, annotations
@@ -233,7 +247,7 @@ reduce the other to a label, an operator or a plain loop arrow.
 - **Frozen / trainable badges.** A vector icon in a white circle (r = 7.5u) straddling the top-right corner of the module (centre = corner + (−2, +2)). Add them only when the frozen vs trained split matters to the story, and then badge every relevant module, not some. Leave them out when everything is trained or nothing is; this overrides the badge in the §6 table.
 - **Legend.** Include it only for encodings a reader cannot guess: line styles, badges, the accent swatch. Put it in one row along the bottom (or in a genuinely empty corner) in T3 text, with ≥ 20u between items. Order: line styles, badges, swatches.
 - **Callouts / zoom-ins.** `highlight` palette, 1u dashed frame, and a thin connector to the enlarged panel.
-- **Step numbers.** Small circles with T3 digits. Do not use Unicode enclosed numerals (①), which depend on the font.
+- **Step numbers.** Small circles (`r` 11.5–12) with T3 digits. Do not use Unicode enclosed numerals (①), which depend on the font.
 
 ## 9. Information density
 
@@ -269,7 +283,7 @@ reduce the other to a label, an operator or a plain loop arrow.
 ## 12. Caption
 
 The figure shows the mechanism; the caption says how to read it. Draft `<name>.caption.tex` (the text that goes inside
-`\caption{}`) while drawing. Most captions need 40–100 words, more only when the drawing uses words for symbols because LaTeX is missing. Order:
+`\caption{}`) while drawing. Most captions need 40–100 words, up to about 170 when the drawing uses words for symbols because LaTeX is missing. Order:
 
 1. **Claim.** One bold sentence with the point of the figure, not its topic: "**X does A by B**", not "Overview of X".
 2. **Walk-through.** The main path in reading order, using the panel letters and the exact names drawn in the figure.

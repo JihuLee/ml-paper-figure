@@ -29,6 +29,8 @@ lint needs Chromium. Without it the checks are approximate, so lean harder on th
 | `assets/primitives-gallery.png` | Optional. A rendered view of every primitive, useful for picking metaphors. |
 | `assets/example-figure1.svg` (+ `.png`) | Optional. A complete, lint-clean Figure 1 (frozen encoder → proposed module → decoder + dashed losses) to copy structure from. |
 | `scripts/svg_geom.py` | Use it any time you need exact coordinates. It prints connector paths, trapezoids, stacks, grids and centred labels with a fit check. |
+| `scripts/style.py` | Phase 1 to choose the look, Phase 2 to get its values. `list` names the presets, `show <style>` prints one, `primitives <style>` prints `svg-primitives.md` in that style, `apply` restyles a finished figure. |
+| `assets/styles/preview.png` | Phase 1. One figure in every preset, to show the user when asking for a style. |
 | `scripts/tex_math.py` | Used by `render_svg.py` for `$…$` math. Run `--paper main.tex --show` to see the math setup and macros taken from the paper, `--test 'w_{ij}' --pt 6` to typeset one snippet. |
 
 ## Phase 1: Plan (blueprint before any SVG)
@@ -42,18 +44,29 @@ lint needs Chromium. Without it the checks are approximate, so lean harder on th
    For a paper without a trained network at its centre (dataset, benchmark, agent, algorithm, theory), extract instead: the sources, one item or state, what is
    done to it at each step, who holds what and what is sent between parties, the decisions with their conditions, the loops with their stop rule, and what is measured or guaranteed.
    From code: `__init__` lists modules, `forward()` gives the order and shapes, `requires_grad_(False)`/`.eval()`/`torch.no_grad()` mark frozen parts, and loss terms come from the training step.
-   If the source does not say what is novel or what is frozen, ask one short question. Otherwise proceed with reasonable assumptions and state them.
-2. **Write the reader questions** (`reader-check.md` §1): the common questions that apply to every paper, plus one drawn from this
+2. **Settle the style, and ask what is missing in one go.** The style preset fixes colours, outline weight, corners and padding, so it
+   has to be known before boxes are placed. **Do not ask** if the user named a style, if you are editing a figure that already has one
+   (`data-style` on its root; none means `soft-pastel`), or if nobody can answer (unattended run): then use that style, or your own pick, and say so.
+   **Otherwise ask**: run `style.py list`, pick the preset that suits the paper, and ask once, before drawing, with your question tool if you have one:
+   - **Style**: the presets with a few words each, your pick first with the reason ("Textbook: your paper is a convergence proof").
+     Show or link `assets/styles/preview.png` if the user can see images. If the paper already has figures made elsewhere, look at them first and pick the closest preset.
+   - **Venue** (only if neither the request nor the paper's class file tells): it decides the width.
+   - **What is new or frozen** (only if the source does not say).
+
+   Never ask about anything the source, the request or a default settles, and never ask a second round. For everything else, state your assumption and go on.
+   A user with house colours can copy a file from `assets/styles/`, change its values and pass the path wherever a style name goes.
+3. **Write the reader questions** (`reader-check.md` §1): the common questions that apply to every paper, plus one drawn from this
    paper's own claim, each with the answer the source gives. They decide what the figure must show, and Phase 3 tests them on a fresh reader.
-3. **Pick the one operation to unfold** (`design-system.md` §6.1): the step inside the contribution that a name alone does not explain.
+4. **Pick the one operation to unfold** (`design-system.md` §6.1): the step inside the contribution that a name alone does not explain.
    Classify it (select, weight, combine, merge/split, match, iterate, or one item for a dataset or benchmark) and draw what happens to the values, not a box with its name. Everything else stays compact.
-4. **Fix the canvas**: target venue and width, and `viewBox` from the table in `design-system.md` §2. The default is 2 units per printed pt, e.g. NeurIPS `800 × ~300`.
-5. **Write the blueprint** to `<name>.blueprint.md` next to the figure, and summarise it to the user in a few lines. Files go where the user keeps
+5. **Fix the canvas**: target venue and width, and `viewBox` from the table in `design-system.md` §2. The default is 2 units per printed pt, e.g. NeurIPS `800 × ~300`.
+6. **Write the blueprint** to `<name>.blueprint.md` next to the figure, and summarise it to the user in a few lines. Files go where the user keeps
    paper figures (default: `figures/` in their project):
 
 ```yaml
 figure: figure1_overview      # file stem
 target: neurips               # render_svg.py --target value; viewBox 800 x 300 (2u = 1pt)
+style: soft-pastel            # preset from style.py list; decides colours, outlines, corners, padding
 flow: left-to-right           # or top-to-bottom / two-row snake
 questions:                    # reader-check.md §1; expected answers come from the source
   - {q: "What goes in and what comes out?", a: "...", source: "Sec. 3, first paragraph"}
@@ -82,7 +95,11 @@ Blueprint checks before moving on: every question has an answer from the source 
 
 ## Phase 2: Draft (one self-contained SVG)
 
-Read `references/svg-primitives.md`, then write `<name>.svg`:
+Read `references/svg-primitives.md`, then write `<name>.svg`. For any other style than `soft-pastel`, read the output of
+`style.py primitives <style>` instead of that file: the same snippets with the preset's colours, outlines, corners and
+arrowheads. Also run `style.py show <style>` for the role table and the preset's own rules, pass `--style <style>` to every `svg_geom.py` call, and
+put `data-style="<style>"` on the root `<svg>`, which lets the lint find colours left over from the base style.
+
 
 - Start from the skeleton and core `<defs>` there (font stack, typography classes, one arrowhead per palette role, vector badges). Add optional thumbnail defs only when used.
 - **Self-contained**: no external images, no web fonts or `@import`, no `<foreignObject>`, no scripts, no emoji. Use the vector badges instead of ❄️/🔥, because emoji become bitmaps or tofu in PDFs.
@@ -150,6 +167,7 @@ This produces `<name>.pdf` (vector, page size equals the printed width, so its t
 - Readable at the printed width: text ≥ 6pt, at most 4 font sizes, line weights ≥ 0.5pt.
 - Zero lint errors. No text overflow, overlaps, out-of-canvas elements, broken refs or emoji.
 - Every arrow starts and ends on a border, never runs through a module or label, and follows rounded orthogonal routes.
+- One style preset throughout, chosen before drawing.
 - One clear focal point (the contribution), consistent role colours, and a legend only for non-obvious encodings.
 - Faithful to the paper: module names, symbols and tensor shapes match the text or code. Nothing is invented. Mark anything assumed.
 - Math is typeset by LaTeX in the paper's math font and notation, with LaTeX script sizes (≥ 5pt printed).

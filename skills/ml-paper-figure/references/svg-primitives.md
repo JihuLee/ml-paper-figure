@@ -4,6 +4,9 @@ Every snippet here has been rendered and linted (see `assets/primitives-gallery.
 units (u) on the 2u = 1pt scale from `design-system.md`. When a formula needs arithmetic, prefer
 `scripts/svg_geom.py`, which prints exact markup (§10).
 
+The colours, outlines and corners here are those of the default style, `soft-pastel`. For another style read the output of
+`scripts/style.py primitives <style>` instead, and call `svg_geom.py` with `--style <style>`.
+
 ## Contents
 0. Conventions the lint relies on
 1. Skeleton + core `<defs>` (always paste)
@@ -41,7 +44,7 @@ attributes on each `<text>`. (A CSS `fill` in a class would silently override th
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-     width="800" height="300" viewBox="0 0 800 300" fill="#1F2933"
+     width="800" height="300" viewBox="0 0 800 300" fill="#1F2933" data-style="soft-pastel"
      font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif">
   <defs>
     <style>
@@ -79,7 +82,7 @@ attributes on each `<text>`. (A CSS `fill` in a class would silently override th
 
 Markers: `ah-<role>` for `data, frozen, proposed, train, loss, aux`. All share one geometry: an 8u-long "stealth" head
 whose **tip lands 2u past the path's last point**. So: **end every arrow path 2u before the target border.** (Target left
-edge at x = 300 → path ends at x = 298.) Combined with `stroke-width ≤ 1.6`, this gives a sharp tip with no shaft
+edge at x = 300 → path ends at x = 298.) With the arrow weight used in these snippets, this gives a sharp tip with no shaft
 poking out. Leave ≥ 12u of straight segment before the head.
 
 ## 2. Text placement
@@ -160,7 +163,7 @@ Rules:
 <rect id="fuse" x="300" y="92" width="96" height="36" rx="7" fill="#E3F2ED" stroke="#86C0AA" stroke-width="1.2"/>
 <text class="t-mod" x="348" y="115.25" text-anchor="middle" fill="#1F2933">Fusion</text>
 
-<!-- the proposed method's own box: accent palette, 1.6 stroke, name in bold (t-ours), once per figure -->
+<!-- the proposed method's own box: accent palette, thicker outline, name in bold (t-ours), once per figure -->
 <rect id="ours" x="590" y="164" width="88" height="44" rx="7" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
 <text class="t-mod t-ours" x="634" y="191.25" text-anchor="middle" fill="#1F2933">Ours</text>
 
@@ -332,9 +335,9 @@ attach to outside that group, or the lint finds no border at the arrowhead.
 ```xml
 <!-- select: all candidates stay visible; ghosts = not chosen -->
 <g data-lint="ignore" stroke-width="1.2">
-  <rect x="20" y="696" width="44" height="12" rx="3" fill="#FFFFFF" stroke="#A3AEBD" stroke-dasharray="3 2.5"/>
+  <rect x="20" y="696" width="44" height="12" rx="3" fill="#FFFFFF" stroke="#A8B1BF" stroke-dasharray="3 2.5"/>
   <rect x="20" y="712" width="44" height="12" rx="3" fill="#FDEBDC" stroke="#E79A5D"/>
-  <rect x="20" y="728" width="44" height="12" rx="3" fill="#FFFFFF" stroke="#A3AEBD" stroke-dasharray="3 2.5"/>
+  <rect x="20" y="728" width="44" height="12" rx="3" fill="#FFFFFF" stroke="#A8B1BF" stroke-dasharray="3 2.5"/>
   <rect x="20" y="744" width="44" height="12" rx="3" fill="#FDEBDC" stroke="#E79A5D"/>
 </g>
 ```
@@ -354,8 +357,32 @@ python3 $G grid 0 0 36 36 --rows 6 --cols 6 --gap 0.8 --mode heat --seed 2 --pri
 - **merge / split**: repeat the same coloured cells on both sides; 2 + 2 cells become one bar of the summed length.
 - **match / contrast**: a small score table with the matched cells filled in the role colour, or two scatters (before,
   after) with the same points and an arrow between them.
+- **curves and loss surfaces** (theory, optimization): choose a simple function and compute curves, contour lines, points and gradient
+  arrows from it in a short script, so that every arrow points where the function says. Draw contours as nested fills of one hue, light
+  to dark, with thin lines; name the axes; say in the caption that the surface is illustrative.
 - **iterate**: three thumbnails of the same object (first, middle, last) with `…` between them, and a loop arrow routed
   below that carries the stop condition.
+
+### 5.10 Agents, prompts and tools
+
+For agent, LLM and data papers, in any style. Move a snippet with `transform="translate(dx dy)"`; for another size change the
+coordinates instead of scaling, so outlines keep their weight. Name each one next to or under it, and use at most three kinds per figure.
+Do not draw a robot or a face for the model: a layer stack (§5.6) says which part is the network.
+
+```xml
+<!-- prompt or message: chat bubble 72 x 36, tail bottom left; the text goes on top as usual -->
+<path id="bubble" d="M 27 796 H 85 Q 92 796 92 803 V 825 Q 92 832 85 832 H 44 L 34 841 V 832 H 27 Q 20 832 20 825 V 803 Q 20 796 27 796 Z" fill="#EEF1F5" stroke="#A3AEBD" stroke-width="1.2"/>
+<!-- document, observation, retrieved passage: page 44 x 48 with a folded corner -->
+<g id="page"><path d="M 123 796 H 153 L 164 807 V 841 Q 164 844 161 844 H 123 Q 120 844 120 841 V 799 Q 120 796 123 796 Z" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2" stroke-linejoin="round"/><path d="M 153 796 V 804 Q 153 807 156 807 H 164" fill="none" stroke="#A3AEBD" stroke-width="1.2" stroke-linejoin="round"/><path d="M 128 817 H 156 M 128 825 H 156 M 128 833 H 146" fill="none" stroke="#D3DAE3" stroke-width="2" stroke-linecap="round"/></g>
+<!-- code or command tool: terminal window 56 x 44 -->
+<g id="terminal"><rect x="196" y="798" width="56" height="44" rx="5" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/><path d="M 196 808 H 252" stroke="#A3AEBD" stroke-width="1.2" fill="none"/><path d="M 204 817 L 210 822 L 204 827 M 214 828 H 224" fill="none" stroke="#4B5768" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<!-- search or lookup tool -->
+<g id="search"><circle cx="300" cy="816" r="12" fill="#FFFFFF" stroke="#4B5768" stroke-width="1.6"/><path d="M 309 825 L 319 835" stroke="#4B5768" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+<!-- database or memory -->
+<g id="database"><path d="M 356 803 V 837 A 20 6 0 0 0 396 837 V 803" fill="#EEEAF6" stroke="#A99BCB" stroke-width="1.2"/><ellipse cx="376" cy="803" rx="20" ry="6" fill="#EEEAF6" stroke="#A99BCB" stroke-width="1.2"/><path d="M 356 820 A 20 6 0 0 0 396 820" fill="none" stroke="#A99BCB" stroke-width="1.2"/></g>
+<!-- user, annotator -->
+<g id="user"><circle cx="448" cy="807" r="9" fill="#EEF1F5" stroke="#A3AEBD" stroke-width="1.2"/><path d="M 430 844 V 838 Q 430 822 448 822 Q 466 822 466 838 V 844 Z" fill="#EEF1F5" stroke="#A3AEBD" stroke-width="1.2" stroke-linejoin="round"/></g>
+```
 
 ## 6. Mini visualisations (optional `<defs>`)
 
