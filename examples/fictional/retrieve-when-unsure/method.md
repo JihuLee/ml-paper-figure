@@ -1,4 +1,4 @@
-# Retrieve When Unsure (target: ACL, two-column width figure*)
+# Retrieve When Unsure
 Standard retrieval-augmented generation retrieves passages once, using the question, before generation starts. Our method
 retrieves during generation, only when the model is unsure. A frozen language model generates an answer sentence by sentence. After each
 draft sentence s_k we take the lowest token probability in the sentence, c_k. If c_k is at least a threshold delta, the sentence is

@@ -1,4 +1,4 @@
-# Budgeted Expert Routing (target: ICML, two-column width figure*)
+# Budgeted Expert Routing
 Sparse mixture-of-experts layers run a fixed number of experts for every token, although tokens differ in difficulty.
 We replace the fixed count with a per-token budget. A transformer block receives hidden states h_t for t = 1..T. A
 linear router scores M = 8 expert feed-forward networks, p_t = softmax(W h_t). Experts are sorted by p_t and kept until
