@@ -22,6 +22,9 @@ Caption
   With fig.caption.tex next to the SVG (or --caption FILE) the lint also reports symbols and panels that the figure
   shows and the caption never mentions (caption_check.py).
 
+Style
+  A root element with data-style="<preset>" (style.py) is checked for colours left over from the base preset.
+
 Review images
   fig.debug.png    figure + coordinate grid (user units) + numbered boxes around every issue (E1, W2 ...)
   fig.preview.png  figure at its printed size (target width at --preview-dpi) for a legibility check
@@ -62,6 +65,7 @@ except Exception:  # pragma: no cover
     _text_width = None
 import tex_math  # noqa: E402
 import caption_check  # noqa: E402
+import style as presets  # noqa: E402
 
 SVG_NS = "http://www.w3.org/2000/svg"
 
@@ -1562,6 +1566,16 @@ def caption_lint(path, root, svg_text, notes):
     return out
 
 
+def style_lint(svg_text):
+    """A figure that names its preset (data-style on the root) must not carry colours of the base preset."""
+    left = presets.foreign_tokens(svg_text)
+    if not left:
+        return []
+    show = ", ".join(f"{h} ({k})" for h, k in sorted(left.items(), key=lambda kv: kv[1])[:5])
+    return [issue("warn", "style-mix", f"{len(left)} {presets.BASE} colour(s) in a {presets.style_of(svg_text)} figure: {show}. "
+                  "Use the preset's value for that role (style.py show)")]
+
+
 def read_tex_setup(svg_text):
     m = re.search(r"<metadata id=\"tex-setup\"([^>]*)>(.*?)</metadata>", svg_text, re.S)
     if not m:
@@ -1622,7 +1636,7 @@ def typeset_math(svg_path, svg_text, target_pt, VW, VH, chromium, chromium_path,
         return svg_text
     k_print = target_pt / VW                      # printed pt per root user unit
     def hash_of(attrs, content, r):     # source, target, TeX setup and the measured sans layout (fonts, sizes, widths)
-        lay = json.dumps([[round(w, 2) for w in r["widths"]], round(r["fs"], 3), r.get("fill"), r.get("anchor"), round(r["scale"], 4)])
+        lay = json.dumps([[round(w, 2) for w in r["widths"]], round(r["fs"], 3), presets.to_base(r.get("fill") or "", svg_text) or None, r.get("anchor"), round(r["scale"], 4)])
         return hashlib.sha1(f"{attrs}|{content}|{k_print:.6f}|{preamble}|{lay}".encode()).hexdigest()[:12]
     old_hashes = re.findall(r'<g data-tex="out"[^>]*data-tex-hash="([0-9a-f]+)"', svg_text)
     old_src = re.findall(r'<g data-tex="out"[^>]*data-tex-src="([0-9a-f]+)"', svg_text)
@@ -1682,7 +1696,7 @@ def typeset_math(svg_path, svg_text, target_pt, VW, VH, chromium, chromium_path,
             if ism:
                 idx.append(len(snippets))
                 snippets.append({"tex": t, "pt": pt, "color": color})
-        clean = re.sub(r'\s(data-tex|display)="[^"]*"', "", attrs)
+        clean = presets.to_base(re.sub(r'\s(data-tex|display)="[^"]*"', "", attrs), svg_text)
         h = hash_of(clean, content, r)
         hs = hashlib.sha1(f"{clean}|{content}|{k_print:.6f}|{preamble}".encode()).hexdigest()[:12]
         layout.append((i, pairs, segs, r, pt, k_u, color, idx, h, hs))
@@ -1970,7 +1984,7 @@ def main(argv=None):
             print_report(svg_path, static, None, {}, None, {}, tname, tpt, tdesc, {"notes": notes}, a)
             return 2
         svg_text = meta["text"]
-    static += tex_issues
+    static += tex_issues + style_lint(svg_text)
     cap_path = Path(a.caption).expanduser() if a.caption else svg_path.with_name(f"{stem}.caption.tex")
     if cap_path.is_file():
         static += caption_lint(cap_path, meta["root"], svg_text, notes)

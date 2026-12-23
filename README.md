@@ -40,24 +40,43 @@ Ask your agent for a figure in plain language. Paste or point to Methods text, L
 
 > Make Figure 1 for our NeurIPS paper from Section 3. The ViT encoder is frozen; our contribution is the gating module.
 
-The agent writes `figure1.blueprint.md`, `figure1.svg`, `figure1.caption.tex`, then `figure1.pdf` and `figure1.png`,
+Before drawing, the agent asks once which style you want, with a recommendation, and adds the venue or what is new only if
+the paper does not say. Name a style in your request to skip the question. The agent then writes `figure1.blueprint.md`, `figure1.svg`, `figure1.caption.tex`, then `figure1.pdf` and `figure1.png`,
 and reports the smallest printed font size, what the readers found, and any accepted warnings.
+
+## Styles
+
+A style preset sets colors, outlines, corners and padding. What the parts mean stays the same in every preset: one accent for the
+contribution, one arrow style per kind of flow, the same minimum text size and the same reader checks.
+
+| Preset | Look | Suits |
+|---|---|---|
+| `soft-pastel` (default) | muted fills, thin outlines, orange accent | most papers |
+| `textbook` | black, white and grey with one blue accent | theory, optimization, algorithms; black-and-white print |
+| `friendly` | strong outlines, bright flat fills, large corners | agents, LLMs, systems, demos |
+
+![The SWE-bench figure in the three presets: soft-pastel, textbook and friendly](skills/ml-paper-figure/assets/styles/preview.png)
+
+To use your own colors, copy a file from [`assets/styles/`](skills/ml-paper-figure/assets/styles), change the values and give the
+agent its path.
 
 ## Examples
 
-Four well-known papers, so you can judge the figures against what you already know. Agents following this skill drew them from
+Six well-known papers, so you can judge the figures against what you already know. Agents following this skill drew them from
 the text of each paper, without opening the papers' own figures. Each was then compared with the source and shown to a
 reader who had only the image and the caption, and corrected. They are new illustrations, not the authors' figures. Each folder
 holds the blueprint, SVG, PDF, PNG and caption draft.
 
 The figure shows what the method **does** to its input, so each paper gets a different kind of picture:
 
-| Paper | What the figure unfolds | Files |
-|---|---|---|
-| [MAE](https://arxiv.org/abs/2111.06377) (He et al., 2021), shown above | **Select**: which patches are dropped, what the encoder sees, where mask tokens come in | [mae](examples/mae) |
-| [LoRA](https://arxiv.org/abs/2106.09685) (Hu et al., 2021) | **Combine**: two thin matrices make a full-size update that is added to a frozen weight | [lora](examples/lora) |
-| [Latent Diffusion](https://arxiv.org/abs/2112.10752) (Rombach et al., 2022) | **Iterate**: a small latent is denoised over many steps, then decoded once | [latent-diffusion](examples/latent-diffusion) |
-| [SWE-bench](https://arxiv.org/abs/2310.06770) (Jimenez et al., 2024) | **One item**: a pull request becomes a task, and two patches are scored | [swe-bench](examples/swe-bench) |
+| Paper | What the figure unfolds | Style | Files |
+|---|---|---|---|
+| [MAE](https://arxiv.org/abs/2111.06377) (He et al., 2021), shown above | **Select**: which patches are dropped, what the encoder sees, where mask tokens come in | `soft-pastel` | [mae](examples/mae) |
+| [LoRA](https://arxiv.org/abs/2106.09685) (Hu et al., 2021) | **Combine**: two thin matrices make a full-size update that is added to a frozen weight | `soft-pastel` | [lora](examples/lora) |
+| [Latent Diffusion](https://arxiv.org/abs/2112.10752) (Rombach et al., 2022) | **Iterate**: a small latent is denoised over many steps, then decoded once | `soft-pastel` | [latent-diffusion](examples/latent-diffusion) |
+| [SWE-bench](https://arxiv.org/abs/2310.06770) (Jimenez et al., 2024) | **One item**: a pull request becomes a task, and two patches are scored | `soft-pastel` | [swe-bench](examples/swe-bench) |
+| [ReAct](https://arxiv.org/abs/2210.03629) (Yao et al., 2023) | **Iterate**: one question followed through thought, action and observation until the answer | `friendly` | [react](examples/react) |
+| [SAM](https://arxiv.org/abs/2010.01412) (Foret et al., 2021) | **Move in space**: climb to the edge of a neighborhood, take the gradient there, step from the start | `textbook` | [sam](examples/sam) |
 
 **LoRA.** The output of the merged weight in (b) is computed from the drawn cells and equals the output in (a).
 
@@ -71,7 +90,15 @@ The figure shows what the method **does** to its input, so each paper gets a dif
 
 ![SWE-bench redrawn by the skill: pull requests are filtered, one task instance is opened up, and two model patches are scored by its tests](examples/swe-bench/figure1.png)
 
-These four were drawn without LaTeX installed, so labels are words and the captions map them to the papers' symbols. With
+**ReAct.** For these last two, the agent got only the paper and "Make Figure 1 for this paper". It proposed the style itself.
+
+![ReAct redrawn by the skill in the friendly style: thoughts and actions alternate inside a frozen language model, and observations from the environment feed the next thought](examples/react/figure1.png)
+
+**SAM** (Sharpness-Aware Minimization). Curves, contours and arrows are computed from two toy loss functions ([script](examples/sam/figure1_build.py)).
+
+![SAM redrawn by the skill in the textbook style: the SAM loss is the worst loss nearby, and one update climbs, takes the gradient there and steps from the original weights](examples/sam/figure1.png)
+
+These six were drawn without LaTeX installed, so labels are words and the captions map them to the papers' symbols. With
 LaTeX, the skill typesets the symbols in the figure ([example](skills/ml-paper-figure/assets/example-figure1.png)).
 
 ## How it works
@@ -81,7 +108,7 @@ LaTeX, the skill typesets the symbols in the figure ([example](skills/ml-paper-f
   <img alt="Architecture: the agent follows SKILL.md, uses svg_geom.py and render_svg.py, renders with local tools, and loops review images back" src="docs/architecture.png">
 </picture>
 
-1. **Plan.** Extract stages, modules, tensor shapes and flows. Write down the questions a reader should be able to
+1. **Plan.** Extract stages, modules, tensor shapes and flows, and settle the style. Write down the questions a reader should be able to
    answer from the figure (what goes in and out, what is new, what the new part does, and one question from the paper's
    own claim), and pick the one operation to unfold instead of naming it in a box. Fix the canvas (2 SVG units = 1 printed pt for the
    target venue) and every module's box before drawing.
@@ -111,9 +138,10 @@ skills/ml-paper-figure/
 │   ├── render_svg.py            # lint, render (PNG/PDF), review images, PDF checks
 │   ├── tex_math.py              # $…$ math: paper preamble/macros, latex -> dvisvgm, pdflatex snippets for the PDF
 │   ├── caption_check.py         # symbols and panels drawn in the figure but missing from the caption
+│   ├── style.py                 # style presets: list, show, restyle a finished figure
 │   └── svg_geom.py              # exact coordinates for paths, shapes, grids, labels
-└── assets/                      # primitives gallery, complete example figure
-examples/                        # four redrawn papers, plus uncertainty-aware/: a logged run with every critique round
+└── assets/                      # primitives gallery, complete example figure, styles/ (one JSON file per preset)
+examples/                        # six redrawn papers, plus uncertainty-aware/: a logged run with every critique round
 docs/                            # diagram above (HTML source + PNGs)
 ```
 
@@ -142,6 +170,7 @@ python3 scripts/render_svg.py fig.svg --target cvpr-col --paper ../paper/main.te
 python3 scripts/render_svg.py fig.svg --export --font-dir ~/fonts/ttf               # keep real fonts: TrueType copies of .otf fonts
 python3 scripts/tex_math.py --paper ../paper/main.tex --show       # the math preamble and macros taken from the paper
 python3 scripts/caption_check.py fig.svg fig.caption.tex            # symbols and panels the caption never mentions
+python3 scripts/style.py apply fig.svg --style textbook -o fig-textbook.svg         # the same figure in another style
 python3 scripts/svg_geom.py elbow 382,140 412,100 --mode hvh --mid 390 --arrow --marker ah-proposed
 ```
 
@@ -155,7 +184,8 @@ Run the regression tests with `python3 -m unittest discover -s tests` (the LaTeX
 Tested: the Chromium path (Node and Python Playwright) for exact lint, rendering, debug overlays and vector PDF;
 approximate lint without a browser (`--no-browser`); Type 3 outlining with pdftocairo; `--font-dir` (TrueType fonts
 replace CFF fonts of the same family); the `glyph-fallback`, `verbose-label` and `plain-component` lints; `$…$` math
-with TinyTeX (latex, pdflatex, dvisvgm 3.6) and PyMuPDF; install and update with `npx skills`. Implemented but not yet
+with TinyTeX (latex, pdflatex, dvisvgm 3.6) and PyMuPDF; the three style presets (each rendered from the
+primitives gallery, the template and one example, and `textbook` and `friendly` also used for a figure drawn from scratch); install and update with `npx skills`. Implemented but not yet
 tested: the rsvg-convert, Inkscape, cairosvg and resvg backends, the PyMuPDF fallback that builds the SVG glyphs
 without dvisvgm, and the PyMuPDF outliner used when pdftocairo is missing.
 
