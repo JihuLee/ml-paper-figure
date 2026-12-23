@@ -1,4 +1,4 @@
-# Drift-Corrected Federated Averaging (target: ICML, two-column width figure*)
+# Drift-Corrected Federated Averaging
 In federated learning, K clients hold private data that never leaves the device. In each round the server sends the global model w to all
 clients, each client k runs several local gradient steps on its own data, and the server averages the returned models. Because client data differ,
 the local models drift toward their own optima w_k*, and their plain average lands away from the global optimum. We correct the drift during local training. The server keeps
