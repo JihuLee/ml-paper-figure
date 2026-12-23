@@ -55,15 +55,16 @@ and reports the smallest printed font size, what the readers found, and any acce
    answer from the figure (what goes in and out, what is new, what the new part does, and one question from the paper's
    own claim), and pick the one operation to unfold instead of naming it in a box. Fix the canvas (2 SVG units = 1 printed pt for the
    target venue) and every module's box before drawing.
-2. **Draft.** Write one self-contained SVG from tested primitives: role-colored arrowheads, vector frozen/trainable
+2. **Draft.** Write one self-contained SVG from tested primitives: one arrow style per kind of flow, vector frozen/trainable
    badges, trapezoids, stacks and mini visualizations. `svg_geom.py` computes the exact paths. Math is written as
    LaTeX between `$…$` (`weights $w_{ij}$`) and typeset by LaTeX in the paper's math font and macros.
 3. **Render & critique.** `render_svg.py` lints the geometry (overflowing text, arrows through boxes, floating
    arrowheads, near-misalignment, font size in printed pt, math script sizes) and writes a debug overlay and a
    printed-size preview for the agent to inspect. At most three rounds.
-   Then two independent readers check the content: a *cold read* answers the planned questions from the printed-size
-   image and the caption alone, and a *source check* compares arrows, operators and symbols with the paper or code.
-   They run as subagents, so they add time and tokens to each figure; without subagents the agent does both itself.
+   Then two independent readers check the content: a *source check* compares arrows, operators and symbols with the
+   paper or code, and a *cold read* answers the planned questions from the printed-size image and the caption alone.
+   They run as subagents, so they add time and tokens to each figure. Without subagents the agent does the source check
+   itself and hands you the cold-read prompt.
 4. **Export.** Vector PDF sized to the venue's printed width, high-res PNG, caption draft, and PDF checks (single page, no
    rasterization, Type 1/TrueType fonts only). Math keeps its real Type 1 fonts (e.g. CMMI6 with CMMI5 scripts).
 

@@ -4,10 +4,14 @@ The lint and the visual checklist judge how the figure looks. The three steps he
 thing. They apply to any ML/AI paper: model, training method, inference algorithm, dataset or benchmark, agent system,
 theory.
 
+Run them once the figure is lint-clean: the source check first, because its fixes can change the drawing, then the cold
+read on the corrected figure. Neither counts as one of the three critique rounds, and the renders needed for their
+fixes are allowed after round 3.
+
 ## Contents
 1. Reader questions (Phase 1)
-2. Cold read (Phase 3)
-3. Source check (Phase 3)
+2. Source check (Phase 3)
+3. Cold read (Phase 3)
 4. Without subagents
 
 ---
@@ -20,7 +24,7 @@ The common questions stay the same for every paper:
 | | Question | Read it as, when the paper has no model |
 |---|---|---|
 | Q1 | What goes in and what comes out? | raw sources and the finished dataset; the task and the score; the assumptions and the guarantee |
-| Q2 | Which part is new, and how does it differ from the usual way? | the new construction, protocol or analysis step |
+| Q2 | Which part is new, and how does it differ from the usual way? (Drop the second half if the source describes no usual way; do not invent a baseline.) | the new construction, protocol or analysis step |
 | Q3 | What does the new part do to what it receives? | how one item is built, filtered, judged or bounded |
 | Q4 | What happens only in training, and what also runs at inference? | drop it unless the paper has both and the difference matters |
 
@@ -40,38 +44,7 @@ These rows show the pattern. Do not copy one because the topic sounds close; der
 claim. Write each expected answer in one or two sentences, using only what the paper says. If you cannot answer a
 question from the source, the figure cannot either: reread the source or ask the user.
 
-## 2. Cold read (Phase 3, after a round with 0 lint errors)
-
-The author of a figure cannot see what is missing from it. Give the figure to a **fresh subagent that has not seen the
-paper, the blueprint or this conversation**.
-
-1. Render a sharper preview and copy it to a neutral path, so that the file name gives nothing away:
-   ```bash
-   python3 "$SKILL_DIR/scripts/render_svg.py" <name>.svg --target <venue> --preview-dpi 200
-   cp <name>.preview.png <temp dir>/figure.png
-   ```
-2. Start one subagent with only the prompt below. Fill in the path, the caption text and the questions. Word the
-   questions so they do not contain the answer ("What decides which experts run?", not "How does the router pick two
-   experts?"). Add no hints, and do not say what you are unsure about.
-   > Open the image `<temp dir>/figure.png`. Open no other file and do not search. It is Figure 1 of a machine-learning
-   > paper you have not read. Its caption is: "<caption text>".
-   > Answer each question in one or two sentences: <questions>.
-   > After each answer write where it came from: PICTURE, CAPTION or GUESS (your general knowledge, or not shown).
-   > Then list anything that was ambiguous, that you read twice, or that seemed to contradict something else.
-3. Compare the answers with the expected ones in the blueprint.
-
-| Result | What to do |
-|---|---|
-| right, from PICTURE | pass |
-| right, from CAPTION | fine for Q4, for the comparison with the usual way in Q2, and for details. Otherwise change the drawing so that it carries the main point |
-| right, by GUESS | not shown: treat it as missing |
-| wrong or partial | a defect. Find the element that misled the reader and change it: relabel, regroup, reroute, or unfold the operation (design-system.md §6.1) |
-| reported as ambiguous | fix it if a reviewer could trip on it too |
-
-Fix the drawing before the caption, and do not answer a failed question by adding a sentence to the figure. After the
-fixes, repeat the cold read **once** with another fresh subagent. If a question still fails, report it to the user.
-
-## 3. Source check (Phase 3, last round)
+## 2. Source check (Phase 3, after the first round with 0 lint errors)
 
 A wrong operator or a reversed arrow passes every lint, and whoever misread the source tends to misread it again. Give
 the comparison to a subagent that did not draw the figure. If the source exists only in the conversation, save it to a
@@ -94,8 +67,40 @@ Look up every reported row in the source yourself. An omission is often delibera
 text; add it only if a reader question depends on it. For contradictions, fix the ones that are right everywhere the item appears (figure,
 caption, blueprint), ignore the ones that are wrong, and tell the user about the ones you cannot settle. Run it once.
 
+## 3. Cold read (Phase 3, after the source check)
+
+The author of a figure cannot see what is missing from it. Give the figure to a **fresh subagent that has not seen the
+paper, the blueprint or this conversation**.
+
+1. Render a sharper preview and copy it to a neutral path, so that the file name gives nothing away:
+   ```bash
+   python3 "$SKILL_DIR/scripts/render_svg.py" <name>.svg --target <venue> --preview-dpi 200
+   cp <name>.preview.png <temp dir>/figure.png
+   ```
+2. Start one subagent with only the prompt below. Fill in the path, the caption text and the questions. Word the
+   questions so they do not contain the answer ("What decides when it stops?", not "How does the threshold stop the
+   loop?"). Add no hints, and do not say what you are unsure about.
+   > Open the image `<temp dir>/figure.png`. Open no other file and do not search. It is Figure 1 of a machine-learning
+   > paper you have not read. Its caption is: "<caption text>".
+   > Answer each question in one or two sentences: <questions>.
+   > After each answer write where it came from: PICTURE, CAPTION or GUESS (your general knowledge, or not shown).
+   > Then list anything that was ambiguous, that you read twice, or that seemed to contradict something else.
+3. Compare the answers with the expected ones in the blueprint.
+
+| Result | What to do |
+|---|---|
+| right, from PICTURE | pass |
+| right, from CAPTION | fine for Q4, for the comparison with the usual way in Q2, and for details. Otherwise change the drawing so that it carries the main point |
+| right, by GUESS | not shown: treat it as missing |
+| wrong or partial | a defect. Find the element that misled the reader and change it: relabel, regroup, reroute, or unfold the operation (design-system.md §6.1) |
+| reported as ambiguous | fix it if a reviewer could trip on it too |
+
+Fix the drawing before the caption (Q4 may be settled in the caption), and do not answer a failed question by adding a sentence to the figure. After the
+fixes, repeat the cold read **once** with another fresh subagent. If a question still fails, report it to the user.
+
 ## 4. Without subagents
 
-Do both checks yourself, in this order: the source check item by item with the source open, then the cold read from the
-preview image and the caption alone. Tell the user that the author of the figure did the checks, because that is weaker
-than a fresh reader.
+- **Source check**: do it yourself, item by item with the source open.
+- **Cold read**: the author cannot do it, because knowing the paper fills every gap. Do not grade your own answers.
+  Cover the caption, list what the picture alone leaves open, and fix that. Then report the cold read as **not done** and
+  give the user the filled-in prompt from §3 with the image, to run in a new conversation or to hand to a colleague.

@@ -39,12 +39,14 @@ lint needs Chromium. Without it the checks are approximate, so lean harder on th
    - tensors on the main path with shapes, e.g. `(B, 3, H, W) → (B, N, D)`, using the paper's own symbols;
    - flows: forward data (solid), losses/supervision (dashed), gradients/feedback, skip connections, inference-only vs training-only paths;
    - the conventional shape of each component (`design-system.md` §6): a pretrained model is a layer stack or trapezoid, a head a small trapezoid with its function, a feature vector a segmented bar, input views a thumbnail grid. Model components are never plain text boxes.
+   For a paper without a trained network at its centre (dataset, benchmark, agent, algorithm, theory), extract instead: the sources, one item or state, what is
+   done to it at each step, the decisions with their conditions, the loops with their stop rule, and what is measured or guaranteed.
    From code: `__init__` lists modules, `forward()` gives the order and shapes, `requires_grad_(False)`/`.eval()`/`torch.no_grad()` mark frozen parts, and loss terms come from the training step.
    If the source does not say what is novel or what is frozen, ask one short question. Otherwise proceed with reasonable assumptions and state them.
 2. **Write the reader questions** (`reader-check.md` §1): the common questions that apply to every paper, plus one drawn from this
    paper's own claim, each with the answer the source gives. They decide what the figure must show, and Phase 3 tests them on a fresh reader.
 3. **Pick the one operation to unfold** (`design-system.md` §6.1): the step inside the contribution that a name alone does not explain.
-   Classify it (select, weight, merge/split, match, iterate) and draw what happens to the values, not a box with its name. Everything else stays compact.
+   Classify it (select, weight, merge/split, match, iterate, or one item for a dataset or benchmark) and draw what happens to the values, not a box with its name. Everything else stays compact.
 4. **Fix the canvas**: target venue and width, and `viewBox` from the table in `design-system.md` §2. The default is 2 units per printed pt, e.g. NeurIPS `800 × ~300`.
 5. **Write the blueprint** to `<name>.blueprint.md` next to the figure, and summarise it to the user in a few lines. Files go where the user keeps
    paper figures (default: `figures/` in their project):
@@ -58,7 +60,7 @@ questions:                    # reader-check.md §1; expected answers come from 
   - {q: "Which part is new, and how does it differ from the usual way?", a: "...", source: "Sec. 1"}
   - {q: "What does the new part do to what it receives?", a: "...", source: "Sec. 3.2, Eq. 4"}
   - {q: "<how the contribution produces its claimed effect>", a: "...", source: "abstract; Sec. 3.2"}
-unfold: {module: <id>, kind: "select | weight | merge | match | iterate", shows: "what the reader sees change"}   # design-system.md §6.1
+unfold: {module: <id>, kind: "select | weight | merge | match | iterate | item", shows: "what the reader sees change"}   # design-system.md §6.1
 stages:                       # card x-ranges tile the width with gaps; cards share one y-range
   - id: a
     title: "(a) Frozen Encoder"
@@ -88,6 +90,8 @@ Read `references/svg-primitives.md`, then write `<name>.svg`:
 - Give modules ids (`id="enc"`), connectors `class="edge"` and `fill="none"`, and mini visuals `data-lint="ignore"`. Lint messages then name elements you can find.
 - Compute coordinates with the formulas or `svg_geom.py`, not by eye. Text centre baseline is `cy + 0.35 × font-size`. Paths end **2u before** the target border, since the standard arrowhead tip overshoots by 2u.
 - **Math is LaTeX**: write symbols between `$…$` inside a `<text>` (`weights $w_{ij}$`, `$\mathcal{L}_{\text{KL}}$`) in the paper's notation. The render script typesets them in the paper's math font and macros (`--paper main.tex`) and writes the result into the SVG. Edit only the source `<text>`; never fake math with italic serif text or `<tspan dy>` subscripts (svg-primitives.md §2); the lint flags those as `fake-math`.
+  **Without TeX**, `$…$` cannot be typeset and stays a lint error. Then use words in the drawing ("threshold"), keep the symbols in the caption and say
+  there which word each one belongs to, and list the `$…$` labels to swap in later in the blueprint. Tell the user.
 - **Caption**: draft `<name>.caption.tex` together with the figure (`design-system.md` §12). It is half of the explanation, and the lint compares
   its symbols and panels with the drawing.
 
@@ -113,10 +117,10 @@ Each round:
    - [ ] **Semantics**: every blueprint module and edge is present and correct; solid = forward, dashed = loss; badges and legend match what is drawn.
    - [ ] **Mechanism**: with the labels covered, the unfolded operation still shows what changes; the drawn output follows from the drawn input.
    - [ ] **Notation**: every symbol is defined in the caption or earlier text; each entity has one name across figure, caption and text; sub/superscripts match the body (italic vs upright).
-4. **Reader check** (`reader-check.md`), with fresh subagents that did not draw the figure. A figure can pass every item above and still explain nothing.
-   - *Cold read*, in the first round that has 0 lint errors: a reader who sees only the printed-size image and the caption answers the blueprint questions. A wrong or guessed answer is a defect of the figure.
-   - *Source check*, in the last round: a checker compares arrows, operators, symbols and claims with the paper or code.
-   If you cannot start subagents, do both yourself and say so in the report.
+4. **Reader check** (`reader-check.md`), once a round ends with 0 lint errors, with fresh subagents that did not draw the figure. A figure can pass every item above and still explain nothing.
+   - *Source check* first: a checker compares arrows, operators, symbols and claims with the paper or code.
+   - *Cold read* next: a reader who sees only the printed-size image and the caption answers the blueprint questions. A wrong or guessed answer is a defect of the figure.
+   The checks and the renders for their fixes do not count toward the three rounds. If you cannot start subagents, follow `reader-check.md` §4 and report the cold read as not done.
 5. Fix, then re-render. Stop when there are **0 errors**, every checklist item passes and the reader questions are answered from the picture, or a remaining warning is a deliberate choice you can justify (say which, and why). Lint warnings are hints, not verdicts: a warning you have inspected and judged fine needs no change.
 
 After round 3, stop iterating even if minor issues remain, and list them in the report.

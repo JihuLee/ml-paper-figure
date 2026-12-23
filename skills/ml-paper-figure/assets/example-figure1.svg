@@ -99,15 +99,15 @@
 
   <!-- ===== edges (under modules) ===== -->
   <path id="e-img-enc" class="edge" d="M 68 140 L 92 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path id="e-enc-feat" class="edge" d="M 178 140 L 216 140" fill="none" stroke="#3A6A9E" stroke-width="1.6" marker-end="url(#ah-frozen)"/>
+  <path id="e-enc-feat" class="edge" d="M 178 140 L 216 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
   <path id="e-feat-head" class="edge" d="M 252 140 L 276 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
   <path id="e-head-sample" class="edge" d="M 362 140 L 364 140 Q 372 140 372 132 L 372 108 Q 372 100 380 100 L 392 100" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
   <path id="e-head-umap" class="edge" d="M 362 140 L 364 140 Q 372 140 372 148 L 372 172 Q 372 180 380 180 L 392 180" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
   <path id="e-sample-gate" class="edge" d="M 494 100 L 508 100 Q 516 100 516 108 L 516 131" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
   <path id="e-umap-gate" class="edge" d="M 494 180 L 508 180 Q 516 180 516 172 L 516 149" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
   <path id="e-gate-out" class="edge" d="M 523 140 L 547 140" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-  <path id="e-out-dec" class="edge" d="M 577 140 L 613 140" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-  <path id="e-dec-yhat" class="edge" d="M 691 140 L 724 140" fill="none" stroke="#3B806A" stroke-width="1.6" marker-end="url(#ah-train)"/>
+  <path id="e-out-dec" class="edge" d="M 577 140 L 613 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path id="e-dec-yhat" class="edge" d="M 691 140 L 724 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
   <path id="e-yhat-ltask" class="edge" d="M 746 200 L 746 218" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
   <path id="e-head-lkl" class="edge" d="M 320 167 L 320 218" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
 

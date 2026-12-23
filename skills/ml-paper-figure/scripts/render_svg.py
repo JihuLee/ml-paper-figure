@@ -1398,7 +1398,8 @@ def outline_pdf_text(pdf, chromium_kind, chromium_path, tool=None):
     with tempfile.TemporaryDirectory(prefix="mlfig_") as td:
         osvg, opdf = Path(td) / "outlined.svg", Path(td) / "outlined.pdf"
         if tool == "pdftocairo":
-            r = run(["pdftocairo", "-svg", pdf, str(osvg)])
+            # without these flags pdftocairo shrinks and centres a page whose height is not a whole point
+            r = run(["pdftocairo", "-svg", "-noshrink", "-nocenter", pdf, str(osvg)])
             if r.returncode != 0 or not osvg.exists():
                 raise RuntimeError(f"pdftocairo -svg failed: {(r.stderr or '').strip()[-300:]}")
         elif tool == "pymupdf":
@@ -1493,7 +1494,12 @@ def check_pdf(pdf, wpt, hpt, png, first_family):
             with tempfile.TemporaryDirectory(prefix="mlfig_") as td:
                 dpi = ref.width / (wpt / 72.0)
                 run(["pdftoppm", "-png", "-singlefile", "-r", f"{dpi:.2f}", pdf, str(Path(td) / "p")])
-                got = Image.open(Path(td) / "p.png").convert("L").resize(ref.size)
+                got = Image.open(Path(td) / "p.png").convert("L")
+                if got.width != ref.width:
+                    got = got.resize((ref.width, round(got.height * ref.width / got.width)))
+                page = Image.new("L", ref.size, 255)   # the page is up to 1pt taller than the figure: align at the top
+                page.paste(got, (0, 0))
+                got = page
                 diff = ImageStat.Stat(ImageChops.difference(ref, got)).mean[0] / 255.0
             info["png_pdf_diff"] = round(diff, 4)
             if diff > 0.03:
