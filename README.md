@@ -44,6 +44,26 @@ Before drawing, the agent asks once which style you want, with a recommendation,
 the paper does not say. Name a style in your request to skip the question. The agent then writes `figure1.blueprint.md`, `figure1.svg`, `figure1.caption.tex`, then `figure1.pdf` and `figure1.png`,
 and reports the smallest printed font size, what the readers found, and any accepted warnings.
 
+## Design philosophy
+
+**A reader who has not seen the paper should be able to say, from the figure and its caption, what is new and how it works.**
+
+| Principle | Why |
+|---|---|
+| One focal point: the accent color marks only the contribution | A reviewer looks for what is new first |
+| Draw what the method does, not a box with its name | "Gating Module" does not tell what happens to the input |
+| One mark, one meaning | Readers look for a meaning in every color and dashed line |
+| Never color alone | Black-and-white print and color vision deficiency; the default palette starts from the Okabe–Ito hues |
+| Sizes are set in printed points | Text that looks large on screen can print below 6pt |
+| Whoever draws the figure does not grade it | Knowing the paper fills every gap, so a fresh reader checks it |
+
+The meaning of colors and arrows is fixed; only the look changes with the style. The three looks match what
+[PaperBanana](https://arxiv.org/abs/2601.23265) reports for NeurIPS 2025 figures: soft pastels overall, near-grayscale
+with one accent for theory papers, and a friendly, narrative look for agent papers.
+
+These are defaults, not laws. Exact colors, spacing and type sizes follow common practice and judgment, and the readers so far were
+AI agents, not people.
+
 ## Styles
 
 A style preset sets colors, outlines, corners and padding. What the parts mean stays the same in every preset: one accent for the
