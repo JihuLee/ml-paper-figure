@@ -40,13 +40,13 @@ lint needs Chromium. Without it the checks are approximate, so lean harder on th
    - flows: forward data (solid), losses/supervision (dashed), gradients/feedback, skip connections, inference-only vs training-only paths;
    - the conventional shape of each component (`design-system.md` §6): a pretrained model is a layer stack or trapezoid, a head a small trapezoid with its function, a feature vector a segmented bar, input views a thumbnail grid. Model components are never plain text boxes.
    For a paper without a trained network at its centre (dataset, benchmark, agent, algorithm, theory), extract instead: the sources, one item or state, what is
-   done to it at each step, the decisions with their conditions, the loops with their stop rule, and what is measured or guaranteed.
+   done to it at each step, who holds what and what is sent between parties, the decisions with their conditions, the loops with their stop rule, and what is measured or guaranteed.
    From code: `__init__` lists modules, `forward()` gives the order and shapes, `requires_grad_(False)`/`.eval()`/`torch.no_grad()` mark frozen parts, and loss terms come from the training step.
    If the source does not say what is novel or what is frozen, ask one short question. Otherwise proceed with reasonable assumptions and state them.
 2. **Write the reader questions** (`reader-check.md` §1): the common questions that apply to every paper, plus one drawn from this
    paper's own claim, each with the answer the source gives. They decide what the figure must show, and Phase 3 tests them on a fresh reader.
 3. **Pick the one operation to unfold** (`design-system.md` §6.1): the step inside the contribution that a name alone does not explain.
-   Classify it (select, weight, merge/split, match, iterate, or one item for a dataset or benchmark) and draw what happens to the values, not a box with its name. Everything else stays compact.
+   Classify it (select, weight, combine, merge/split, match, iterate, or one item for a dataset or benchmark) and draw what happens to the values, not a box with its name. Everything else stays compact.
 4. **Fix the canvas**: target venue and width, and `viewBox` from the table in `design-system.md` §2. The default is 2 units per printed pt, e.g. NeurIPS `800 × ~300`.
 5. **Write the blueprint** to `<name>.blueprint.md` next to the figure, and summarise it to the user in a few lines. Files go where the user keeps
    paper figures (default: `figures/` in their project):
@@ -60,7 +60,7 @@ questions:                    # reader-check.md §1; expected answers come from 
   - {q: "Which part is new, and how does it differ from the usual way?", a: "...", source: "Sec. 1"}
   - {q: "What does the new part do to what it receives?", a: "...", source: "Sec. 3.2, Eq. 4"}
   - {q: "<how the contribution produces its claimed effect>", a: "...", source: "abstract; Sec. 3.2"}
-unfold: {module: <id>, kind: "select | weight | merge | match | iterate | item", shows: "what the reader sees change"}   # design-system.md §6.1
+unfold: {module: <id>, kind: "select | weight | combine | merge | match | iterate | item", shows: "what the reader sees change"}   # design-system.md §6.1
 stages:                       # card x-ranges tile the width with gaps; cards share one y-range
   - id: a
     title: "(a) Frozen Encoder"
@@ -131,7 +131,7 @@ After round 3, stop iterating even if minor issues remain, and list them in the 
 python3 "$SKILL_DIR/scripts/render_svg.py" <name>.svg --target <venue> --export
 ```
 
-This produces `<name>.pdf` (vector, page size equals the printed width, so its text sizes are the real printed sizes), a high-res `<name>.png` (3 px/u, or `--dpi 300`), and PDF checks: single page, fonts embedded, only Type 1 / TrueType fonts (Type 3 is an error), no rasterised content, and the PDF matching the PNG. If the renderer would embed Type 3 fonts for the sans text (Chromium does this for CFF fonts such as Inter `.otf` or TeX Gyre `.otf`, and NeurIPS/ICML-style checkers reject them), that text is converted to vector outlines automatically (`--pdf-text auto|fonts|outline`; needs pdftocairo or PyMuPDF). To keep real fonts, pass TrueType versions of the figure fonts with `--font-dir` (svg-primitives.md §9). `$…$` math is stamped in afterwards from pdflatex output, so the PDF carries the real Type 1 math fonts (e.g. CMMI6 with CMMI5 scripts); the report lists the fonts and their printed sizes. It also removes the review images. Then give the user:
+This produces `<name>.pdf` (vector, page size equals the printed width, so its text sizes are the real printed sizes), a high-res `<name>.png` (3 px/u, or `--dpi 300`), and PDF checks: single page, fonts embedded, only Type 1 / TrueType fonts (Type 3 is an error), no rasterised content, and the PDF matching the PNG. If the renderer would embed Type 3 fonts for the sans text (Chromium does this for CFF fonts such as Inter `.otf` or TeX Gyre `.otf`, and NeurIPS/ICML-style checkers reject them), that text is converted to vector outlines automatically (`--pdf-text auto|fonts|outline`; needs pdftocairo or PyMuPDF). To keep real fonts, pass TrueType versions of the figure fonts with `--font-dir` (svg-primitives.md §9). `$…$` math is stamped in afterwards from pdflatex output, so the PDF carries the real Type 1 math fonts (e.g. CMMI6 with CMMI5 scripts); the report lists the fonts and their printed sizes. It also removes the review images, so finish the reader check first or pass `--keep-review`. Then give the user:
 
 - the files (`.svg` source, `.pdf` for LaTeX, `.png` for slides/preview, `.caption.tex` for the caption draft);
 - a LaTeX snippet matching the target width, with the caption draft filled in:

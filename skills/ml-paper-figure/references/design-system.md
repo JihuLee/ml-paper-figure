@@ -99,7 +99,7 @@ Text colours: primary `#1F2933` (module names, titles), secondary `#4B5563` (sub
 
 Rules:
 - **One accent.** The proposed orange appears only on the contribution (and the trainable flame badge).
-- **Arrow colour means the kind of flow, not the module it leaves.** All forward arrows use the `data` ink; only the arrows inside the contribution may use the `proposed` ink. Loss and supervision paths use the `loss` ink, conditioning the `aux` ink. Readers look for a meaning in every extra arrow colour, so do not add one per role.
+- **Arrow colour means the kind of flow, not the module it leaves.** All forward arrows use the `data` ink; only the arrows that the contribution adds may use the `proposed` ink (put "added by ours" in the legend if they mix with ordinary ones). Loss and supervision paths use the `loss` ink, conditioning the `aux` ink. Readers look for a meaning in every extra arrow colour, so do not add one per role.
 - The proposed module also gets a thicker outline (1.6u vs 1.2u), so it stays the focal point in grayscale print.
 - **Never encode meaning by colour alone.** Pair it with a label, line style (solid vs dashed), badge or shape. Blue vs orange is the primary contrast and is safe for all common colour-vision deficiencies.
 - Use at most 4–5 roles in one figure. Mini visualisations (thumbnails, heatmaps) may be slightly more saturated but stay soft.
@@ -181,6 +181,7 @@ operation, not by the topic of the paper (templates in svg-primitives.md §5.9):
 | select / route / filter | top-k routing, retrieval, pruning, data filtering | all candidates; the chosen ones in the role colour, the others kept as dashed ghosts |
 | weight / gate / mask | attention, confidence weighting, loss masking | the same cells before and after, with the weight as shade; what is suppressed fades |
 | merge / split / reshape | patch merging, token fusion, chunking | the same pieces in the same colours on both sides; length stands for size |
+| combine / correct | residual or guidance terms, control variates, momentum, steering vectors | the terms as small arrows or bars with `+`, `−`, `=` between them; the result drawn with its uncorrected version ghosted |
 | match / contrast | assignment, contrastive loss, alignment | the pairs, matched ones highlighted; or the points before and after the objective |
 | iterate / refine | denoising, decoding, agent loops, self-training | the first, a middle and the last state, plus the loop arrow with its stop condition |
 
@@ -209,7 +210,7 @@ reduce the other to a label, an operator or a plain loop arrow.
 
 | Flow | Style | Width | Colour |
 |---|---|---|---|
-| forward data | solid + arrowhead | 1.6u | `data` ink (`proposed` ink inside the contribution) |
+| forward data | solid + arrowhead | 1.6u | `data` ink (`proposed` ink for what the contribution adds) |
 | loss / supervision | dashed `5 3.5` + arrowhead | 1.4u | `loss` ink |
 | gradient / feedback (optional) | dotted `2 2.5` + arrowhead | 1.2u | `loss` ink |
 | skip / residual | solid, routed above the spine | 1.2u | `data` ink |
@@ -219,7 +220,7 @@ reduce the other to a label, an operator or a plain loop arrow.
 - **Crossings.** Avoid them by reordering modules first. If one is unavoidable, cross at 90°, away from corners. Never let two edges share a segment unless it is a deliberate fan-out from one port.
 - **Edge labels.** T3, centred 6u above a horizontal segment or 6u right of a vertical one. A label never sits on the line, except with a white halo marked `class="on-edge"`.
 - **Decisions.** Leave the decision from separate ports, one per outcome, and label each branch with its condition (`below threshold`, `mismatch`). Never let a branch start without a condition.
-- **Control loops** (agents, decoding, self-training). One return arrow below the main flow, labelled with what repeats and when it stops (`next step, until solved`).
+- **Control loops** (agents, decoding, self-training). One return arrow below the main flow, labelled with what repeats and when it stops (`next step, until solved`). Put the loop in its own container; a result that accumulates over the loop leaves the container, not the last step inside it.
 - **Feedback paths** (loss → earlier module) run outside the main flow, through the gap below the cards.
 
 ## 8. Badges, legend, annotations
@@ -242,6 +243,8 @@ reduce the other to a label, an operator or a plain loop arrow.
 ## 10. Adapting the defaults
 
 - **Prior work vs ours:** same items, same order and same scale in both panels; grey out the prior method and put the accent only on what changed. The prior panel may drop every step that is not part of the contrast, so it is usually the smaller one (20–35 % of the canvas).
+- **Problem → method → effect:** when the point is what the method fixes, show the problem in (a), the mechanism in (b) and the same picture as (a) with the fix in (c). Panels (a) and (c) share scale and layout, and the caption says if the improvement drawn in (c) is illustrative.
+- **Several parties** (server and clients, agents, teacher and student sites): one container per party, a card stack for many identical ones. Draw what each party keeps inside its container and label every crossing arrow with what is sent. A cycle between two rows is fine: one direction on the left, the other on the right.
 - **Training vs inference:** separate panels (a)/(b), or a dashed `aux` region labelled "training only".
 - **Column-width figure:** top → bottom flow, viewBox ≈ 470 wide, and fewer elements rather than smaller text.
 - **Existing house style:** if the user shares earlier figures or a palette, match them and keep the role semantics.
@@ -261,7 +264,7 @@ reduce the other to a label, an operator or a plain loop arrow.
 ## 12. Caption
 
 The figure shows the mechanism; the caption says how to read it. Draft `<name>.caption.tex` (the text that goes inside
-`\caption{}`) while drawing. Most captions need 40–100 words, in this order:
+`\caption{}`) while drawing. Most captions need 40–100 words, more only when the drawing uses words for symbols because LaTeX is missing. Order:
 
 1. **Claim.** One bold sentence with the point of the figure, not its topic: "**X does A by B**", not "Overview of X".
 2. **Walk-through.** The main path in reading order, using the panel letters and the exact names drawn in the figure.

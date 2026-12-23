@@ -348,6 +348,8 @@ python3 $G vector 184 696 12 60 --values "0.63,0.05,0.64,0.06,0.63" --fill "#4B5
 python3 $G grid 0 0 36 36 --rows 6 --cols 6 --gap 0.8 --mode heat --seed 2 --print-values
 ```
 
+- **combine / correct**: one small tile per term with an arrow from a dot, operators between the tiles, and in the last tile the
+  resulting arrow plus the uncorrected one as a dashed ghost. Compute the result by adding the drawn vectors.
 - **merge / split**: repeat the same coloured cells on both sides; 2 + 2 cells become one bar of the summed length.
 - **match / contrast**: a small score table with the matched cells filled in the role colour, or two scatters (before,
   after) with the same points and an arrow between them.
