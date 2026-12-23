@@ -4,7 +4,9 @@ Run from the repository root:  python3 -m unittest discover -s tests
 """
 import contextlib
 import io
+import subprocess
 import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -52,6 +54,41 @@ class Check(unittest.TestCase):
         pre = r"\newcommand{\feat}{\mathbf{h}}"
         self.assertEqual(cc.check(fig(r"$\feat_t$"), r"State $\mathbf{h}$.", pre)["missing_symbols"], [])
         self.assertEqual(cc.check(fig(r"$\mathbf{h}$"), r"State \(\feat\).", pre)["missing_symbols"], [])
+
+    def test_paper_macros_in_the_caption_text(self):
+        drawn = fig(r"$K_{\mathrm{enc}}$")
+        for body in (r"$K_{\mathrm{enc}}$", r"\(K_{\mathrm{enc}}\)", r"\ensuremath{K_{\mathrm{enc}}}",
+                     r"$K_{\mathrm{enc}}$\xspace", r"\ensuremath{\base_{\mathrm{enc}}}"):
+            pre = rf"\newcommand{{\base}}{{K}}\newcommand{{\Kenc}}{{{body}}}"
+            for use in (r"The encoder \Kenc selects.", r"The encoder \Kenc{} selects.", r"The encoder (\Kenc).", r"Encoder $\Kenc$."):
+                self.assertEqual(cc.check(drawn, use, pre)["missing_symbols"], [], (body, use))
+
+    def test_macros_do_not_hide_a_symbol_the_caption_lacks(self):
+        pre = r"\newcommand{\Kenc}{$K_{\mathrm{enc}}$}\newcommand{\Kdec}{$K_{\mathrm{dec}}$}"
+        drawn = fig(r"$K_{\mathrm{enc}}$", r"$K_{\mathrm{dec}}$", "$z$")
+        self.assertEqual(cc.check(drawn, r"The encoder \Kenc{} selects.", pre)["missing_symbols"], ["K_dec", "z"])
+        self.assertEqual(cc.check(drawn, r"The encoder \Kenc{} selects.")["missing_symbols"], ["K_enc", "K_dec", "z"])
+        # a macro mentioned only in a comment does not count
+        self.assertEqual(cc.check(fig("$z$"), "Text. % \\zz", r"\newcommand{\zz}{$z$}")["missing_symbols"], ["z"])
+
+    def test_recursive_and_empty_macros_end(self):
+        cc.check(fig("$x$"), r"\x and \e{} and \ensuremath{", r"\newcommand{\x}{\x \x}\newcommand{\e}{}")
+
+    def test_render_script_reads_the_macros_of_the_paper(self):
+        script = Path(cc.__file__).with_name("render_svg.py")
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "main.tex").write_text("\\documentclass{article}\n\\newcommand{\\Kenc}{$K_{\\mathrm{enc}}$}\n"
+                                        "\\begin{document}x\\end{document}\n", encoding="utf-8")
+            (d / "f.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200">'
+                                     r'<text x="100" y="100" font-size="15">$K_{\mathrm{enc}}$</text></svg>', encoding="utf-8")
+            for caption, warned in ((r"The encoder \Kenc{} selects.", False), ("The encoder selects.", True)):
+                (d / "f.caption.tex").write_text(caption, encoding="utf-8")
+                for extra in ([], ["--no-macros"]):
+                    r = subprocess.run([sys.executable, str(script), str(d / "f.svg"), "--paper", str(d / "main.tex"), "--check",
+                                        "--no-browser", *extra], capture_output=True, text=True)
+                    self.assertIn("RESULT", r.stdout, r.stderr)
+                    self.assertEqual("caption-symbol" in r.stdout, warned, (caption, extra, r.stdout))
 
     def test_panel_ranges(self):
         self.assertEqual(cc.panels("(a)--(c) and (e, f)"), set("abcef"))
