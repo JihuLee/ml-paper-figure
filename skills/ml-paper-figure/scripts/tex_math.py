@@ -448,7 +448,8 @@ def build_document(snippets, preamble):
         r"\pagestyle{empty}",
         r"\newbox\tmbox",
         r"\makeatletter",
-        r"\newcommand\tmsnip[3]{\setbox\tmbox\hbox{\fontsize{#1}{#1}\selectfont"
+        # \check@mathfonts sets \sf@size and \ssf@size for this text size; otherwise only the formula itself does
+        r"\newcommand\tmsnip[3]{\setbox\tmbox\hbox{\fontsize{#1}{#1}\selectfont\check@mathfonts"
         r"\typeout{TMSIZE:\f@size,\sf@size,\ssf@size}\color[HTML]{#2}$#3$}%",
         r"  \typeout{TMBOX:\the\wd\tmbox,\the\ht\tmbox,\the\dp\tmbox}%",
         r"  \ifdim\wd\tmbox<0.01pt \setbox\tmbox\hbox to 0.01pt{\hss}\fi",

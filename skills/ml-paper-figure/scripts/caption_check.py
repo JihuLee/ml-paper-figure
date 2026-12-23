@@ -26,6 +26,7 @@ WRAP = set("""hat tilde bar vec dot ddot check breve widehat widetilde overline 
 mathscr mathsf bm boldsymbol""".split())
 SAME = {"widehat": "hat", "widetilde": "tilde", "overline": "bar", "boldsymbol": "bm"}
 WORDS = {"text", "mathrm", "textrm", "textsf", "textbf", "textit", "operatorname", "mathit", "mathop"}
+MATH = re.compile(r"(?<!\\)\$(.+?)(?<!\\)\$|\\\((.+?)\\\)", re.S)      # $...$ or \(...\)
 NUMBER_SETS = set("RNZQCE")          # \mathbb{R}, \mathbb{E}: standard, never defined in a caption
 
 
@@ -128,6 +129,8 @@ def zero_arg_macros(preamble):
 
 
 def expand(tex, macros):
+    """Macros replaced inside math. A definition may bring its own $...$, which is dropped there."""
+    macros = {k: re.sub(r"(?<!\\)\$|\\[()]", "", v) for k, v in macros.items()}
     for _ in range(5):
         new = re.sub(r"\\([A-Za-z]+)", lambda m: macros[m.group(1)] + " " if m.group(1) in macros else m.group(0), tex)
         if new == tex:
@@ -136,8 +139,32 @@ def expand(tex, macros):
     return re.sub(r"\\ensuremath\s*\{", "{", tex)
 
 
+def _math_macros(text):
+    """\\ensuremath{X} in running text -> $X$"""
+    out, pos = [], 0
+    for m in re.finditer(r"\\ensuremath\s*(?=\{)", text):
+        if m.start() >= pos:
+            arg, end = _arg(text, m.end())
+            out += [text[pos:m.start()], "$" + arg.replace("$", "") + "$"]
+            pos = end
+    return "".join(out) + text[pos:]
+
+
+def expand_text(text, macros, depth=5):
+    """Macros replaced in a caption: \\Kenc or \\Kenc{} in running text may stand for a whole $...$."""
+    out, pos = [], 0
+
+    def running(t):
+        new = _math_macros(re.sub(r"\\([A-Za-z]+)", lambda m: macros.get(m.group(1)) or m.group(0), t))
+        return expand_text(new, macros, depth - 1) if new != t and depth else new
+    for m in MATH.finditer(text):
+        out += [running(text[pos:m.start()]), "$" + expand(m.group(1) or m.group(2), macros) + "$"]
+        pos = m.end()
+    return "".join(out) + running(text[pos:])
+
+
 def caption_math(caption):
-    return [a or b for a, b in re.findall(r"(?<!\\)\$(.+?)(?<!\\)\$|\\\((.+?)\\\)", caption, re.S)]
+    return [a or b for a, b in MATH.findall(caption)]
 
 
 def strip_comments(tex):
@@ -188,8 +215,8 @@ def check(root, caption, preamble=""):
     caption = strip_comments(caption)
     drawn, pans = figure_content(root, macros)
     known = set()
-    for seg in caption_math(caption):
-        known |= set(symbols(expand(seg, macros)))
+    for seg in caption_math(expand_text(caption, macros)):
+        known |= set(symbols(seg))
     prose = re.sub(r"\$.+?\$|\\\(.+?\\\)", " x ", caption, flags=re.S)
     prose = re.sub(r"\\label\s*\{[^}]*\}|\\[A-Za-z]+\*?", " ", prose)
     words = re.findall(r"[A-Za-z0-9][\w'-]*", prose)

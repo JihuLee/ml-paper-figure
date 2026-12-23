@@ -68,6 +68,15 @@ class SizeStrings(unittest.TestCase):
         self.assertNotIn("\\DeclareMathSizes{6.552}{6.552}{5}{5}", tm.build_document([{"tex": "x", "pt": 6.552}], pre))
 
 
+class SnippetDocument(unittest.TestCase):
+    def test_math_sizes_are_set_before_they_are_logged(self):
+        # LaTeX 2026-06-01 leaves \sf@size undefined until the first formula; it may also hold the previous size
+        doc = tm.build_document([{"tex": "x", "pt": 6}], "")
+        snip = doc[doc.index("\\newcommand\\tmsnip"):]
+        self.assertLess(snip.index("\\selectfont"), snip.index("\\check@mathfonts"))
+        self.assertLess(snip.index("\\check@mathfonts"), snip.index("\\sf@size"))
+
+
 @unittest.skipUnless(shutil.which("latex") or shutil.which("pdflatex"), "LaTeX not installed")
 class Typesetting(unittest.TestCase):
     def test_script_size_set_by_latex(self):
@@ -76,6 +85,24 @@ class Typesetting(unittest.TestCase):
         fs, sc, ssc = r["sizes"][0]
         self.assertAlmostEqual(fs, 6.552, places=3)
         self.assertGreaterEqual(sc, tm.MIN_SCRIPT_PT)
+
+    def check_sizes(self, *snippets):
+        """Every snippet of one document must report the sizes that belong to its own text size."""
+        pre = tm.paper_preamble()[0]
+        r = tm.compile_snippets([{"tex": t, "pt": pt, "color": "000000"} for t, pt in snippets], pre, svg=False)
+        self.assertEqual(len(r["sizes"]), len(snippets))
+        for (tex, pt), (fs, sc, ssc) in zip(snippets, r["sizes"]):
+            want = tm.effective_sizes(pt, pre)
+            self.assertAlmostEqual(fs, pt, places=3, msg=tex)
+            self.assertAlmostEqual(sc, want[0], places=2, msg=f"{tex} at {pt}pt")
+            self.assertAlmostEqual(ssc, want[1], places=2, msg=f"{tex} at {pt}pt")
+
+    def test_each_size_in_a_document_reports_its_own_scripts(self):
+        self.check_sizes(("w_{ij}", 6.55), ("d_k", 7.56), ("d_k", 10), ("w_{ij}", 6.55))
+
+    def test_first_snippet_without_a_script(self):
+        self.check_sizes(("x", 6.55), ("d_k", 7.56))
+        self.check_sizes(("x", 7.56), ("y", 6))
 
 
 if __name__ == "__main__":

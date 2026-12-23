@@ -1550,9 +1550,15 @@ def _num(v, default=0.0):
         return default
 
 
-def caption_lint(path, root, svg_text, notes):
+def caption_lint(path, root, svg_text, notes, paper=None):
     """Issues for symbols and panels the figure shows but its caption never mentions."""
-    res = caption_check.check(root, path.read_text(encoding="utf-8"), read_tex_setup(svg_text)[0] or "")
+    preamble = read_tex_setup(svg_text)[0] or ""
+    if paper:       # the caption uses the paper's macros even when the figure's math was not typeset with them
+        try:
+            preamble = tex_math.paper_preamble(paper)[0]
+        except tex_math.TexError:
+            pass    # already reported by typeset_math
+    res = caption_check.check(root, path.read_text(encoding="utf-8"), preamble)
     if not res["words"]:
         return [issue("warn", "caption-empty", f"{path.name} has no text yet; draft the caption (design-system.md §12)")]
     notes.append(f"caption: {path.name}, {res['words']} words")
@@ -1987,7 +1993,7 @@ def main(argv=None):
     static += tex_issues + style_lint(svg_text)
     cap_path = Path(a.caption).expanduser() if a.caption else svg_path.with_name(f"{stem}.caption.tex")
     if cap_path.is_file():
-        static += caption_lint(cap_path, meta["root"], svg_text, notes)
+        static += caption_lint(cap_path, meta["root"], svg_text, notes, a.paper)
     elif a.export:
         notes.append(f"caption: no {cap_path.name}; the figure ships without a caption draft")
 
