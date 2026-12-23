@@ -215,7 +215,8 @@ when the last run is too short for an arrowhead.
 ### 4.2 Ports, fan-out, junctions
 
 - Ports are side midpoints: right `(x+w, y+h/2)`, left `(x, y+h/2)`, top `(x+w/2, y)`, bottom `(x+w/2, y+h)`. For two edges on one side use `h/3` and `2h/3`.
-- Fan-out from one port: separate paths that share the start point and split after a ≥ 8u common stub. The lint does not flag a shared start. Add a junction dot where a trunk splits: `<circle cx= cy= r="2.2" fill="<ink>"/>`.
+- Fan-out from one port: separate paths that share the start point and split after a ≥ 8u common stub. The lint does not flag a shared start. Add a junction dot where a trunk splits: `<circle cx= cy= r="2.2" fill="<ink>"/>`, and start the second branch at the dot.
+- Arrows that end on a group of small items (patches, tokens, table cells) need a filled frame behind the items, outside any `data-lint="ignore"` group; otherwise the lint reports `arrow-tip-gap`.
 - Fan-in: separate paths into distinct ports, or merge onto an operator circle (§5.5).
 - Skip/residual connections arc over the spine: VHV upward with m = card.y + 48 or so, clear of titles.
 
@@ -321,6 +322,40 @@ symbol as LaTeX (`$\sigma$`, `$\mathrm{softmax}$`). Name it under the shape when
 <use xlink:href="#glyph-sigmoid" x="537" y="592"/>
 <use class="badge" xlink:href="#badge-train" x="554" y="578"/>
 ```
+
+### 5.9 Operation views (what the unfolded operation does)
+
+One template per kind of operation in design-system.md §6.1, rendered in the bottom row of the gallery. Adapt the
+counts and labels to the paper. Put the cells in a `<g data-lint="ignore">`, and draw the frame or module that arrows
+attach to outside that group, or the lint finds no border at the arrowhead.
+
+```xml
+<!-- select: all candidates stay visible; ghosts = not chosen -->
+<g data-lint="ignore" stroke-width="1.2">
+  <rect x="20" y="696" width="44" height="12" rx="3" fill="#FFFFFF" stroke="#A3AEBD" stroke-dasharray="3 2.5"/>
+  <rect x="20" y="712" width="44" height="12" rx="3" fill="#FDEBDC" stroke="#E79A5D"/>
+  <rect x="20" y="728" width="44" height="12" rx="3" fill="#FFFFFF" stroke="#A3AEBD" stroke-dasharray="3 2.5"/>
+  <rect x="20" y="744" width="44" height="12" rx="3" fill="#FDEBDC" stroke="#E79A5D"/>
+</g>
+```
+
+```bash
+G="$SKILL_DIR/scripts/svg_geom.py"
+# weight: input shades, weights, and their product, so that the output follows from the two inputs
+python3 $G vector 120 696 12 60 --values "0.7,0.5,0.8,0.6,0.7" --fill "#4B5768" --stroke "#A3AEBD"
+python3 $G vector 152 696 12 60 --values "0.9,0.1,0.8,0.1,0.9" --fill "#D9772F" --stroke "#E79A5D"
+python3 $G vector 184 696 12 60 --values "0.63,0.05,0.64,0.06,0.63" --fill "#4B5768" --stroke "#A3AEBD"
+# --print-values prints the shades of a noise or heat grid, to compute the next grid from them
+python3 $G grid 0 0 36 36 --rows 6 --cols 6 --gap 0.8 --mode heat --seed 2 --print-values
+```
+
+- **combine / correct**: one small tile per term with an arrow from a dot, operators between the tiles, and in the last tile the
+  resulting arrow plus the uncorrected one as a dashed ghost. Compute the result by adding the drawn vectors.
+- **merge / split**: repeat the same coloured cells on both sides; 2 + 2 cells become one bar of the summed length.
+- **match / contrast**: a small score table with the matched cells filled in the role colour, or two scatters (before,
+  after) with the same points and an arrow between them.
+- **iterate**: three thumbnails of the same object (first, middle, last) with `…` between them, and a loop arrow routed
+  below that carries the stop condition.
 
 ## 6. Mini visualisations (optional `<defs>`)
 
@@ -445,7 +480,7 @@ Chromium, librsvg, cairosvg, resvg and Inkscape agree on:
 - `<use xlink:href="#g-id">` pointing at a `<g>` in `<defs>` (avoid `<symbol>` sizing), with `xmlns:xlink` declared on the root;
 - `<marker markerUnits="userSpaceOnUse" orient="auto">`, one marker per colour.
 
-Avoid these, which the lint warns about: `filter` (drop shadows rasterise in PDF), `mix-blend-mode`, `dominant-baseline`,
+Avoid `opacity` on a `<g>` (it rasterises in the PDF; use `fill-opacity` or pre-blended colours). Also avoid these, which the lint warns about: `filter` (drop shadows rasterise in PDF), `mix-blend-mode`, `dominant-baseline`,
 `alignment-baseline`, `textLength`, `context-stroke`, `orient="auto-start-reverse"`, CSS `var(--x)`, `<foreignObject>`,
 `@import`/`@font-face`, external `href`s, emoji. Use `clip-path` only when unavoidable.
 
@@ -475,6 +510,7 @@ python3 $G cuboid 330 164 28 44 --depth 10 --fill "#FDEBDC" --stroke "#E79A5D"
 python3 $G layers 400 560 52 64 --n 4 --pad 6 --gap 3                                # pretrained model (layer stack)
 python3 $G vector 480 564 12 56 --cells 6 --shade --fill "#3A6A9E"                    # feature vector
 python3 $G grid 0 0 36 36 --rows 6 --cols 6 --gap 0.8 --mode heat --seed 2 --color "#D9772F"
+python3 $G grid 0 0 36 36 --values "0.1,0.9;0.4,0.2" --color "#D9772F"                # exact shades (also: vector --values)
 python3 $G bell 384 298 32 14
 python3 $G label 300 92 96 36 "Fusion" --fs 15 --cls t-mod                           # prints <text> + padding check
 python3 $G width "(b) Uncertainty-Aware Module" --fs 17 --weight 600                 # → 250.7

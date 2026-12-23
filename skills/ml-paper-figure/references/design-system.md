@@ -16,6 +16,7 @@ legible flow, nothing decorative.
 9. Information density
 10. Adapting the defaults
 11. Anti-patterns
+12. Caption
 
 ---
 
@@ -56,7 +57,7 @@ than ~6 sequential steps use two rows (row 1 left→right, a down-turn, row 2 le
 **Stage cards** ((a), (b), (c)) group the 2–4 stages of the method:
 - fill `#F7F8FA`, stroke `#E2E6EC` 1u, `rx` 10–12;
 - title inside, top-left: `(a) Stage Name` in T1, x = card.x + 14, baseline = card.y + 25;
-- the card holding the contribution may be wider (≈ 40–50 % of the canvas); keep context stages compact;
+- the card holding the contribution may be wider (≈ 40–50 % of the canvas, more next to a small prior-work panel); keep context stages compact;
 - skip cards entirely for a single-stage figure, where they add nothing.
 
 **Spacing** (in u; the lint enforces the numbers marked ✓):
@@ -80,7 +81,7 @@ than ~6 sequential steps use two rows (row 1 left→right, a down-turn, row 2 le
 ## 4. Colour palette
 
 Low-saturation pastels derived from the Okabe–Ito colour-blind-safe hues. Each role has a **fill** (box interior),
-a **stroke** (box outline) and an **ink** (text accents, arrows that leave this role, arrowheads, icons).
+a **stroke** (box outline) and an **ink** (text accents, icons, and the arrows allowed in §7).
 
 | Role | Use for | Fill | Stroke | Ink |
 |---|---|---|---|---|
@@ -98,7 +99,8 @@ Text colours: primary `#1F2933` (module names, titles), secondary `#4B5563` (sub
 
 Rules:
 - **One accent.** The proposed orange appears only on the contribution (and the trainable flame badge).
-- **Arrows take the ink of the module they leave**, which shows at a glance who produces what. Loss and supervision paths always use the `loss` ink.
+- **Arrow colour means the kind of flow, not the module it leaves.** All forward arrows use the `data` ink; only the arrows that the contribution adds may use the `proposed` ink (put "added by ours" in the legend if they mix with ordinary ones). Loss and supervision paths use the `loss` ink, conditioning the `aux` ink. Readers look for a meaning in every extra arrow colour, so do not add one per role.
+- **One style, one meaning.** Within a figure, a dashed outline, a fade or a tint always says the same thing. If dashed outlines mark removed items in one panel, do not use them for items that are merely left out of the loss in another.
 - The proposed module also gets a thicker outline (1.6u vs 1.2u), so it stays the focal point in grayscale print.
 - **Never encode meaning by colour alone.** Pair it with a label, line style (solid vs dashed), badge or shape. Blue vs orange is the primary contrast and is safe for all common colour-vision deficiencies.
 - Use at most 4–5 roles in one figure. Mini visualisations (thumbnails, heatmaps) may be slightly more saturated but stay soft.
@@ -148,7 +150,9 @@ per figure is the sweet spot.
 |---|---|
 | generic operation (fusion, pooling, sampling) | rounded rect, `rx` 6–8 |
 | pretrained / frozen large model (VLM, LLM, vision encoder) | layer stack: block of 3–5 slabs crossing the flow (§5.6), or an encoder trapezoid, + frozen badge |
-| encoder (compresses) | trapezoid, wide side toward the input |
+| encoder (compresses) | trapezoid, wide side toward the input. If it keeps the number of tokens (ViT, BERT), a layer stack is more faithful |
+| UNet | hourglass: two trapezoids meeting at a narrow waist; one glyph per drawn step when it runs repeatedly |
+| weight matrix, low-rank factors | cell grids in true proportions; for a product, one factor on top, one at the left and the result in the corner between them |
 | decoder / upsampler / generator | inverted trapezoid, wide side toward the output |
 | small trainable head (linear, logistic, MLP, classifier, probe) | small trapezoid narrowing to its output, with its function inside: sigmoid glyph, `$\sigma$`, `$\mathrm{softmax}$` (§5.8) |
 | feature / embedding vector | bar split into 6–8 cells, optionally shaded like values (§5.7) |
@@ -163,7 +167,45 @@ per figure is the sweet spot.
 | segmentation / dense prediction | segmentation-map thumbnail |
 | add / multiply / element-wise product / concatenate | vector operator circles ⊕ ⊗ ⊙ ∥, matching the paper's symbol (never Unicode glyphs) |
 | loss / objective | pill (`rx` = h/2) in the `loss` palette, label `ℒ_name` |
+| data table, chart or document as an item | small real example: 2–4 rows, 3 bars or a few lines, with the relevant cell or line highlighted |
+| document index, dataset, memory bank | stack of thin rows, retrieved ones filled and the rest ghosted (§6.1); feed the query into it, not out of it |
+| human annotator, user | simple head-and-shoulders glyph in `data` ink |
+| check outcome | vector tick in `train` ink, cross in `loss` ink, always with the value or word next to it |
 | text prompt | `data` chip with the prompt in quotes |
+
+### 6.1 Show what the operation does
+
+A named box tells its name only to readers who already know the method. Unfold **one** operation, the one the
+contribution rests on, and let the reader follow a few values through it. Choose the treatment by the **kind** of
+operation, not by the topic of the paper (templates in svg-primitives.md §5.9):
+
+| Kind | Occurs in, for example | Draw |
+|---|---|---|
+| select / route / filter | top-k routing, retrieval, pruning, data filtering | all candidates; the chosen ones in the role colour, the others kept as dashed ghosts |
+| weight / gate / mask | attention, confidence weighting, loss masking | the same cells before and after, with the weight as shade; what is suppressed fades |
+| merge / split / reshape | patch merging, token fusion, chunking | the same pieces in the same colours on both sides; length stands for size |
+| combine / correct | residual or guidance terms, control variates, momentum, steering vectors | the terms as small arrows or bars with `+`, `−`, `=` between them; the result drawn with its uncorrected version ghosted |
+| match / contrast | assignment, contrastive loss, alignment | the pairs, matched ones highlighted; or the points before and after the objective |
+| iterate / refine | denoising, decoding, agent loops, self-training | the first, a middle and the last state, plus the loop arrow with its stop condition |
+
+If the contribution is a dataset, benchmark or protocol, unfold **one item**: carry a single concrete example through
+the construction or scoring steps, and show one case that passes and one that fails.
+
+A method often combines two kinds. Unfold the one that answers the paper-specific question (reader-check.md §1) and
+reduce the other to a label, an operator or a plain loop arrow.
+
+- Keep identity: a value that survives the operation has the same colour, position or letter on both sides.
+- Be consistent: compute the drawn output from the drawn inputs (`svg_geom.py grid … --values`). A random grid after an
+  operator teaches the wrong thing.
+- A drawn prediction must be possible from the drawn input: do not let a model restore something it never saw.
+- When a panel zooms into one item of the panel before it, title it as an inside view ("Inside one task"), so the arrow does not read as the next step.
+- 3–6 values are enough. Do not print numbers that could pass for results; the small data of one example item is fine.
+  If shades, counts or items are made up, the caption says "illustrative".
+- In an unfolded selection the chosen candidates may take the `proposed` accent even when the candidates themselves are
+  standard modules, because the choice is the contribution.
+- **Ghost** = present but not used: white fill, dashed `3 2.5` outline in `#A3AEBD`, muted label. Do not delete the
+  unused candidates, because without them there is no visible choice.
+- Unfold only what the paper describes. Everything else stays a compact shape, so the figure keeps one focal point.
 
 ## 7. Connectors
 
@@ -173,26 +215,29 @@ per figure is the sweet spot.
 
 | Flow | Style | Width | Colour |
 |---|---|---|---|
-| forward data | solid + arrowhead | 1.6u | ink of the source role |
+| forward data | solid + arrowhead | 1.6u | `data` ink (`proposed` ink for what the contribution adds) |
 | loss / supervision | dashed `5 3.5` + arrowhead | 1.4u | `loss` ink |
 | gradient / feedback (optional) | dotted `2 2.5` + arrowhead | 1.2u | `loss` ink |
-| skip / residual | solid, routed above the spine | 1.2u | source ink |
+| skip / residual | solid, routed above the spine | 1.2u | `data` ink |
+| comparison, equality check | solid line without arrowheads, `=` or `≠` operator circle in the middle | 1.2u | `data` ink |
 | conditioning / auxiliary / inference-only | dashed `5 3.5` | 1.4u | `aux` ink |
 
 - **Crossings.** Avoid them by reordering modules first. If one is unavoidable, cross at 90°, away from corners. Never let two edges share a segment unless it is a deliberate fan-out from one port.
 - **Edge labels.** T3, centred 6u above a horizontal segment or 6u right of a vertical one. A label never sits on the line, except with a white halo marked `class="on-edge"`.
+- **Decisions.** Leave the decision from separate ports, one per outcome, and label each branch with its condition (`below threshold`, `mismatch`). Never let a branch start without a condition.
+- **Control loops** (agents, decoding, self-training). One return arrow below the main flow, labelled with what repeats and when it stops (`next step, until solved`). Put the loop in its own container; a result that accumulates over the loop leaves the container, not the last step inside it.
 - **Feedback paths** (loss → earlier module) run outside the main flow, through the gap below the cards.
 
 ## 8. Badges, legend, annotations
 
-- **Frozen / trainable badges.** A vector icon in a white circle (r = 7.5u) straddling the top-right corner of the module (centre = corner + (−2, +2)). Add them only when the frozen vs trained split matters to the story, and then badge every relevant module, not some.
+- **Frozen / trainable badges.** A vector icon in a white circle (r = 7.5u) straddling the top-right corner of the module (centre = corner + (−2, +2)). Add them only when the frozen vs trained split matters to the story, and then badge every relevant module, not some. Leave them out when everything is trained or nothing is; this overrides the badge in the §6 table.
 - **Legend.** Include it only for encodings a reader cannot guess: line styles, badges, the accent swatch. Put it in one row along the bottom (or in a genuinely empty corner) in T3 text, with ≥ 20u between items. Order: line styles, badges, swatches.
 - **Callouts / zoom-ins.** `highlight` palette, 1u dashed frame, and a thin connector to the enlarged panel.
 - **Step numbers.** Small circles with T3 digits. Do not use Unicode enclosed numerals (①), which depend on the font.
 
 ## 9. Information density
 
-- Budget for a full-width Figure 1: ≤ ~12 modules, ≤ ~15 edges, ≤ ~40 text items. Anything beyond belongs in a later figure or an inset.
+- Budget for a full-width Figure 1: ≤ ~12 modules, ≤ ~15 edges, ≤ ~40 text items. Anything beyond belongs in a later figure or an inset. A greyed prior-work panel and the cells of one example table do not count.
 - **Labels are names, not sentences**: ≤ 3 words and ≤ 2 lines per box. The lint warns when one box holds more than 8
   words or 3 lines (`verbose-label`).
 - **Show, don't describe.** Input and preprocessing blocks are where sentences creep in ("resize to 224×224, normalise
@@ -202,7 +247,9 @@ per figure is the sweet spot.
 
 ## 10. Adapting the defaults
 
-- **Prior work vs ours:** two panels at identical scale and layout; grey out the prior method and put the accent only on what changed.
+- **Prior work vs ours:** same items, same order and same scale in both panels; grey out the prior method and put the accent only on what changed. The prior panel may drop every step that is not part of the contrast, so it is usually the smaller one (20–35 % of the canvas).
+- **Problem → method → effect:** when the point is what the method fixes, show the problem in (a), the mechanism in (b) and the same picture as (a) with the fix in (c). Panels (a) and (c) share scale and layout, and the caption says if the improvement drawn in (c) is illustrative.
+- **Several parties** (server and clients, agents, teacher and student sites): one container per party, a card stack for many identical ones. Draw what each party keeps inside its container and label every crossing arrow with what is sent. A cycle between two rows is fine: one direction on the left, the other on the right.
 - **Training vs inference:** separate panels (a)/(b), or a dashed `aux` region labelled "training only".
 - **Column-width figure:** top → bottom flow, viewBox ≈ 470 wide, and fewer elements rather than smaller text.
 - **Existing house style:** if the user shares earlier figures or a palette, match them and keep the role semantics.
@@ -215,5 +262,21 @@ per figure is the sweet spot.
 - Arrows through modules, diagonal spaghetti, arrowheads floating short of or piercing their target.
 - Emoji or Unicode pictographs as icons, which render as bitmaps or tofu in camera-ready PDFs.
 - Sentences inside the figure; every module a different colour; boxes misaligned by 1–3u.
+- The contribution as a named box between two arrows, with nothing that shows what it does.
 - Model components as text boxes: an "LLM" or "Linear Head" rectangle instead of a layer stack or a small head shape.
 - Raster screenshots pasted into a vector schematic. Use vector thumbnails; if real images are essential, use small, clean crops.
+
+## 12. Caption
+
+The figure shows the mechanism; the caption says how to read it. Draft `<name>.caption.tex` (the text that goes inside
+`\caption{}`) while drawing. Most captions need 40–100 words, more only when the drawing uses words for symbols because LaTeX is missing. Order:
+
+1. **Claim.** One bold sentence with the point of the figure, not its topic: "**X does A by B**", not "Overview of X".
+2. **Walk-through.** The main path in reading order, using the panel letters and the exact names drawn in the figure.
+   Spend most of the words on the new part.
+3. **Encodings and symbols.** Every symbol that the text before the figure does not define, and only those line styles
+   and colours that the legend leaves out. Say when shades, items or numbers are illustrative.
+
+Write in the paper's own terms and notation. Claim nothing the paper does not claim, and leave results out unless the
+user asks for them. The lint reports `caption-symbol` and `caption-panel` for symbols and panels that the caption never
+mentions, and `caption-empty` for a placeholder.

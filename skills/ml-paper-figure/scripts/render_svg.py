@@ -18,6 +18,10 @@ Math
   segments and one <g class="tex-math"> per math segment on the same baseline. Edit the source <text>, never the
   generated group. The exported PDF gets the real Type 1 math fonts (pdflatex snippets stamped with PyMuPDF).
 
+Caption
+  With fig.caption.tex next to the SVG (or --caption FILE) the lint also reports symbols and panels that the figure
+  shows and the caption never mentions (caption_check.py).
+
 Review images
   fig.debug.png    figure + coordinate grid (user units) + numbered boxes around every issue (E1, W2 ...)
   fig.preview.png  figure at its printed size (target width at --preview-dpi) for a legibility check
@@ -57,6 +61,7 @@ try:  # shared Inter width table (used by the approximate geometry fallback)
 except Exception:  # pragma: no cover
     _text_width = None
 import tex_math  # noqa: E402
+import caption_check  # noqa: E402
 
 SVG_NS = "http://www.w3.org/2000/svg"
 
@@ -653,7 +658,7 @@ JS_ANALYZE = r"""async (opt) => {
     const exempt = new Set(shapes.filter(S => ends.some(([x, y]) => inBox(grow(S.vis, 4), x, y))));
     const N = E.pts.length - 1, sAt = k => E.L * k / N, mid = k => sAt(k) >= opt.endSkip && sAt(k) <= E.L - opt.endSkip;
     for (const S of shapes) {
-      if (S.bg || exempt.has(S) || S.el.matches('.on-edge') || !overlaps(E.box, S.box, -0.5)) continue;
+      if (S.bg || exempt.has(S) || (S.tag === 'circle' && S.box.x1 - S.box.x0 <= 6) /* junction dot */ || S.el.matches('.on-edge') || !overlaps(E.box, S.box, -0.5)) continue;
       for (let k = 0; k <= N; k++) { if (!mid(k)) continue; const [x, y] = E.pts[k];
         if (inside(S, x, y)) { add('warn', 'edge-through-shape', `${E.name} runs through ${S.name}`, { x0: x - 5, y0: y - 5, x1: x + 5, y1: y + 5 }); break; } }
     }
@@ -1393,7 +1398,8 @@ def outline_pdf_text(pdf, chromium_kind, chromium_path, tool=None):
     with tempfile.TemporaryDirectory(prefix="mlfig_") as td:
         osvg, opdf = Path(td) / "outlined.svg", Path(td) / "outlined.pdf"
         if tool == "pdftocairo":
-            r = run(["pdftocairo", "-svg", pdf, str(osvg)])
+            # without these flags pdftocairo shrinks and centres a page whose height is not a whole point
+            r = run(["pdftocairo", "-svg", "-noshrink", "-nocenter", pdf, str(osvg)])
             if r.returncode != 0 or not osvg.exists():
                 raise RuntimeError(f"pdftocairo -svg failed: {(r.stderr or '').strip()[-300:]}")
         elif tool == "pymupdf":
@@ -1480,7 +1486,7 @@ def check_pdf(pdf, wpt, hpt, png, first_family):
         n = max(0, len([l for l in r.stdout.splitlines()[2:] if l.strip()]))
         info["raster_images"] = n
         if n:
-            issues.append(issue("warn", "pdf-raster", f"PDF contains {n} raster image(s): filters, emoji or <image> were rasterised"))
+            issues.append(issue("warn", "pdf-raster", f"PDF contains {n} raster image(s): filters, emoji, <image> or opacity on a <g> were rasterised (use fill-opacity or pre-blended colours)"))
     if png and shutil.which("pdftoppm"):
         try:
             from PIL import Image, ImageChops, ImageStat
@@ -1488,7 +1494,12 @@ def check_pdf(pdf, wpt, hpt, png, first_family):
             with tempfile.TemporaryDirectory(prefix="mlfig_") as td:
                 dpi = ref.width / (wpt / 72.0)
                 run(["pdftoppm", "-png", "-singlefile", "-r", f"{dpi:.2f}", pdf, str(Path(td) / "p")])
-                got = Image.open(Path(td) / "p.png").convert("L").resize(ref.size)
+                got = Image.open(Path(td) / "p.png").convert("L")
+                if got.width != ref.width:
+                    got = got.resize((ref.width, round(got.height * ref.width / got.width)))
+                page = Image.new("L", ref.size, 255)   # the page is up to 1pt taller than the figure: align at the top
+                page.paste(got, (0, 0))
+                got = page
                 diff = ImageStat.Stat(ImageChops.difference(ref, got)).mean[0] / 255.0
             info["png_pdf_diff"] = round(diff, 4)
             if diff > 0.03:
@@ -1533,6 +1544,22 @@ def _num(v, default=0.0):
         return float(re.sub(r"(px|pt)$", "", str(v).strip().split()[0].rstrip(",")))
     except (TypeError, ValueError, IndexError):
         return default
+
+
+def caption_lint(path, root, svg_text, notes):
+    """Issues for symbols and panels the figure shows but its caption never mentions."""
+    res = caption_check.check(root, path.read_text(encoding="utf-8"), read_tex_setup(svg_text)[0] or "")
+    if not res["words"]:
+        return [issue("warn", "caption-empty", f"{path.name} has no text yet; draft the caption (design-system.md §12)")]
+    notes.append(f"caption: {path.name}, {res['words']} words")
+    out = []
+    if res["missing_symbols"]:
+        out.append(issue("warn", "caption-symbol", f"drawn but not in the caption: {', '.join(res['missing_symbols'])}. Define "
+                         "them there, or confirm the text before the figure does"))
+    if res["missing_panels"]:
+        out.append(issue("warn", "caption-panel", "the caption never refers to panel "
+                         + ", ".join(f"({p})" for p in res["missing_panels"])))
+    return out
 
 
 def read_tex_setup(svg_text):
@@ -1869,7 +1896,8 @@ def main(argv=None):
     ap.add_argument("--font-dir", action="append", default=[], metavar="DIR",
                     help="extra font folder for the renderers (repeatable). TrueType fonts here replace CFF (.otf) fonts of the "
                          "same family, so Chromium PDFs embed TrueType instead of Type 3")
-    ap.add_argument("--keep-review", action="store_true", help="with --export, keep .debug/.preview PNGs")
+    ap.add_argument("--caption", help="caption draft to compare with the figure's symbols and panels (default: <svg stem>.caption.tex)")
+    ap.add_argument("--keep-review", action="store_true", help="with --export, keep the .debug/.preview PNGs of the last review run (they are not redrawn)")
     ap.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
     ap.add_argument("--json", help="write the full report as JSON to this path")
     ap.add_argument("--no-browser", action="store_true", help="do not use Chromium (approximate geometry; for machines without Playwright or for testing)")
@@ -1908,6 +1936,9 @@ def main(argv=None):
     tname, tpt, tdesc = parse_target(a.target)
 
     notes = []
+    if a.caption and not Path(a.caption).expanduser().is_file():
+        print(f"error: --caption file not found: {a.caption}", file=sys.stderr)
+        return 2
     bad_dirs = [d for d in a.font_dir if not Path(d).expanduser().is_dir()]
     if bad_dirs:
         print(f"error: --font-dir is not a folder: {', '.join(bad_dirs)}", file=sys.stderr)
@@ -1940,6 +1971,11 @@ def main(argv=None):
             return 2
         svg_text = meta["text"]
     static += tex_issues
+    cap_path = Path(a.caption).expanduser() if a.caption else svg_path.with_name(f"{stem}.caption.tex")
+    if cap_path.is_file():
+        static += caption_lint(cap_path, meta["root"], svg_text, notes)
+    elif a.export:
+        notes.append(f"caption: no {cap_path.name}; the figure ships without a caption draft")
 
     review = not a.export and not a.check
     want_png = not a.check and not a.no_png
@@ -2107,6 +2143,11 @@ def main(argv=None):
             p = outdir / f"{stem}{suf}"
             if p.exists():
                 p.unlink()
+    elif a.export:
+        old = [p.name for p in (outdir / f"{stem}{suf}" for suf in (".debug.png", ".preview.png"))
+               if p.exists() and p.stat().st_mtime < svg_path.stat().st_mtime]
+        if old:
+            notes.append(f"{', '.join(old)} show an older version of the SVG; run once without --export to redraw them")
 
     be_desc = {"render": render_be, "pdf": pdf_be if want_pdf else None, "geometry": geometry}
     stats = analysis.get("stats", {})

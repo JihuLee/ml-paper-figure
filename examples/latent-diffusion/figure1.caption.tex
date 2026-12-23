@@ -1,0 +1,5 @@
+\textbf{Latent diffusion models generate images by denoising a small latent instead of the pixels.}
+(a)~An autoencoder is trained first and only once: the encoder $\mathcal{E}$ compresses an image $x \in \mathbb{R}^{H \times W \times 3}$ to a latent $z \in \mathbb{R}^{h \times w \times c}$, and the decoder $\mathcal{D}$ reconstructs the image from it.
+(b)~With the autoencoder fixed, the UNet $\epsilon_\theta$ learns to predict the noise $\epsilon$ that was added to a latent, given the noisy latent $z_t$ and a condition $y$ such as text. The condition is mapped by the condition encoder $\tau_\theta$, trained jointly with the UNet, and enters through cross-attention layers (purple bars).
+(c)~Sampling starts from noise. At every step the same UNet, given the condition, predicts the noise, and part of it is removed to give the next latent; the decoder runs only once, on the clean latent.
+Orange areas mark the latent space. The scaling of latent and noise and the step index are not drawn. Latents, pictures and prompt are illustrative.

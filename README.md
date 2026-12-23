@@ -2,13 +2,13 @@
 
 An agent skill that draws **Figure 1** for ML papers (framework overviews, model architectures, method pipelines) as a
 self-contained SVG, a vector PDF for LaTeX, and a high-res PNG. Instead of writing SVG in one shot, the agent plans a
-blueprint, drafts, then renders and critiques its own output (up to three rounds) with an offline lint script before
-exporting.
+blueprint, drafts, then renders and critiques its own output (up to three rounds) with an offline lint script. A fresh
+reader who has not seen the paper then has to explain the method from the figure and its caption before it is exported.
 
-![Example Figure 1 produced by the skill](skills/ml-paper-figure/assets/example-figure1.png)
+![MAE redrawn by the skill: 75% of the patches are removed, the encoder sees the rest, mask tokens fill the gaps before a small decoder, and only the encoder is kept](examples/mae/figure1.png)
 
-<sub>Example: frozen encoder → proposed module → decoder with dashed loss paths, at NeurIPS width. The first verification
-run is recorded in the <a href="examples/uncertainty-aware/critique-log.md">critique log</a>.</sub>
+<sub>[Masked Autoencoders](https://arxiv.org/abs/2111.06377) (He et al., 2021), redrawn by the skill from the paper's text.
+This is not the authors' figure. [More examples](#examples) below.</sub>
 
 ## Install
 
@@ -40,8 +40,39 @@ Ask your agent for a figure in plain language. Paste or point to Methods text, L
 
 > Make Figure 1 for our NeurIPS paper from Section 3. The ViT encoder is frozen; our contribution is the gating module.
 
-The agent writes `figure1.blueprint.md`, `figure1.svg`, then `figure1.pdf` and `figure1.png`, and reports the
-smallest printed font size and any accepted warnings.
+The agent writes `figure1.blueprint.md`, `figure1.svg`, `figure1.caption.tex`, then `figure1.pdf` and `figure1.png`,
+and reports the smallest printed font size, what the readers found, and any accepted warnings.
+
+## Examples
+
+Four well-known papers, so you can judge the figures against what you already know. Agents following this skill drew them from
+the text of each paper, without opening the papers' own figures. Each was then compared with the source and shown to a
+reader who had only the image and the caption, and corrected. They are new illustrations, not the authors' figures. Each folder
+holds the blueprint, SVG, PDF, PNG and caption draft.
+
+The figure shows what the method **does** to its input, so each paper gets a different kind of picture:
+
+| Paper | What the figure unfolds | Files |
+|---|---|---|
+| [MAE](https://arxiv.org/abs/2111.06377) (He et al., 2021), shown above | **Select**: which patches are dropped, what the encoder sees, where mask tokens come in | [mae](examples/mae) |
+| [LoRA](https://arxiv.org/abs/2106.09685) (Hu et al., 2021) | **Combine**: two thin matrices make a full-size update that is added to a frozen weight | [lora](examples/lora) |
+| [Latent Diffusion](https://arxiv.org/abs/2112.10752) (Rombach et al., 2022) | **Iterate**: a small latent is denoised over many steps, then decoded once | [latent-diffusion](examples/latent-diffusion) |
+| [SWE-bench](https://arxiv.org/abs/2310.06770) (Jimenez et al., 2024) | **One item**: a pull request becomes a task, and two patches are scored | [swe-bench](examples/swe-bench) |
+
+**LoRA.** The output of the merged weight in (b) is computed from the drawn cells and equals the output in (a).
+
+![LoRA redrawn by the skill: a frozen weight plus the product of two thin trained matrices, merged into one weight for deployment](examples/lora/figure1.png)
+
+**Latent Diffusion.** The states in (c) are mixed from one clean latent and one noise pattern.
+
+![Latent Diffusion redrawn by the skill: train an autoencoder, train a UNet on noisy latents, then sample by removing predicted noise in latent space and decoding once](examples/latent-diffusion/figure1.png)
+
+**SWE-bench.** A benchmark has no model architecture to draw, so the figure follows one item through building and scoring.
+
+![SWE-bench redrawn by the skill: pull requests are filtered, one task instance is opened up, and two model patches are scored by its tests](examples/swe-bench/figure1.png)
+
+These four were drawn without LaTeX installed, so labels are words and the captions map them to the papers' symbols. With
+LaTeX, the skill typesets the symbols in the figure ([example](skills/ml-paper-figure/assets/example-figure1.png)).
 
 ## How it works
 
@@ -50,15 +81,21 @@ smallest printed font size and any accepted warnings.
   <img alt="Architecture: the agent follows SKILL.md, uses svg_geom.py and render_svg.py, renders with local tools, and loops review images back" src="docs/architecture.png">
 </picture>
 
-1. **Plan.** Extract stages, modules, tensor shapes and flows. Fix the canvas (2 SVG units = 1 printed pt for the
+1. **Plan.** Extract stages, modules, tensor shapes and flows. Write down the questions a reader should be able to
+   answer from the figure (what goes in and out, what is new, what the new part does, and one question from the paper's
+   own claim), and pick the one operation to unfold instead of naming it in a box. Fix the canvas (2 SVG units = 1 printed pt for the
    target venue) and every module's box before drawing.
-2. **Draft.** Write one self-contained SVG from tested primitives: role-colored arrowheads, vector frozen/trainable
+2. **Draft.** Write one self-contained SVG from tested primitives: one arrow style per kind of flow, vector frozen/trainable
    badges, trapezoids, stacks and mini visualizations. `svg_geom.py` computes the exact paths. Math is written as
    LaTeX between `$…$` (`weights $w_{ij}$`) and typeset by LaTeX in the paper's math font and macros.
 3. **Render & critique.** `render_svg.py` lints the geometry (overflowing text, arrows through boxes, floating
    arrowheads, near-misalignment, font size in printed pt, math script sizes) and writes a debug overlay and a
    printed-size preview for the agent to inspect. At most three rounds.
-4. **Export.** Vector PDF sized to the venue's printed width, high-res PNG, and PDF checks (single page, no
+   Then two independent readers check the content: a *source check* compares arrows, operators and symbols with the
+   paper or code, and a *cold read* answers the planned questions from the printed-size image and the caption alone.
+   They run as subagents, so they add time and tokens to each figure. Without subagents the agent does the source check
+   itself and hands you the cold-read prompt.
+4. **Export.** Vector PDF sized to the venue's printed width, high-res PNG, caption draft, and PDF checks (single page, no
    rasterization, Type 1/TrueType fonts only). Math keeps its real Type 1 fonts (e.g. CMMI6 with CMMI5 scripts).
 
 ## Layout
@@ -67,14 +104,16 @@ smallest printed font size and any accepted warnings.
 skills/ml-paper-figure/
 ├── SKILL.md                     # trigger + 4-phase protocol + quality bar
 ├── references/
-│   ├── design-system.md         # venue sizes, spacing, palette roles, type tiers, metaphors, connectors
+│   ├── design-system.md         # venue sizes, spacing, palette roles, type tiers, metaphors, connectors, caption
+│   ├── reader-check.md          # reader questions, cold read, source check
 │   └── svg-primitives.md        # copy-paste <defs>, text and path formulas, ML shape templates
 ├── scripts/
 │   ├── render_svg.py            # lint, render (PNG/PDF), review images, PDF checks
 │   ├── tex_math.py              # $…$ math: paper preamble/macros, latex -> dvisvgm, pdflatex snippets for the PDF
+│   ├── caption_check.py         # symbols and panels drawn in the figure but missing from the caption
 │   └── svg_geom.py              # exact coordinates for paths, shapes, grids, labels
 └── assets/                      # primitives gallery, complete example figure
-examples/uncertainty-aware/      # verification run: input → blueprint → 3 rounds → outputs
+examples/                        # four redrawn papers, plus uncertainty-aware/: a logged run with every critique round
 docs/                            # diagram above (HTML source + PNGs)
 ```
 
@@ -102,6 +141,7 @@ python3 scripts/render_svg.py fig.svg --target cvpr --export      # final: vecto
 python3 scripts/render_svg.py fig.svg --target cvpr-col --paper ../paper/main.tex   # $…$ math in the paper's setup
 python3 scripts/render_svg.py fig.svg --export --font-dir ~/fonts/ttf               # keep real fonts: TrueType copies of .otf fonts
 python3 scripts/tex_math.py --paper ../paper/main.tex --show       # the math preamble and macros taken from the paper
+python3 scripts/caption_check.py fig.svg fig.caption.tex            # symbols and panels the caption never mentions
 python3 scripts/svg_geom.py elbow 382,140 412,100 --mode hvh --mid 390 --arrow --marker ah-proposed
 ```
 

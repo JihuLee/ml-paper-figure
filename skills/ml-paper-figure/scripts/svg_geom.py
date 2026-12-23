@@ -324,17 +324,31 @@ def cmd_layers(args):
           f"name below: text-anchor=middle x={f(x + w / 2)} y={f(y + h + 16)} -->")
 
 
+def parse_values(s, rows=None, cols=None):
+    """'0.1,0.9;0.4,0' -> [[0.1, 0.9], [0.4, 0.0]] (rows split by ';'); values are 0..1 shades."""
+    try:
+        vals = [[float(v) for v in row.split(",")] for row in s.strip().strip(";").split(";")]
+    except ValueError:
+        sys.exit(f"--values: expected numbers such as '0.1,0.9;0.4,0', got {s!r}")
+    if len({len(r) for r in vals}) != 1:
+        sys.exit("--values: every row needs the same number of values")
+    if any(not 0 <= v <= 1 for r in vals for v in r):
+        sys.exit("--values: shades must lie in 0..1")
+    return vals
+
+
 def cmd_vector(args):
     """Feature / embedding vector: a bar split into cells, optionally shaded like values."""
-    x, y, w, h, n = args.x, args.y, args.w, args.h, args.cells
+    given = [v for r in parse_values(args.values) for v in r] if args.values else None
+    x, y, w, h, n = args.x, args.y, args.w, args.h, len(given) if given else args.cells
     rnd = random.Random(args.seed)
     vertical = not args.horizontal
     step = (h if vertical else w) / n
     print(f'<g class="vector">')
     print(f'  <rect x="{f(x)}" y="{f(y)}" width="{f(w)}" height="{f(h)}" rx="1.5" fill="#FFFFFF"/>')
-    if args.shade:
+    if args.shade or given:
         for k in range(n):
-            op = 0.15 + 0.7 * rnd.random()
+            op = given[k] if given else 0.15 + 0.7 * rnd.random()
             cx, cy = (x, y + k * step) if vertical else (x + k * step, y)
             cw, ch = (w, step) if vertical else (step, h)
             print(f'  <rect x="{f(cx)}" y="{f(cy)}" width="{f(cw)}" height="{f(ch)}" fill="{args.fill}" fill-opacity="{op:.2f}"/>')
@@ -358,13 +372,16 @@ SEG_COLORS = ["#9EC1E3", "#F2C18F", "#A8D5BF", "#D9B8DE", "#E8D99A"]
 
 def cmd_grid(args):
     rnd = random.Random(args.seed)
-    R, C, g = args.rows, args.cols, args.gap
+    given = parse_values(args.values) if args.values else None
+    R, C, g = (len(given), len(given[0]), args.gap) if given else (args.rows, args.cols, args.gap)
     cw = (args.w - (C - 1) * g) / C
     ch = (args.h - (R - 1) * g) / R
-    mode = args.mode
+    mode = "values" if given else args.mode
     vals = [[0.0] * C for _ in range(R)]
     colors = [[args.color] * C for _ in range(R)]
-    if mode == "noise":
+    if given:
+        vals = given
+    elif mode == "noise":
         for i in range(R):
             for j in range(C):
                 u = 0.5 * (1 + math.erf(rnd.gauss(0, 1) / math.sqrt(2)))  # Gaussian sample -> uniform
@@ -418,7 +435,8 @@ def cmd_grid(args):
         groups = {}
         for i in range(R):
             for j in range(C):
-                key = (colors[i][j], 1.0 if mode == "seg" else round(vals[i][j] * args.levels) / args.levels)
+                lv = 50 if given else args.levels   # given shades are kept, random ones quantised
+                key = (colors[i][j], 1.0 if mode == "seg" else round(vals[i][j] * lv) / lv)
                 xx = args.x + j * (cw + g)
                 yy = args.y + i * (ch + g)
                 groups.setdefault(key, []).append(f"M{f(xx)} {f(yy)}h{f(cw)}v{f(ch)}h-{f(cw)}z")
@@ -426,6 +444,8 @@ def cmd_grid(args):
             ops = "" if mode == "seg" else f' fill-opacity="{max(op, 0.06):.2f}"'
             print(f'  <path fill="{col}"{ops} d="{"".join(parts)}"/>')
     print("</g>")
+    if args.print_values and mode not in ("seg", "patch"):
+        print("<!-- values: " + ";".join(",".join(f"{v:.2f}" for v in r) for r in vals) + " -->")
     print(f"<!-- cells {f(cw)}x{f(ch)}u; frame it with a rect x={f(args.x - 1.5)} y={f(args.y - 1.5)} "
           f"width={f(args.w + 3)} height={f(args.h + 3)} rx=3 fill=none stroke=#A3AEBD -->")
 
@@ -539,6 +559,7 @@ def main(argv=None):
     sp.add_argument("--cells", type=int, default=6)
     sp.add_argument("--horizontal", action="store_true", help="row vector (cells left to right)")
     sp.add_argument("--shade", action="store_true", help="shade cells like values")
+    sp.add_argument("--values", help="exact shades 0..1, e.g. '0.2,0.9,0.4' (sets the cell count)")
     sp.add_argument("--seed", type=int, default=0)
     sp.add_argument("--fill", default="#3A6A9E")
     sp.add_argument("--stroke", default="#8DB0D6")
@@ -551,6 +572,8 @@ def main(argv=None):
     sp.add_argument("--cols", type=int, default=5)
     sp.add_argument("--gap", type=float, default=1.0)
     sp.add_argument("--mode", default="noise", help="noise | heat | attn | seg | patch")
+    sp.add_argument("--values", help="exact shades 0..1, rows split by ';', e.g. '0.1,0.9;0.4,0' (sets rows and cols)")
+    sp.add_argument("--print-values", action="store_true", help="also print the shades, to compute an operation's result from them")
     sp.add_argument("--color", default="#4B5563")
     sp.add_argument("--seed", type=int, default=0)
     sp.add_argument("--k", type=int, default=3, help="regions for seg mode")

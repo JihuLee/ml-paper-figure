@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="800" height="320" viewBox="0 0 800 320" fill="#1F2933"
+     font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif">
+  <defs>
+    <style>
+      .t-stage { font-size: 17px; font-weight: 600; }
+      .t-mod   { font-size: 15px; font-weight: 600; }
+      .t-sub   { font-size: 13px; font-weight: 400; }
+      .t-key   { font-size: 13px; font-weight: 600; }
+      .t-ours  { font-weight: 700; }
+    </style>
+    <marker id="ah-data" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#4B5768"/></marker>
+    <marker id="ah-proposed" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#B5602A"/></marker>
+    <g id="pass"><circle r="6.5" fill="#DDF0E8" stroke="#3B806A" stroke-width="1"/><path d="M-3 0.3L-0.9 2.5L3.1 -2.2" fill="none" stroke="#3B806A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="fail"><circle r="6.5" fill="#F9E0E5" stroke="#A84B61" stroke-width="1"/><path d="M-2.3 -2.3L2.3 2.3M2.3 -2.3L-2.3 2.3" fill="none" stroke="#A84B61" stroke-width="1.7" stroke-linecap="round"/></g>
+    <g id="pr"><rect width="12" height="14" rx="2.5" fill="#EEF1F5" stroke="#A3AEBD" stroke-width="1"/><path d="M3 5H9M3 9H7" stroke="#A3AEBD" stroke-width="1.1" stroke-linecap="round"/></g>
+    <g id="pr-out"><rect width="12" height="14" rx="2.5" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="2.4 2"/></g>
+  </defs>
+  <rect id="bg" width="800" height="320" fill="#FFFFFF"/>
+  <rect id="card-a" x="12" y="10" width="144" height="300" rx="10" fill="#F7F8FA" stroke="#E2E6EC" stroke-width="1"/>
+  <rect id="card-b" x="168" y="10" width="326" height="300" rx="10" fill="#FFFAF5" stroke="#E79A5D" stroke-width="1.6"/>
+  <rect id="card-c" x="506" y="10" width="282" height="300" rx="10" fill="#F7F8FA" stroke="#E2E6EC" stroke-width="1"/>
+  <text class="t-stage" x="22" y="35" text-anchor="start" fill="#1F2933">(a) Filter PRs</text>
+  <text class="t-stage" x="182" y="35" text-anchor="start" fill="#B5602A">(b) Inside One Task Instance</text>
+  <text class="t-stage" x="518" y="35" text-anchor="start" fill="#1F2933">(c) Score a Model Patch</text>
+  <path class="edge" d="M 124 93 L 124 107" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+  <path class="edge" d="M 124 147 L 124 161" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+  <path class="edge" d="M 124 177 L 124 191" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+  <path class="edge" d="M 124 231 L 124 245" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+  <path class="edge" d="M 130 254 L 166 254" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+  <path class="edge" d="M 480 74 L 524 74" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" d="M 642 74 L 642 96" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <circle data-lint="ignore" cx="642" cy="74" r="2.4" fill="#4B5768"/>
+  <path class="edge" d="M 582 74 L 720 74 Q 728 74 728 82 L 728 96" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" d="M 642 140 L 642 178" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" d="M 728 140 L 728 178" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" d="M 294 153 L 451 153 Q 459 153 459 161 L 459 178" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" d="M 294 234 L 320 234" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" d="M 480 215.5 L 516 215.5" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" d="M 480 252.5 L 516 252.5" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <text class="t-mod" x="84" y="57" text-anchor="middle" fill="#1F2933">≈90,000 PRs</text>
+  <text class="t-sub" x="84" y="72.5" text-anchor="middle" fill="#4B5563">12 repositories</text>
+  <g id="prs" data-lint="ignore">
+  <use xlink:href="#pr" x="22" y="79"/>
+  <use xlink:href="#pr" x="38" y="79"/>
+  <use xlink:href="#pr" x="54" y="79"/>
+  <use xlink:href="#pr" x="70" y="79"/>
+  <use xlink:href="#pr" x="86" y="79"/>
+  <use xlink:href="#pr" x="102" y="79"/>
+  <use xlink:href="#pr" x="134" y="79"/>
+  <use xlink:href="#pr-out" x="22" y="163"/>
+  <use xlink:href="#pr" x="38" y="163"/>
+  <use xlink:href="#pr-out" x="54" y="163"/>
+  <use xlink:href="#pr" x="70" y="163"/>
+  <use xlink:href="#pr" x="86" y="163"/>
+  <use xlink:href="#pr-out" x="102" y="163"/>
+  <use xlink:href="#pr-out" x="134" y="163"/>
+  <use xlink:href="#pr-out" x="38" y="247"/>
+  <use xlink:href="#pr" x="70" y="247"/>
+  <use xlink:href="#pr-out" x="86" y="247"/>
+  </g>
+  <rect id="pr-me-1" x="118" y="79" width="12" height="14" rx="2.5" fill="#F6BE90" stroke="#B5602A" stroke-width="1.4"/>
+  <path d="M121 84h6M121 88h4" stroke="#B5602A" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+  <rect id="pr-me-2" x="118" y="163" width="12" height="14" rx="2.5" fill="#F6BE90" stroke="#B5602A" stroke-width="1.4"/>
+  <path d="M121 168h6M121 172h4" stroke="#B5602A" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+  <rect id="pr-me-3" x="118" y="247" width="12" height="14" rx="2.5" fill="#F6BE90" stroke="#B5602A" stroke-width="1.4"/>
+  <path d="M121 252h6M121 256h4" stroke="#B5602A" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+  <rect id="gate-1" x="22" y="109" width="124" height="38" rx="7" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <text class="t-sub" x="84" y="125" text-anchor="middle" fill="#1F2933">resolves an issue</text>
+  <text class="t-sub" x="84" y="140" text-anchor="middle" fill="#1F2933">changes test files</text>
+  <rect id="gate-2" x="22" y="193" width="124" height="38" rx="7" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <text class="t-sub" x="84" y="209" text-anchor="middle" fill="#1F2933">installs and runs</text>
+  <text class="t-sub" x="84" y="224" text-anchor="middle" fill="#1F2933">fixes ≥1 test</text>
+  <text class="t-mod t-ours" x="84" y="280" text-anchor="middle" fill="#B5602A">SWE-bench</text>
+  <text class="t-sub" x="84" y="296" text-anchor="middle" fill="#4B5563">2,294 instances</text>
+  <rect id="input" x="182" y="46" width="298" height="56" rx="7" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <g data-lint="ignore"><circle cx="198" cy="59.5" r="5.5" fill="none" stroke="#4B5768" stroke-width="1.4"/><circle cx="198" cy="59.5" r="1.7" fill="#4B5768"/>
+    <path d="M336 52V96" stroke="#A3AEBD" stroke-width="1"/><circle cx="336" cy="74" r="7" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/><path d="M332.6 74H339.4M336 70.6V77.4" stroke="#4B5768" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M352 63.5Q352 61 354.5 61H361L364 64.5H375.5Q378 64.5 378 67V84.5Q378 87 375.5 87H354.5Q352 87 352 84.5Z" fill="#E1E6ED" stroke="#4B5768" stroke-width="1.2" stroke-linejoin="round"/><path d="M352 69.5H378" stroke="#4B5768" stroke-width="1"/></g>
+  <text class="t-mod" x="209" y="64.5" text-anchor="start" fill="#1F2933">Issue</text>
+  <text class="t-sub" x="192" y="80" text-anchor="start" fill="#4B5563">Reading an empty</text>
+  <text class="t-sub" x="192" y="95" text-anchor="start" fill="#4B5563">config file crashes</text>
+  <text class="t-mod" x="388" y="72" text-anchor="start" fill="#1F2933">Codebase</text>
+  <text class="t-sub" x="388" y="88" text-anchor="start" fill="#4B5563">before the PR</text>
+  <g data-lint="ignore"><path d="M185.7 115.5V113.2A3 3 0 0 1 191.7 113.2V115.5" fill="none" stroke="#4B5768" stroke-width="1.4"/><rect x="183.7" y="115.2" width="10" height="7.6" rx="1.6" fill="#4B5768"/><path d="M348 117.5H480" stroke="#4B5768" stroke-width="1.1" stroke-dasharray="3 2.5"/></g>
+  <text class="t-sub" x="199" y="122" text-anchor="start" fill="#4B5563">Hidden from the model</text>
+  <rect id="code" x="182" y="132" width="112" height="42" rx="7" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <text class="t-mod" x="238" y="149" text-anchor="middle" fill="#1F2933">Code change</text>
+  <g data-lint="ignore">
+    <path d="M192 158.5h5" stroke="#A84B61" stroke-width="1.2" stroke-linecap="round" fill="none"/><rect x="201" y="156" width="52" height="5" rx="2.5" fill="#EDB4C0"/>
+    <path d="M192 166.5h5M194.5 164v5" stroke="#3B806A" stroke-width="1.2" stroke-linecap="round" fill="none"/><rect x="201" y="164" width="76" height="5" rx="2.5" fill="#A9D8C5"/>
+  </g>
+  <text class="t-sub" x="376" y="147" text-anchor="middle" fill="#4B5563">applied as reference</text>
+  <rect id="tests" x="182" y="197" width="112" height="74" rx="7" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <text class="t-mod" x="238" y="214.5" text-anchor="middle" fill="#1F2933">Test files</text>
+  <g data-lint="ignore">
+    <path d="M192 226.5h5" stroke="none" stroke-width="1.2" stroke-linecap="round" fill="none"/><rect x="201" y="224" width="50" height="5" rx="2.5" fill="#D9DFE7"/>
+    <path d="M192 234.5h5M194.5 232v5" stroke="#3B806A" stroke-width="1.2" stroke-linecap="round" fill="none"/><rect x="209" y="232" width="66" height="5" rx="2.5" fill="#A9D8C5"/>
+    <path d="M192 242.5h5M194.5 240v5" stroke="#3B806A" stroke-width="1.2" stroke-linecap="round" fill="none"/><rect x="209" y="240" width="46" height="5" rx="2.5" fill="#A9D8C5"/>
+    <path d="M192 250.5h5" stroke="none" stroke-width="1.2" stroke-linecap="round" fill="none"/><rect x="201" y="248" width="60" height="5" rx="2.5" fill="#D9DFE7"/>
+    <path d="M192 258.5h5" stroke="none" stroke-width="1.2" stroke-linecap="round" fill="none"/><rect x="209" y="256" width="52" height="5" rx="2.5" fill="#D9DFE7"/>
+  </g>
+  <rect id="tab-b" x="322" y="180" width="158" height="91" rx="7" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <g data-lint="ignore"><rect x="322.6" y="198" width="156.8" height="35.5" fill="#FDEBDC"/><path d="M322 198H480M322 233.5H480" stroke="#D3DAE3" stroke-width="1"/></g>
+  <rect id="tab-c" x="518" y="180" width="260" height="120" rx="7" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <g data-lint="ignore"><rect x="518.6" y="198" width="258.8" height="35.5" fill="#FDEBDC"/><path d="M518 198H778M518 233.5H778" stroke="#D3DAE3" stroke-width="1"/></g>
+  <path data-lint="ignore" d="M518 271H778" stroke="#A3AEBD" stroke-width="1.2"/>
+  <text class="t-sub" x="414" y="194" text-anchor="middle" fill="#4B5563">before</text>
+  <text class="t-sub" x="459" y="194" text-anchor="middle" fill="#4B5563">after</text>
+  <text class="t-sub" x="642" y="194" text-anchor="middle" fill="#4B5563">after A</text>
+  <text class="t-sub" x="728" y="194" text-anchor="middle" fill="#4B5563">after B</text>
+  <text class="t-sub" x="330" y="212.0" text-anchor="start" fill="#1F2933">test_empty</text>
+  <text class="t-sub" x="330" y="228.5" text-anchor="start" fill="#1F2933">test_blank</text>
+  <text class="t-sub" x="330" y="247.5" text-anchor="start" fill="#1F2933">test_lists</text>
+  <text class="t-sub" x="330" y="264.0" text-anchor="start" fill="#1F2933">test_types</text>
+  <g id="status" data-lint="ignore">
+  <use xlink:href="#fail" x="414" y="207.5"/>
+  <use xlink:href="#pass" x="459" y="207.5"/>
+  <path d="M426 207.5H446.6M443.4 204.7L446.8 207.5L443.4 210.3" fill="none" stroke="#4B5768" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#pass" x="642" y="207.5"/>
+  <use xlink:href="#pass" x="728" y="207.5"/>
+  <use xlink:href="#fail" x="414" y="224"/>
+  <use xlink:href="#pass" x="459" y="224"/>
+  <path d="M426 224H446.6M443.4 221.2L446.8 224L443.4 226.8" fill="none" stroke="#4B5768" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#pass" x="642" y="224"/>
+  <use xlink:href="#pass" x="728" y="224"/>
+  <use xlink:href="#pass" x="414" y="243"/>
+  <use xlink:href="#pass" x="459" y="243"/>
+  <path d="M426 243H446.6M443.4 240.2L446.8 243L443.4 245.8" fill="none" stroke="#4B5768" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#pass" x="642" y="243"/>
+  <use xlink:href="#pass" x="728" y="243"/>
+  <use xlink:href="#pass" x="414" y="259.5"/>
+  <use xlink:href="#pass" x="459" y="259.5"/>
+  <path d="M426 259.5H446.6M443.4 256.7L446.8 259.5L443.4 262.3" fill="none" stroke="#4B5768" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#pass" x="642" y="259.5"/>
+  <use xlink:href="#fail" x="728" y="259.5"/>
+  </g>
+  <text class="t-key" x="526" y="212" text-anchor="start" fill="#B5602A">Fail-to-pass</text>
+  <text class="t-sub" x="526" y="228.5" text-anchor="start" fill="#4B5563">must now pass</text>
+  <text class="t-key" x="526" y="247.5" text-anchor="start" fill="#1F2933">Pass-to-pass</text>
+  <text class="t-sub" x="526" y="264" text-anchor="start" fill="#4B5563">must still pass</text>
+  <g class="legend">
+  <use xlink:href="#pass" x="344" y="287.5"/>
+  <text class="t-sub" x="355" y="292" text-anchor="start" fill="#4B5563">pass</text>
+  <use xlink:href="#fail" x="408" y="287.5"/>
+  <text class="t-sub" x="419" y="292" text-anchor="start" fill="#4B5563">fail</text>
+  </g>
+  <g class="layers" id="lm"><rect x="526" y="46" width="56" height="56" rx="7" fill="#E4EEF8" stroke="#8DB0D6" stroke-width="1.2"/>
+    <rect x="532.0" y="52" width="8.75" height="44" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/>
+    <rect x="543.75" y="52" width="8.75" height="44" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/>
+    <rect x="555.5" y="52" width="8.75" height="44" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/>
+    <rect x="567.25" y="52" width="8.75" height="44" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/>
+  </g>
+  <text class="t-mod" x="554" y="119" text-anchor="middle" fill="#1F2933">Language</text>
+  <text class="t-mod" x="554" y="137" text-anchor="middle" fill="#1F2933">Model</text>
+  <rect id="patch-a" x="611" y="98" width="62" height="42" rx="7" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <text class="t-key" x="642" y="115" text-anchor="middle" fill="#1F2933">Patch A</text>
+  <g data-lint="ignore">
+    <path d="M619 124.5h5" stroke="#A84B61" stroke-width="1.2" stroke-linecap="round" fill="none"/><rect x="628" y="122" width="24" height="5" rx="2.5" fill="#EDB4C0"/>
+    <path d="M619 132.5h5M621.5 130v5" stroke="#3B806A" stroke-width="1.2" stroke-linecap="round" fill="none"/><rect x="628" y="130" width="34" height="5" rx="2.5" fill="#A9D8C5"/>
+  </g>
+  <rect id="patch-b" x="697" y="98" width="62" height="42" rx="7" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <text class="t-key" x="728" y="115" text-anchor="middle" fill="#1F2933">Patch B</text>
+  <g data-lint="ignore">
+    <path d="M705 124.5h5" stroke="#A84B61" stroke-width="1.2" stroke-linecap="round" fill="none"/><rect x="714" y="122" width="34" height="5" rx="2.5" fill="#EDB4C0"/>
+    <path d="M705 132.5h5M707.5 130v5" stroke="#3B806A" stroke-width="1.2" stroke-linecap="round" fill="none"/><rect x="714" y="130" width="20" height="5" rx="2.5" fill="#A9D8C5"/>
+  </g>
+  <text class="t-sub" x="685" y="122" text-anchor="middle" fill="#4B5563">or</text>
+  <text class="t-sub" x="685" y="158" text-anchor="middle" fill="#4B5563">apply,</text>
+  <text class="t-sub" x="685" y="172" text-anchor="middle" fill="#4B5563">run tests</text>
+  <text class="t-key" x="526" y="290" text-anchor="start" fill="#1F2933">All pass?</text>
+  <rect id="ok" x="607" y="275.5" width="70" height="20" rx="6" fill="#DDF0E8" stroke="#3B806A" stroke-width="1.2"/>
+  <text class="t-sub" x="642" y="290" text-anchor="middle" fill="#2C6653">Resolved</text>
+  <rect id="no" x="683" y="275.5" width="90" height="20" rx="6" fill="#F9E0E5" stroke="#A84B61" stroke-width="1.2"/>
+  <text class="t-sub" x="728" y="290" text-anchor="middle" fill="#8F3B50">Not resolved</text>
+</svg>

@@ -1,0 +1,9 @@
+\textbf{LoRA adapts a frozen weight by adding the product of two small trained matrices.}
+(a)~During training, the input $x$ goes through the pre-trained weight $W_0 \in \mathbb{R}^{d \times k}$, which stays frozen,
+and through the LoRA update $\Delta W = BA$ with $A \in \mathbb{R}^{r \times k}$, $B \in \mathbb{R}^{d \times r}$ and rank
+$r \ll \min(d, k)$. Only $A$ and $B$ are trained. The two output vectors are summed coordinate-wise into the output
+$h = W_0 x + BAx$.
+(b)~For deployment, $BA$, which has the same shape as $W_0$, is added into $W_0$ and stored as the merged weight $W = W_0 + BA$, so inference runs
+as usual, without an extra path. To switch tasks, $BA$ is subtracted and the product $B'A'$ of another task is added.
+Cell shades are illustrative ($r = 2$); products and sums are computed from them,
+and a summed cell mixes the colours of its two terms. The constant scaling of the update by $\alpha/r$ is not drawn.

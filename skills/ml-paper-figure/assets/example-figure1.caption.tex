@@ -1,0 +1,8 @@
+\textbf{UAM fades the features the model is unsure about before they reach the decoder.}
+(a) A frozen vision encoder turns the image $x$ into patch tokens $F$.
+(b) Instead of passing $F$ on directly, the Uncertainty-Aware Module predicts a Gaussian per token, with mean $\mu$ and
+scale $\sigma$. One branch draws a sample $z$ using noise $\epsilon$; the other turns $\sigma$ into an uncertainty map
+$U$ (darker is less certain). Scaling $z$ by $1-U$ fades the uncertain cells and gives $\tilde{F}$.
+$\mathcal{L}_{\text{KL}}$ regularises the Gaussian.
+(c) A decoder upsamples $\tilde{F}$ to the segmentation $\hat{y}$, trained with $\mathcal{L}_{\text{task}}$. Cell
+shades and counts are illustrative.
