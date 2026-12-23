@@ -118,7 +118,10 @@ The figure shows what the method **does** to its input, so each paper gets a dif
 
 ![SAM redrawn by the skill in the textbook style: the SAM loss is the worst loss nearby, and one update climbs, takes the gradient there and steps from the original weights](examples/sam/figure1.png)
 
-These six were drawn without LaTeX installed, so labels are words and the captions map them to the papers' symbols. With
+**More:** [five made-up papers](examples/fictional) that were used to test the skill, each with its input text: mixture of experts,
+retrieval, a benchmark, federated learning, and an uncertainty module with every critique round.
+
+The six figures above were drawn without LaTeX installed, so labels are words and the captions map them to the papers' symbols. With
 LaTeX, the skill typesets the symbols in the figure ([example](skills/ml-paper-figure/assets/example-figure1.png)).
 
 ## How it works
@@ -161,7 +164,7 @@ skills/ml-paper-figure/
 │   ├── style.py                 # style presets: list, show, restyle a finished figure
 │   └── svg_geom.py              # exact coordinates for paths, shapes, grids, labels
 └── assets/                      # primitives gallery, complete example figure, styles/ (one JSON file per preset)
-examples/                        # six redrawn papers, plus uncertainty-aware/: a logged run with every critique round
+examples/                        # six redrawn papers, plus fictional/: five made-up papers used as tests
 docs/                            # diagram above (HTML source + PNGs)
 ```
 

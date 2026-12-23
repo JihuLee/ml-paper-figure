@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="900" height="380" viewBox="0 0 900 380" fill="#1F2933"
+     font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif">
+  <defs>
+    <style>
+      .t-stage { font-size: 17px; font-weight: 600; }
+      .t-mod   { font-size: 15px; font-weight: 600; }
+      .t-sub   { font-size: 13px; font-weight: 400; }
+      .t-dim   { font-size: 13px; font-weight: 400; }
+      .t-ours  { font-weight: 700; }   /* proposed method's name, in the figure only */
+    </style>
+    <marker id="ah-data" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#4B5768"/></marker>
+    <marker id="ah-frozen" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#3A6A9E"/></marker>
+    <marker id="ah-proposed" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#B5602A"/></marker>
+    <marker id="ah-aux" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#6A5A9B"/></marker>
+    <marker id="ah-grey" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#8A95A3"/></marker>
+  </defs>
+  <rect id="bg" width="900" height="380" fill="#FFFFFF"/>
+  <rect id="card-a" x="12" y="12" width="876" height="88" rx="10" fill="#F7F8FA" stroke="#E2E6EC"/>
+  <rect id="card-b" x="12" y="112" width="876" height="256" rx="10" fill="#F7F8FA" stroke="#E79A5D" stroke-width="1.2"/>
+  <text class="t-stage" x="26" y="37" text-anchor="start" fill="#4B5563">(a) Standard RAG</text>
+  <text class="t-sub" x="26" y="58" text-anchor="start" fill="#6B7280">retrieves once, before generation</text>
+  <text class="t-stage t-ours" x="26" y="137" text-anchor="start" fill="#B5602A">(b) Retrieve When Unsure (ours)</text>
+  <path class="edge" d="M 340 46 L 406 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
+  <path class="edge" d="M 496 46 L 562 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
+  <path class="edge" d="M 610 46 L 676 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
+  <path class="edge" d="M 726 46 L 792 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
+  <path class="edge" d="M 72 253 L 98 253" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" d="M 148 253 L 176 253" fill="none" stroke="#3A6A9E" stroke-width="1.6" marker-end="url(#ah-frozen)"/>
+  <path class="edge" d="M 334 219 L 796 219" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+  <path class="edge" d="M 334 287 L 362 287" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+  <path class="edge" d="M 436 287 L 462 287" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+  <path class="edge" d="M 548 287 L 574 287" fill="none" stroke="#3A6A9E" stroke-width="1.6" marker-end="url(#ah-frozen)"/>
+  <path class="edge" d="M 622 287 L 648 287" fill="none" stroke="#6A5A9B" stroke-width="1.6" marker-end="url(#ah-aux)"/>
+  <path class="edge" d="M 692 287 L 718 287" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" d="M 768 287 L 796 287" fill="none" stroke="#3A6A9E" stroke-width="1.6" marker-end="url(#ah-frozen)"/>
+  <path class="edge" d="M 836 321 L 836 344 Q 836 352 828 352 L 132 352 Q 124 352 124 344 L 124 279" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <rect id="a-q" x="300" y="24" width="40" height="44" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <g data-lint="ignore">
+    <rect x="307" y="32" width="26" height="4.5" rx="2" fill="#8E99A8"/>
+  </g>
+  <polygon id="a-ret" points="408,24 496,30 496,62 408,68" fill="#EEF1F5" stroke="#A3AEBD" stroke-width="1.2" stroke-linejoin="round"/>
+  <text class="t-mod" x="452" y="51.25" text-anchor="middle" fill="#4B5563">Retriever</text>
+  <rect id="a-pas" x="564" y="24" width="46" height="44" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <g data-lint="ignore">
+    <rect x="570" y="30" width="34" height="8" rx="2" fill="#D5DBE3" stroke="#A3AEBD" stroke-width="1"/>
+    <rect x="570" y="42" width="34" height="8" rx="2" fill="#D5DBE3" stroke="#A3AEBD" stroke-width="1"/>
+    <rect x="570" y="54" width="34" height="8" rx="2" fill="#D5DBE3" stroke="#A3AEBD" stroke-width="1"/>
+  </g>
+  <g class="layers" id="a-lm"><rect x="678" y="22" width="48" height="48" rx="7" fill="#EEF1F5" stroke="#A3AEBD" stroke-width="1.2"/><rect x="684.0" y="28" width="6.75" height="36" rx="2.5" fill="#D5DBE3" stroke="#A3AEBD" stroke-width="0.8"/><rect x="693.75" y="28" width="6.75" height="36" rx="2.5" fill="#D5DBE3" stroke="#A3AEBD" stroke-width="0.8"/><rect x="703.5" y="28" width="6.75" height="36" rx="2.5" fill="#D5DBE3" stroke="#A3AEBD" stroke-width="0.8"/><rect x="713.25" y="28" width="6.75" height="36" rx="2.5" fill="#D5DBE3" stroke="#A3AEBD" stroke-width="0.8"/></g>
+  <rect id="a-ans" x="794" y="24" width="76" height="44" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <g data-lint="ignore">
+    <rect x="801" y="30.0" width="10" height="8" rx="2" fill="#8E99A8"/>
+    <rect x="814" y="30.0" width="10" height="8" rx="2" fill="#8E99A8"/>
+    <rect x="827" y="30.0" width="10" height="8" rx="2" fill="#8E99A8"/>
+    <rect x="840" y="30.0" width="10" height="8" rx="2" fill="#8E99A8"/>
+    <rect x="853" y="30.0" width="10" height="8" rx="2" fill="#8E99A8"/>
+    <rect x="801" y="41.5" width="10" height="8" rx="2" fill="#8E99A8"/>
+    <rect x="814" y="41.5" width="10" height="8" rx="2" fill="#8E99A8"/>
+    <rect x="827" y="41.5" width="10" height="8" rx="2" fill="#8E99A8"/>
+    <rect x="840" y="41.5" width="10" height="8" rx="2" fill="#8E99A8"/>
+    <rect x="853" y="41.5" width="10" height="8" rx="2" fill="#8E99A8"/>
+    <rect x="801" y="53.0" width="10" height="8" rx="2" fill="#8E99A8"/>
+    <rect x="814" y="53.0" width="10" height="8" rx="2" fill="#8E99A8"/>
+    <rect x="827" y="53.0" width="10" height="8" rx="2" fill="#8E99A8"/>
+  </g>
+  <text class="t-sub" x="320" y="84" text-anchor="middle" fill="#6B7280">Question</text>
+  <text class="t-sub" x="587" y="84" text-anchor="middle" fill="#6B7280">Passages</text>
+  <text class="t-sub" x="702" y="84" text-anchor="middle" fill="#6B7280">LM</text>
+  <text class="t-sub" x="832" y="84" text-anchor="middle" fill="#6B7280">Answer</text>
+  <rect id="q" x="32" y="231" width="40" height="44" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <g data-lint="ignore">
+    <rect x="39" y="239" width="26" height="4.5" rx="2" fill="#8E99A8"/>
+  </g>
+  <text class="t-sub" x="52" y="219" text-anchor="middle" fill="#4B5563">Question</text>
+  <g class="layers" id="lm"><rect x="100" y="229" width="48" height="48" rx="7" fill="#E4EEF8" stroke="#8DB0D6" stroke-width="1.2"/><rect x="106.0" y="235" width="6.75" height="36" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/><rect x="115.75" y="235" width="6.75" height="36" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/><rect x="125.5" y="235" width="6.75" height="36" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/><rect x="135.25" y="235" width="6.75" height="36" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/></g>
+  <text class="t-mod" x="124" y="219" text-anchor="middle" fill="#1F2933">Frozen LM</text>
+  <rect id="check" x="178" y="185" width="156" height="136" rx="7" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+  <text class="t-mod" x="256" y="163" text-anchor="middle" fill="#1F2933">Draft sentence</text>
+  <text class="t-sub" x="256" y="178.5" text-anchor="middle" fill="#4B5563">token probabilities</text>
+  <text class="t-sub" x="256" y="200" text-anchor="middle" fill="#1F2933">None below threshold</text>
+  <g data-lint="ignore">
+    <rect x="205" y="216.8" width="14" height="27.2" rx="1.5" fill="#8E99A8"/>
+    <rect x="227" y="221.9" width="14" height="22.1" rx="1.5" fill="#8E99A8"/>
+    <rect x="249" y="211.7" width="14" height="32.3" rx="1.5" fill="#8E99A8"/>
+    <rect x="271" y="220.2" width="14" height="23.8" rx="1.5" fill="#8E99A8"/>
+    <rect x="293" y="215.1" width="14" height="28.9" rx="1.5" fill="#8E99A8"/>
+    <path d="M 194 227 H 318" stroke="#1F2933" stroke-width="1.2" stroke-dasharray="4 2.5" fill="none"/>
+    <path d="M 198 244 H 314" stroke="#A3AEBD" stroke-width="1" fill="none"/>
+  </g>
+  <path d="M 186 253 H 242 M 270 253 H 326" stroke="#E79A5D" stroke-width="1" fill="none"/>
+  <text class="t-sub" x="256" y="257" text-anchor="middle" fill="#B5602A">or</text>
+  <text class="t-sub" x="256" y="272" text-anchor="middle" fill="#1F2933">Some below threshold</text>
+  <g data-lint="ignore">
+    <rect x="205" y="287.1" width="14" height="28.9" rx="1.5" fill="#8E99A8"/>
+    <rect x="227" y="307.5" width="14" height="8.5" rx="1.5" fill="#D9772F"/>
+    <rect x="249" y="292.2" width="14" height="23.8" rx="1.5" fill="#8E99A8"/>
+    <rect x="271" y="283.7" width="14" height="32.3" rx="1.5" fill="#8E99A8"/>
+    <rect x="293" y="305.8" width="14" height="10.2" rx="1.5" fill="#D9772F"/>
+    <path d="M 194 299 H 318" stroke="#1F2933" stroke-width="1.2" stroke-dasharray="4 2.5" fill="none"/>
+    <path d="M 198 316 H 314" stroke="#A3AEBD" stroke-width="1" fill="none"/>
+  </g>
+  <text class="t-sub" x="566" y="213" text-anchor="middle" fill="#4B5563">accept the draft</text>
+  <rect id="masked" x="364" y="269" width="72" height="36" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <g data-lint="ignore">
+    <rect x="369" y="282" width="10" height="10" rx="2" fill="#8E99A8"/>
+    <rect x="382" y="282" width="10" height="10" rx="2" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="2.5 2"/>
+    <rect x="395" y="282" width="10" height="10" rx="2" fill="#8E99A8"/>
+    <rect x="408" y="282" width="10" height="10" rx="2" fill="#8E99A8"/>
+    <rect x="421" y="282" width="10" height="10" rx="2" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="2.5 2"/>
+  </g>
+  <text class="t-sub" x="400" y="260" text-anchor="middle" fill="#4B5563">Masked draft</text>
+  <text class="t-sub" x="400" y="322" text-anchor="middle" fill="#4B5563">as query</text>
+  <polygon id="ret" points="464,263 548,270 548,304 464,311" fill="#E4EEF8" stroke="#8DB0D6" stroke-width="1.2" stroke-linejoin="round"/>
+  <text class="t-mod" x="504" y="292.25" text-anchor="middle" fill="#1F2933">Retriever</text>
+  <rect id="index" x="576" y="261" width="46" height="52" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <g data-lint="ignore">
+    <rect x="582" y="265.5" width="34" height="7" rx="1.5" fill="#A99BCB" stroke="#6A5A9B" stroke-width="1"/>
+    <rect x="582" y="274.5" width="34" height="7" rx="1.5" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="2.5 2"/>
+    <rect x="582" y="283.5" width="34" height="7" rx="1.5" fill="#A99BCB" stroke="#6A5A9B" stroke-width="1"/>
+    <rect x="582" y="292.5" width="34" height="7" rx="1.5" fill="#A99BCB" stroke="#6A5A9B" stroke-width="1"/>
+    <rect x="582" y="301.5" width="34" height="7" rx="1.5" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="2.5 2"/>
+  </g>
+  <text class="t-sub" x="599" y="239" text-anchor="middle" fill="#4B5563">Top-3</text>
+  <text class="t-sub" x="599" y="254" text-anchor="middle" fill="#4B5563">passages</text>
+  <text class="t-sub" x="599" y="329" text-anchor="middle" fill="#4B5563">document index</text>
+  <rect id="prompt" x="650" y="265" width="42" height="44" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <g data-lint="ignore">
+    <rect x="657" y="271" width="28" height="4.5" rx="2" fill="#8E99A8"/>
+    <rect x="657" y="279" width="28" height="4.5" rx="2" fill="#A99BCB"/>
+    <rect x="657" y="287" width="28" height="4.5" rx="2" fill="#A99BCB"/>
+    <rect x="657" y="295" width="28" height="4.5" rx="2" fill="#A99BCB"/>
+  </g>
+  <text class="t-sub" x="671" y="257" text-anchor="middle" fill="#4B5563">Prompt</text>
+  <g class="layers" id="lm2"><rect x="720" y="263" width="48" height="48" rx="7" fill="#E4EEF8" stroke="#8DB0D6" stroke-width="1.2"/><rect x="726.0" y="269" width="6.75" height="36" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/><rect x="735.75" y="269" width="6.75" height="36" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/><rect x="745.5" y="269" width="6.75" height="36" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/><rect x="755.25" y="269" width="6.75" height="36" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/></g>
+  <text class="t-mod" x="744" y="253" text-anchor="middle" fill="#1F2933">Same LM</text>
+  <text class="t-sub" x="744" y="329" text-anchor="middle" fill="#4B5563">regenerates</text>
+  <rect id="ans" x="798" y="185" width="76" height="136" rx="7" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+  <g data-lint="ignore">
+    <rect x="805" y="214" width="10" height="10" rx="2" fill="#8E99A8"/>
+    <rect x="818" y="214" width="10" height="10" rx="2" fill="#8E99A8"/>
+    <rect x="831" y="214" width="10" height="10" rx="2" fill="#8E99A8"/>
+    <rect x="844" y="214" width="10" height="10" rx="2" fill="#8E99A8"/>
+    <rect x="857" y="214" width="10" height="10" rx="2" fill="#8E99A8"/>
+    <rect x="805" y="282" width="10" height="10" rx="2" fill="#A99BCB"/>
+    <rect x="818" y="282" width="10" height="10" rx="2" fill="#A99BCB"/>
+    <rect x="831" y="282" width="10" height="10" rx="2" fill="#A99BCB"/>
+    <rect x="844" y="282" width="10" height="10" rx="2" fill="#A99BCB"/>
+    <rect x="857" y="282" width="10" height="10" rx="2" fill="#A99BCB"/>
+  </g>
+  <text class="t-mod" x="836" y="178" text-anchor="middle" fill="#1F2933">Answer</text>
+  <text class="t-sub" x="256" y="346" text-anchor="middle" fill="#4B5563">next sentence, until end of sequence</text>
+</svg>

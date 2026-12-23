@@ -1,0 +1,7 @@
+\textbf{Retrieve When Unsure retrieves during generation, and only when the model is unsure.}
+(a) Standard RAG retrieves passages once, using the question, before generation starts.
+(b) A frozen language model (LM) drafts the answer sentence by sentence. If the lowest token probability $c_k$ of the
+$k$-th draft $s_k$ is at least the threshold $\delta$ (dashed line), the draft is accepted. Otherwise it is discarded:
+tokens below $\delta$ are masked out, and the masked draft queries a dense retriever. With the top-3 passages in the
+prompt, the LM regenerates the sentence, which is accepted without a second check. Bars and token counts are
+illustrative.
