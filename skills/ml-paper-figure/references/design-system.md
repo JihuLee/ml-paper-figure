@@ -16,6 +16,7 @@ legible flow, nothing decorative.
 9. Information density
 10. Adapting the defaults
 11. Anti-patterns
+12. Caption
 
 ---
 
@@ -165,6 +166,32 @@ per figure is the sweet spot.
 | loss / objective | pill (`rx` = h/2) in the `loss` palette, label `ℒ_name` |
 | text prompt | `data` chip with the prompt in quotes |
 
+### 6.1 Show what the operation does
+
+A named box tells its name only to readers who already know the method. Unfold **one** operation, the one the
+contribution rests on, and let the reader follow a few values through it. Choose the treatment by the **kind** of
+operation, not by the topic of the paper (templates in svg-primitives.md §5.9):
+
+| Kind | Occurs in, for example | Draw |
+|---|---|---|
+| select / route / filter | top-k routing, retrieval, pruning, data filtering | all candidates; the chosen ones in the role colour, the others kept as dashed ghosts |
+| weight / gate / mask | attention, confidence weighting, loss masking | the same cells before and after, with the weight as shade; what is suppressed fades |
+| merge / split / reshape | patch merging, token fusion, chunking | the same pieces in the same colours on both sides; length stands for size |
+| match / contrast | assignment, contrastive loss, alignment | the pairs, matched ones highlighted; or the points before and after the objective |
+| iterate / refine | denoising, decoding, agent loops, self-training | the first, a middle and the last state, plus the loop arrow with its stop condition |
+
+If the contribution is a dataset, benchmark or protocol, unfold **one item**: carry a single concrete example through
+the construction or scoring steps.
+
+- Keep identity: a value that survives the operation has the same colour, position or letter on both sides.
+- Be consistent: compute the drawn output from the drawn inputs (`svg_geom.py grid … --values`). A random grid after an
+  operator teaches the wrong thing.
+- 3–6 values are enough. Do not print numbers that could pass for results. If shades or items are made up, the caption
+  says "illustrative".
+- **Ghost** = present but not used: white fill, dashed `3 2.5` outline in `#A3AEBD`, muted label. Do not delete the
+  unused candidates, because without them there is no visible choice.
+- Unfold only what the paper describes. Everything else stays a compact shape, so the figure keeps one focal point.
+
 ## 7. Connectors
 
 - **Routing.** Rounded orthogonal paths with corner radius 6–8u. Prefer straight segments. Use diagonals only inside a tight fan-in/fan-out cluster.
@@ -215,5 +242,21 @@ per figure is the sweet spot.
 - Arrows through modules, diagonal spaghetti, arrowheads floating short of or piercing their target.
 - Emoji or Unicode pictographs as icons, which render as bitmaps or tofu in camera-ready PDFs.
 - Sentences inside the figure; every module a different colour; boxes misaligned by 1–3u.
+- The contribution as a named box between two arrows, with nothing that shows what it does.
 - Model components as text boxes: an "LLM" or "Linear Head" rectangle instead of a layer stack or a small head shape.
 - Raster screenshots pasted into a vector schematic. Use vector thumbnails; if real images are essential, use small, clean crops.
+
+## 12. Caption
+
+The figure shows the mechanism; the caption says how to read it. Draft `<name>.caption.tex` (the text that goes inside
+`\caption{}`) while drawing. Most captions need 40–100 words, in this order:
+
+1. **Claim.** One bold sentence with the point of the figure, not its topic: "**X does A by B**", not "Overview of X".
+2. **Walk-through.** The main path in reading order, using the panel letters and the exact names drawn in the figure.
+   Spend most of the words on the new part.
+3. **Encodings and symbols.** Every symbol that the text before the figure does not define, and only those line styles
+   and colours that the legend leaves out. Say when shades, items or numbers are illustrative.
+
+Write in the paper's own terms and notation. Claim nothing the paper does not claim, and leave results out unless the
+user asks for them. The lint reports `caption-symbol` and `caption-panel` for symbols and panels that the caption never
+mentions, and `caption-empty` for a placeholder.

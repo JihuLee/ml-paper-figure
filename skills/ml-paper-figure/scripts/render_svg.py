@@ -18,6 +18,10 @@ Math
   segments and one <g class="tex-math"> per math segment on the same baseline. Edit the source <text>, never the
   generated group. The exported PDF gets the real Type 1 math fonts (pdflatex snippets stamped with PyMuPDF).
 
+Caption
+  With fig.caption.tex next to the SVG (or --caption FILE) the lint also reports symbols and panels that the figure
+  shows and the caption never mentions (caption_check.py).
+
 Review images
   fig.debug.png    figure + coordinate grid (user units) + numbered boxes around every issue (E1, W2 ...)
   fig.preview.png  figure at its printed size (target width at --preview-dpi) for a legibility check
@@ -57,6 +61,7 @@ try:  # shared Inter width table (used by the approximate geometry fallback)
 except Exception:  # pragma: no cover
     _text_width = None
 import tex_math  # noqa: E402
+import caption_check  # noqa: E402
 
 SVG_NS = "http://www.w3.org/2000/svg"
 
@@ -1535,6 +1540,22 @@ def _num(v, default=0.0):
         return default
 
 
+def caption_lint(path, root, svg_text, notes):
+    """Issues for symbols and panels the figure shows but its caption never mentions."""
+    res = caption_check.check(root, path.read_text(encoding="utf-8"), read_tex_setup(svg_text)[0] or "")
+    if not res["words"]:
+        return [issue("warn", "caption-empty", f"{path.name} has no text yet; draft the caption (design-system.md §12)")]
+    notes.append(f"caption: {path.name}, {res['words']} words")
+    out = []
+    if res["missing_symbols"]:
+        out.append(issue("warn", "caption-symbol", f"drawn but not in the caption: {', '.join(res['missing_symbols'])}. Define "
+                         "them there, or confirm the text before the figure does"))
+    if res["missing_panels"]:
+        out.append(issue("warn", "caption-panel", "the caption never refers to panel "
+                         + ", ".join(f"({p})" for p in res["missing_panels"])))
+    return out
+
+
 def read_tex_setup(svg_text):
     m = re.search(r"<metadata id=\"tex-setup\"([^>]*)>(.*?)</metadata>", svg_text, re.S)
     if not m:
@@ -1869,6 +1890,7 @@ def main(argv=None):
     ap.add_argument("--font-dir", action="append", default=[], metavar="DIR",
                     help="extra font folder for the renderers (repeatable). TrueType fonts here replace CFF (.otf) fonts of the "
                          "same family, so Chromium PDFs embed TrueType instead of Type 3")
+    ap.add_argument("--caption", help="caption draft to compare with the figure's symbols and panels (default: <svg stem>.caption.tex)")
     ap.add_argument("--keep-review", action="store_true", help="with --export, keep .debug/.preview PNGs")
     ap.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
     ap.add_argument("--json", help="write the full report as JSON to this path")
@@ -1908,6 +1930,9 @@ def main(argv=None):
     tname, tpt, tdesc = parse_target(a.target)
 
     notes = []
+    if a.caption and not Path(a.caption).expanduser().is_file():
+        print(f"error: --caption file not found: {a.caption}", file=sys.stderr)
+        return 2
     bad_dirs = [d for d in a.font_dir if not Path(d).expanduser().is_dir()]
     if bad_dirs:
         print(f"error: --font-dir is not a folder: {', '.join(bad_dirs)}", file=sys.stderr)
@@ -1940,6 +1965,11 @@ def main(argv=None):
             return 2
         svg_text = meta["text"]
     static += tex_issues
+    cap_path = Path(a.caption).expanduser() if a.caption else svg_path.with_name(f"{stem}.caption.tex")
+    if cap_path.is_file():
+        static += caption_lint(cap_path, meta["root"], svg_text, notes)
+    elif a.export:
+        notes.append(f"caption: no {cap_path.name}; the figure ships without a caption draft")
 
     review = not a.export and not a.check
     want_png = not a.check and not a.no_png
