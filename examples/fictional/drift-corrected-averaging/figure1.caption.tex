@@ -1,0 +1,9 @@
+\textbf{Adding the difference of two control vectors to every local step corrects client drift in federated averaging.}
+(a) In plain averaging, each client drifts toward its own optimum $w_k^*$, so the average of the client models
+lands away from the global optimum.
+(b) The server sends the global model $w$ and the server control $c$. In every local step, client $k$ adds the
+correction $c - c_k$ (server control minus client control) to its gradient $g_k$. After the last step it returns the
+model change $\Delta w_k$ and the control change $\Delta c_k$, and the server adds the mean of each to $w$ and $c$.
+Private data never leave the client (lock).
+(c) Corrected clients move in their shared direction instead of their own (dashed).
+Two of $K$ clients, with illustrative positions and directions; arrows point downhill.

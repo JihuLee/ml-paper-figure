@@ -1,0 +1,7 @@
+\textbf{Budgeted Expert Routing gives each token only as many experts as its router probabilities call for.}
+(a) A standard sparse mixture-of-experts (MoE) layer runs the same number of experts for every token.
+(b) A linear router scores $M=8$ experts for each hidden state $h_t$. The sorted probabilities $p_t$ are laid end to end, and
+experts are kept until the total reaches the threshold $\tau$, in training and at inference alike. Only the kept set $S_t$ runs
+on $h_t$; the output $o_t$ sums the results, weighted by $p_t$ renormalised over $S_t$. The budget loss $L_{\text{budget}}$
+keeps the average $|S_t|$ near a target $b$. Attention and residual connections are unchanged; they and later layers are not
+drawn. Probabilities and expert choices are illustrative.

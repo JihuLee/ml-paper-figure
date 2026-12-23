@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="970" height="380" viewBox="0 0 970 380" fill="#1F2933" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif">
+  <defs>
+    <style>
+      .t-stage { font-size: 17px; font-weight: 600; }
+      .t-mod   { font-size: 15px; font-weight: 600; }
+      .t-sub   { font-size: 13px; font-weight: 400; }
+      .t-dim   { font-size: 13px; font-weight: 400; }
+      .t-ours  { font-weight: 700; }   /* proposed method's name, in the figure only */
+    </style>
+    <marker id="ah-data" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#4B5768"/></marker>
+    <marker id="ah-proposed" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#B5602A"/></marker>
+    <marker id="ah-train" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#3B806A"/></marker>
+    <marker id="ah-loss" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#A84B61"/></marker>
+    <g id="op-add"><circle r="7" fill="#FFFFFF" stroke="#4B5768" stroke-width="1.2"/><path d="M-3.6 0H3.6M0 -3.6V3.6" stroke="#4B5768" stroke-width="1.4" stroke-linecap="round"/></g>
+  </defs>
+<rect id="bg" width="970" height="380" fill="#FFFFFF"/>
+<rect id="card-a" x="12" y="12" width="186" height="326" rx="10" fill="#F7F8FA" stroke="#E2E6EC" stroke-width="1"/>
+<rect id="card-b" x="212" y="12" width="746" height="326" rx="10" fill="#F7F8FA" stroke="#E79A5D" stroke-width="1.2"/>
+<text class="t-stage" x="26" y="37" text-anchor="start" fill="#1F2933">(a) Standard MoE</text>
+<text class="t-stage t-ours" x="226" y="37" text-anchor="start" fill="#B5602A">(b) Budgeted Expert Routing</text>
+<!-- edges -->
+<path class="edge" d="M 50 128 L 78 128" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" d="M 257 128 L 294 128" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" d="M 368 128 L 410 128" fill="none" stroke="#3B806A" stroke-width="1.6" marker-end="url(#ah-train)"/>
+<path class="edge" d="M 632 128 L 674 128" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path class="edge" d="M 784 128 L 819 128" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path class="edge" d="M 835 128 L 872 128" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" d="M 250 106 L 250 80 Q 250 72 258 72 L 698 72 Q 706 72 706 80 L 706 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" d="M 730 156 L 730 182" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<path class="edge" d="M 881 150 L 881 182" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<path class="edge" d="M 50 268 L 78 268" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" d="M 257 268 L 294 268" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" d="M 368 268 L 410 268" fill="none" stroke="#3B806A" stroke-width="1.6" marker-end="url(#ah-train)"/>
+<path class="edge" d="M 632 268 L 674 268" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path class="edge" d="M 784 268 L 819 268" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path class="edge" d="M 835 268 L 872 268" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" d="M 250 290 L 250 316 Q 250 324 258 324 L 698 324 Q 706 324 706 316 L 706 298" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" d="M 730 240 L 730 214" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<path class="edge" d="M 881 246 L 881 214" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<!-- modules -->
+<g id="a-tok-e" class="vector">
+<rect x="36" y="106" width="14" height="44" rx="2" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+<g data-lint="ignore">
+<rect x="37" y="107" width="12" height="7" fill="#4B5768" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="37" y="114" width="12" height="7" fill="#4B5768" fill-opacity="0.2" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="37" y="121" width="12" height="7" fill="#4B5768" fill-opacity="0.55" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="37" y="128" width="12" height="7" fill="#4B5768" fill-opacity="0.3" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="37" y="135" width="12" height="7" fill="#4B5768" fill-opacity="0.85" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="37" y="142" width="12" height="7" fill="#4B5768" fill-opacity="0.4" stroke="#FFFFFF" stroke-width="0.8"/>
+</g></g>
+<rect id="a-exp-e" x="80" y="100" width="108" height="56" rx="6" fill="#FFFFFF" stroke="#C9D0DA" stroke-width="1"/>
+<g data-lint="ignore">
+<rect x="84" y="104" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="95" y="119.55" text-anchor="middle" fill="#6B7280">1</text>
+<rect x="110" y="104" width="22" height="22" rx="4" fill="#D5DBE3" stroke="#7C8899" stroke-width="1.4"/>
+<text class="t-sub" x="121" y="119.55" text-anchor="middle" fill="#1F2933">2</text>
+<rect x="136" y="104" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="147" y="119.55" text-anchor="middle" fill="#6B7280">3</text>
+<rect x="162" y="104" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="173" y="119.55" text-anchor="middle" fill="#6B7280">4</text>
+<rect x="84" y="130" width="22" height="22" rx="4" fill="#D5DBE3" stroke="#7C8899" stroke-width="1.4"/>
+<text class="t-sub" x="95" y="145.55" text-anchor="middle" fill="#1F2933">5</text>
+<rect x="110" y="130" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="121" y="145.55" text-anchor="middle" fill="#6B7280">6</text>
+<rect x="136" y="130" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="147" y="145.55" text-anchor="middle" fill="#6B7280">7</text>
+<rect x="162" y="130" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="173" y="145.55" text-anchor="middle" fill="#6B7280">8</text>
+</g>
+<g id="tok-e" class="vector">
+<rect x="243" y="106" width="14" height="44" rx="2" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+<g data-lint="ignore">
+<rect x="244" y="107" width="12" height="7" fill="#4B5768" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="244" y="114" width="12" height="7" fill="#4B5768" fill-opacity="0.2" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="244" y="121" width="12" height="7" fill="#4B5768" fill-opacity="0.55" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="244" y="128" width="12" height="7" fill="#4B5768" fill-opacity="0.3" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="244" y="135" width="12" height="7" fill="#4B5768" fill-opacity="0.85" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="244" y="142" width="12" height="7" fill="#4B5768" fill-opacity="0.4" stroke="#FFFFFF" stroke-width="0.8"/>
+</g></g>
+<rect id="sel-e" x="412" y="114" width="220" height="28" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
+<g data-lint="ignore">
+<rect x="610.00" y="114" width="6.60" height="28" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
+<rect x="616.60" y="114" width="4.40" height="28" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
+<rect x="621.00" y="114" width="3.30" height="28" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
+<rect x="624.30" y="114" width="2.20" height="28" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
+<rect x="626.50" y="114" width="2.20" height="28" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
+<rect x="628.70" y="114" width="2.20" height="28" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
+<rect x="630.90" y="114" width="1.10" height="28" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
+<rect x="412.00" y="114" width="198.00" height="28" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+<text class="t-sub" x="511" y="132.55" text-anchor="middle" fill="#1F2933">expert 5</text>
+</g>
+<rect id="exp-e" x="676" y="100" width="108" height="56" rx="6" fill="#FFFFFF" stroke="#C9D0DA" stroke-width="1"/>
+<g data-lint="ignore">
+<rect x="680" y="104" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="691" y="119.55" text-anchor="middle" fill="#6B7280">1</text>
+<rect x="706" y="104" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="717" y="119.55" text-anchor="middle" fill="#6B7280">2</text>
+<rect x="732" y="104" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="743" y="119.55" text-anchor="middle" fill="#6B7280">3</text>
+<rect x="758" y="104" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="769" y="119.55" text-anchor="middle" fill="#6B7280">4</text>
+<rect x="680" y="130" width="22" height="22" rx="4" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+<text class="t-sub" x="691" y="145.55" text-anchor="middle" fill="#1F2933">5</text>
+<rect x="706" y="130" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="717" y="145.55" text-anchor="middle" fill="#6B7280">6</text>
+<rect x="732" y="130" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="743" y="145.55" text-anchor="middle" fill="#6B7280">7</text>
+<rect x="758" y="130" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="769" y="145.55" text-anchor="middle" fill="#6B7280">8</text>
+</g>
+<use id="sum-e" xlink:href="#op-add" x="828" y="128"/>
+<g id="out-e" class="vector">
+<rect x="874" y="106" width="14" height="44" rx="2" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+<g data-lint="ignore">
+<rect x="875" y="107" width="12" height="7" fill="#4B5768" fill-opacity="0.4" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="875" y="114" width="12" height="7" fill="#4B5768" fill-opacity="0.65" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="875" y="121" width="12" height="7" fill="#4B5768" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="875" y="128" width="12" height="7" fill="#4B5768" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="875" y="135" width="12" height="7" fill="#4B5768" fill-opacity="0.5" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="875" y="142" width="12" height="7" fill="#4B5768" fill-opacity="0.3" stroke="#FFFFFF" stroke-width="0.8"/>
+</g></g>
+<text class="t-sub" x="43" y="165" text-anchor="middle" fill="#4B5563">Easy</text>
+<text class="t-sub" x="43" y="180" text-anchor="middle" fill="#4B5563">token</text>
+<text class="t-sub" x="250" y="165" text-anchor="middle" fill="#4B5563">Easy</text>
+<text class="t-sub" x="250" y="180" text-anchor="middle" fill="#4B5563">token</text>
+<text class="t-sub" x="134" y="171" text-anchor="middle" fill="#4B5563">2 kept</text>
+<text class="t-sub" x="511" y="158" text-anchor="middle" fill="#B5602A">1 kept</text>
+<g id="a-tok-h" class="vector">
+<rect x="36" y="246" width="14" height="44" rx="2" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+<g data-lint="ignore">
+<rect x="37" y="247" width="12" height="7" fill="#4B5768" fill-opacity="0.3" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="37" y="254" width="12" height="7" fill="#4B5768" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="37" y="261" width="12" height="7" fill="#4B5768" fill-opacity="0.45" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="37" y="268" width="12" height="7" fill="#4B5768" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="37" y="275" width="12" height="7" fill="#4B5768" fill-opacity="0.2" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="37" y="282" width="12" height="7" fill="#4B5768" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.8"/>
+</g></g>
+<rect id="a-exp-h" x="80" y="240" width="108" height="56" rx="6" fill="#FFFFFF" stroke="#C9D0DA" stroke-width="1"/>
+<g data-lint="ignore">
+<rect x="84" y="244" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="95" y="259.55" text-anchor="middle" fill="#6B7280">1</text>
+<rect x="110" y="244" width="22" height="22" rx="4" fill="#D5DBE3" stroke="#7C8899" stroke-width="1.4"/>
+<text class="t-sub" x="121" y="259.55" text-anchor="middle" fill="#1F2933">2</text>
+<rect x="136" y="244" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="147" y="259.55" text-anchor="middle" fill="#6B7280">3</text>
+<rect x="162" y="244" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="173" y="259.55" text-anchor="middle" fill="#6B7280">4</text>
+<rect x="84" y="270" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="95" y="285.55" text-anchor="middle" fill="#6B7280">5</text>
+<rect x="110" y="270" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="121" y="285.55" text-anchor="middle" fill="#6B7280">6</text>
+<rect x="136" y="270" width="22" height="22" rx="4" fill="#D5DBE3" stroke="#7C8899" stroke-width="1.4"/>
+<text class="t-sub" x="147" y="285.55" text-anchor="middle" fill="#1F2933">7</text>
+<rect x="162" y="270" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="173" y="285.55" text-anchor="middle" fill="#6B7280">8</text>
+</g>
+<g id="tok-h" class="vector">
+<rect x="243" y="246" width="14" height="44" rx="2" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+<g data-lint="ignore">
+<rect x="244" y="247" width="12" height="7" fill="#4B5768" fill-opacity="0.3" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="244" y="254" width="12" height="7" fill="#4B5768" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="244" y="261" width="12" height="7" fill="#4B5768" fill-opacity="0.45" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="244" y="268" width="12" height="7" fill="#4B5768" fill-opacity="0.7" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="244" y="275" width="12" height="7" fill="#4B5768" fill-opacity="0.2" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="244" y="282" width="12" height="7" fill="#4B5768" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.8"/>
+</g></g>
+<rect id="sel-h" x="412" y="254" width="220" height="28" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
+<g data-lint="ignore">
+<rect x="601.20" y="254" width="11.00" height="28" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
+<rect x="612.20" y="254" width="8.80" height="28" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
+<rect x="621.00" y="254" width="6.60" height="28" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
+<rect x="627.60" y="254" width="4.40" height="28" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
+<rect x="412.00" y="254" width="59.40" height="28" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+<text class="t-sub" x="441.7" y="272.55" text-anchor="middle" fill="#1F2933">2</text>
+<rect x="471.40" y="254" width="48.40" height="28" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+<text class="t-sub" x="495.6" y="272.55" text-anchor="middle" fill="#1F2933">7</text>
+<rect x="519.80" y="254" width="41.80" height="28" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+<text class="t-sub" x="540.7" y="272.55" text-anchor="middle" fill="#1F2933">4</text>
+<rect x="561.60" y="254" width="39.60" height="28" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+<text class="t-sub" x="581.4" y="272.55" text-anchor="middle" fill="#1F2933">1</text>
+</g>
+<rect id="exp-h" x="676" y="240" width="108" height="56" rx="6" fill="#FFFFFF" stroke="#C9D0DA" stroke-width="1"/>
+<g data-lint="ignore">
+<rect x="680" y="244" width="22" height="22" rx="4" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+<text class="t-sub" x="691" y="259.55" text-anchor="middle" fill="#1F2933">1</text>
+<rect x="706" y="244" width="22" height="22" rx="4" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+<text class="t-sub" x="717" y="259.55" text-anchor="middle" fill="#1F2933">2</text>
+<rect x="732" y="244" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="743" y="259.55" text-anchor="middle" fill="#6B7280">3</text>
+<rect x="758" y="244" width="22" height="22" rx="4" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+<text class="t-sub" x="769" y="259.55" text-anchor="middle" fill="#1F2933">4</text>
+<rect x="680" y="270" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="691" y="285.55" text-anchor="middle" fill="#6B7280">5</text>
+<rect x="706" y="270" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="717" y="285.55" text-anchor="middle" fill="#6B7280">6</text>
+<rect x="732" y="270" width="22" height="22" rx="4" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+<text class="t-sub" x="743" y="285.55" text-anchor="middle" fill="#1F2933">7</text>
+<rect x="758" y="270" width="22" height="22" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="769" y="285.55" text-anchor="middle" fill="#6B7280">8</text>
+</g>
+<use id="sum-h" xlink:href="#op-add" x="828" y="268"/>
+<g id="out-h" class="vector">
+<rect x="874" y="246" width="14" height="44" rx="2" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
+<g data-lint="ignore">
+<rect x="875" y="247" width="12" height="7" fill="#4B5768" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="875" y="254" width="12" height="7" fill="#4B5768" fill-opacity="0.3" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="875" y="261" width="12" height="7" fill="#4B5768" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="875" y="268" width="12" height="7" fill="#4B5768" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="875" y="275" width="12" height="7" fill="#4B5768" fill-opacity="0.55" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="875" y="282" width="12" height="7" fill="#4B5768" fill-opacity="0.85" stroke="#FFFFFF" stroke-width="0.8"/>
+</g></g>
+<text class="t-sub" x="43" y="224" text-anchor="middle" fill="#4B5563">Hard</text>
+<text class="t-sub" x="43" y="239" text-anchor="middle" fill="#4B5563">token</text>
+<text class="t-sub" x="250" y="224" text-anchor="middle" fill="#4B5563">Hard</text>
+<text class="t-sub" x="250" y="239" text-anchor="middle" fill="#4B5563">token</text>
+<text class="t-sub" x="134" y="233" text-anchor="middle" fill="#4B5563">2 kept</text>
+<text class="t-sub" x="507" y="247" text-anchor="middle" fill="#B5602A">4 kept</text>
+<path id="router" d="M 296 109 Q 296 104 300.93 104.82 L 363.07 115.18 Q 368 116 368 121 L 368 275 Q 368 280 363.07 280.82 L 300.93 291.18 Q 296 292 296 287 Z" fill="#E3F2ED" stroke="#86C0AA" stroke-width="1.2"/>
+<text class="t-mod" x="332" y="194.5" text-anchor="middle" fill="#1F2933">Router</text>
+<text class="t-sub" x="332" y="210.5" text-anchor="middle" fill="#4B5563">softmax</text>
+<!-- shared threshold -->
+<path id="tau" d="M 592.4 108 L 592.4 288" fill="none" stroke="#1F2933" stroke-width="1.6"/>
+<text class="t-sub" x="599.4" y="202.5" text-anchor="start" fill="#1F2933">threshold</text>
+<text class="t-sub" x="412" y="102" text-anchor="start" fill="#4B5563">sorted probabilities</text>
+<text class="t-sub" x="412" y="304" text-anchor="start" fill="#4B5563">cumulative probability</text>
+<text class="t-sub" x="134" y="92" text-anchor="middle" fill="#4B5563">8 experts</text>
+<text class="t-sub" x="714" y="92" text-anchor="start" fill="#4B5563">8 experts</text>
+<text class="t-sub" x="828" y="98" text-anchor="middle" fill="#4B5563">weighted</text>
+<text class="t-sub" x="828" y="113" text-anchor="middle" fill="#4B5563">sum</text>
+<text class="t-sub" x="896" y="132.5" text-anchor="start" fill="#4B5563">output</text>
+<text class="t-sub" x="896" y="272.5" text-anchor="start" fill="#4B5563">output</text>
+<text class="t-sub" x="737" y="174" text-anchor="start" fill="#4B5563">kept count</text>
+<text class="t-sub" x="737" y="230" text-anchor="start" fill="#4B5563">kept count</text>
+<rect id="lbud" x="674" y="184" width="112" height="28" rx="14" fill="#F9E6EA" stroke="#D9909F" stroke-width="1.2"/>
+<text class="t-mod" x="730" y="203.25" text-anchor="middle" fill="#A84B61">Budget loss</text>
+<rect id="llm" x="841" y="184" width="80" height="28" rx="14" fill="#F9E6EA" stroke="#D9909F" stroke-width="1.2"/>
+<text class="t-mod" x="881" y="203.25" text-anchor="middle" fill="#A84B61">LM loss</text>
+<g class="legend">
+<path d="M190 360H216" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<text class="t-sub" x="226" y="364.55" text-anchor="start" fill="#4B5563">Forward</text>
+<path d="M302 360H328" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<text class="t-sub" x="338" y="364.55" text-anchor="start" fill="#4B5563">Loss (training only)</text>
+<rect x="486" y="353" width="14" height="14" rx="3" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.4"/>
+<text class="t-sub" x="508" y="364.55" text-anchor="start" fill="#4B5563">Kept expert (runs)</text>
+<rect x="648" y="353" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="t-sub" x="670" y="364.55" text-anchor="start" fill="#4B5563">Expert not run</text>
+</g></svg>
