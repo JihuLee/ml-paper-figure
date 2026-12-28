@@ -53,7 +53,7 @@ and reports the smallest printed font size, what the readers found, and any acce
 | One focal point: the accent color marks only the contribution | A reviewer looks for what is new first |
 | Draw what the method does, not a box with its name | "Gating Module" does not tell what happens to the input |
 | One mark, one meaning | Readers look for a meaning in every color and dashed line |
-| Never color alone | Black-and-white print and color vision deficiency; the default palette starts from the Okabe–Ito hues |
+| Never color alone: the new part is also darker and heavier, bypass lines are thinner | Black-and-white print and color vision deficiency; the default palette starts from the Okabe–Ito hues |
 | Sizes are set in printed points | Text that looks large on screen can print below 6pt |
 | Whoever draws the figure does not grade it | Knowing the paper fills every gap, so a fresh reader checks it |
 
@@ -139,7 +139,7 @@ LaTeX, the skill typesets the symbols in the figure ([example](skills/ml-paper-f
    badges, trapezoids, stacks and mini visualizations. `svg_geom.py` computes the exact paths. Math is written as
    LaTeX between `$…$` (`weights $w_{ij}$`) and typeset by LaTeX in the paper's math font and macros.
 3. **Render & critique.** `render_svg.py` lints the geometry (overflowing text, arrows through boxes, floating
-   arrowheads, near-misalignment, font size in printed pt, math script sizes) and writes a debug overlay and a
+   arrowheads, near-misalignment, font size in printed pt, text contrast, arrow colors, math script sizes) and writes a debug overlay and a
    printed-size preview for the agent to inspect. At most three rounds.
    Then two independent readers check the content: a *source check* compares arrows, operators and symbols with the
    paper or code, and a *cold read* answers the planned questions from the printed-size image and the caption alone.

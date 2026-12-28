@@ -129,7 +129,7 @@ Each round:
    - [ ] **Arrows**: none pass through a module or label; arrowheads touch target borders (no gap, no piercing); no avoidable crossings; flow direction is obvious.
    - [ ] **Spacing & alignment**: equal gaps between siblings, rows share centre lines, same-type boxes share sizes, card padding is uniform, and no corner is crowded while another sits empty.
    - [ ] **Print legibility** (`preview.png`): smallest text still readable; script reports min ≥ 6pt at the target width; strokes visible; roles distinguishable.
-   - [ ] **Hierarchy**: the proposed module is the first thing the eye lands on, and its name is bold in the figure; stage titles (a)/(b)/(c) are scannable; one accent colour.
+   - [ ] **Hierarchy**: the proposed module is the first thing the eye lands on, and its name is bold in the figure; stage titles (a)/(b)/(c) are scannable; one accent colour. Check it in grayscale too: the new part is darker or heavier than its neighbours, no baseline item is stronger than its counterpart in ours, and bypass lines are lighter than the main path (design-system.md §4.1).
    - [ ] **Component shapes**: pretrained models, heads and feature vectors use their conventional shapes, not text boxes; input blocks show their content as a picture, not a sentence.
    - [ ] **Semantics**: every blueprint module and edge is present and correct; solid = forward, dashed = loss; badges and legend match what is drawn.
    - [ ] **Mechanism**: with the labels covered, the unfolded operation still shows what changes; the drawn output follows from the drawn input.

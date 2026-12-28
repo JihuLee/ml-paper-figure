@@ -46,7 +46,7 @@ class Presets(unittest.TestCase):
                 self.assertGreaterEqual(contrast(c[f"text.{t}"], c["card.fill"]), 4.45, (n, t))
             for role in ("data", "frozen", "proposed", "train", "loss", "aux", "highlight"):
                 self.assertGreaterEqual(contrast(c["text.primary"], c[f"{role}.fill"]), 7, (n, role))
-                self.assertGreaterEqual(contrast(c[f"{role}.ink"], c[f"{role}.fill"]), 3.8, (n, role))
+                self.assertGreaterEqual(contrast(c[f"{role}.ink"], c[f"{role}.fill"]), 4.5, (n, role))
 
     def test_textbook_has_one_hue(self):
         for key, h in style.load("textbook")["colors"].items():
@@ -142,8 +142,8 @@ class Restyle(unittest.TestCase):
         self.assertIn('stroke-width="1"', thin)     # 0.5pt floor
 
     def test_left_over_base_colour_is_found(self):
-        svg = '<svg data-style="textbook"><rect fill="#E79A5D"/><rect fill="#D2A679"/></svg>'
-        self.assertEqual(style.foreign_tokens(svg), {"#E79A5D": "proposed.stroke"})
+        svg = '<svg data-style="textbook"><rect fill="#C8641F"/><rect fill="#D2A679"/></svg>'
+        self.assertEqual(style.foreign_tokens(svg), {"#C8641F": "proposed.stroke"})
         self.assertEqual(style.foreign_tokens(svg.replace(' data-style="textbook"', "")), {})
 
 

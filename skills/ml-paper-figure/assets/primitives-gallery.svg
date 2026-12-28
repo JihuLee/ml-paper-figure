@@ -11,8 +11,8 @@
     </style>
     <marker id="ah-data" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#4B5768"/></marker>
     <marker id="ah-frozen" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#3A6A9E"/></marker>
-    <marker id="ah-proposed" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#B5602A"/></marker>
-    <marker id="ah-train" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#3B806A"/></marker>
+    <marker id="ah-proposed" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#9C4A18"/></marker>
+    <marker id="ah-train" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#35755F"/></marker>
     <marker id="ah-loss" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#A84B61"/></marker>
     <marker id="ah-aux" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#6A5A9B"/></marker>
     <g id="badge-frozen">
@@ -78,11 +78,11 @@
     </g>
     <g id="glyph-bell">
       <path d="M0 14C9.6 14 11.5 0 16 0C20.5 0 22.4 14 32 14Z" fill="#EBA26A" fill-opacity="0.35"/>
-      <path d="M0 14C9.6 14 11.5 0 16 0C20.5 0 22.4 14 32 14" fill="none" stroke="#B5602A" stroke-width="1.3" stroke-linecap="round"/>
-      <path d="M0 14H32" stroke="#B5602A" stroke-width="0.8" stroke-opacity="0.6"/>
+      <path d="M0 14C9.6 14 11.5 0 16 0C20.5 0 22.4 14 32 14" fill="none" stroke="#9C4A18" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M0 14H32" stroke="#9C4A18" stroke-width="0.8" stroke-opacity="0.6"/>
     </g>
     <g id="tok-row">
-      <rect width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="11" width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="22" width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="33" width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="44" width="8" height="8" rx="2" fill="#FDEBDC" stroke="#E79A5D"/>
+      <rect width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="11" width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="22" width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="33" width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="44" width="8" height="8" rx="2" fill="#FBDFC8" stroke="#C8641F"/>
     </g>
     <g id="glyph-sigmoid"><path d="M-8 5C0 5 0 -5 8 -5" fill="none" stroke="#4B5768" stroke-width="1.4" stroke-linecap="round"/></g>
     <g id="thumb-views">
@@ -101,12 +101,12 @@
   <rect x="146" y="40" width="104" height="40" rx="7" fill="#E4EEF8" stroke="#8DB0D6" stroke-width="1.2"/>
   <text class="t-mod" x="198" y="65.25" text-anchor="middle" fill="#1F2933">frozen</text>
   <text class="t-dim" x="198" y="96" text-anchor="middle" fill="#3A6A9E">#3A6A9E</text>
-  <rect x="272" y="40" width="104" height="40" rx="7" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+  <rect x="272" y="40" width="104" height="40" rx="7" fill="#FBDFC8" stroke="#C8641F" stroke-width="1.6"/>
   <text class="t-mod" x="324" y="65.25" text-anchor="middle" fill="#1F2933">proposed</text>
-  <text class="t-dim" x="324" y="96" text-anchor="middle" fill="#B5602A">#B5602A</text>
+  <text class="t-dim" x="324" y="96" text-anchor="middle" fill="#9C4A18">#9C4A18</text>
   <rect x="398" y="40" width="104" height="40" rx="7" fill="#E3F2ED" stroke="#86C0AA" stroke-width="1.2"/>
   <text class="t-mod" x="450" y="65.25" text-anchor="middle" fill="#1F2933">train</text>
-  <text class="t-dim" x="450" y="96" text-anchor="middle" fill="#3B806A">#3B806A</text>
+  <text class="t-dim" x="450" y="96" text-anchor="middle" fill="#35755F">#35755F</text>
   <rect x="524" y="40" width="104" height="40" rx="7" fill="#F9E6EA" stroke="#D9909F" stroke-width="1.2"/>
   <text class="t-mod" x="576" y="65.25" text-anchor="middle" fill="#1F2933">loss</text>
   <text class="t-dim" x="576" y="96" text-anchor="middle" fill="#A84B61">#A84B61</text>
@@ -121,7 +121,7 @@
   <text class="t-mod" x="68" y="207.25" text-anchor="middle" fill="#1F2933">Enc.</text>
   <path id="dec" d="M 126 189 Q 126 184 130.91 183.08 L 185.09 172.92 Q 190 172 190 177 L 190 227 Q 190 232 185.09 231.08 L 130.91 220.92 Q 126 220 126 215 Z" fill="#E3F2ED" stroke="#86C0AA" stroke-width="1.2"/>
   <text class="t-mod" x="158" y="207.25" text-anchor="middle" fill="#1F2933">Dec.</text>
-  <path class="edge" d="M 100 202 L 124 202" fill="none" stroke="#3A6A9E" stroke-width="1.6" marker-end="url(#ah-frozen)"/>
+  <path class="edge" d="M 100 202 L 124 202" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
   <use class="badge" xlink:href="#badge-frozen" x="98" y="186"/>
   <g class="stack">
     <rect x="260" y="154" width="30" height="44" rx="3" fill="#E4EEF8" stroke="#8DB0D6" stroke-width="1.1"/>
@@ -138,7 +138,7 @@
   <rect x="470" y="174" width="96" height="24" rx="12" fill="#EEF1F5" stroke="#A3AEBD" stroke-width="1"/>
   <text class="t-dim" x="518" y="190.55" text-anchor="middle" fill="#4B5768">(B, N, D)</text>
   <text class="t-dim" x="518" y="232" text-anchor="middle" fill="#6B7280">dims chip</text>
-  <rect x="590" y="164" width="88" height="44" rx="7" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+  <rect x="590" y="164" width="88" height="44" rx="7" fill="#FBDFC8" stroke="#C8641F" stroke-width="1.6"/>
   <text class="t-mod t-ours" x="634" y="191.25" text-anchor="middle" fill="#1F2933">Ours</text>
   <use class="badge" xlink:href="#badge-train" x="676" y="166"/>
   <g class="layers">
@@ -170,11 +170,11 @@
   <text class="t-dim" x="466" y="346" text-anchor="middle" fill="#6B7280">tokens</text>
   <text class="t-stage" x="20" y="378" fill="#1F2933">Connectors</text>
   <rect x="20" y="392" width="56" height="30" rx="6" fill="#E4EEF8" stroke="#8DB0D6" stroke-width="1.2"/>
-  <rect x="140" y="392" width="56" height="30" rx="6" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
-  <path class="edge" d="M 76 407 L 138 407" fill="none" stroke="#3A6A9E" stroke-width="1.6" marker-end="url(#ah-frozen)"/>
+  <rect x="140" y="392" width="56" height="30" rx="6" fill="#FBDFC8" stroke="#C8641F" stroke-width="1.6"/>
+  <path class="edge" d="M 76 407 L 138 407" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
   <text class="t-dim" x="108" y="401" text-anchor="middle" fill="#6B7280">F</text>
   <rect x="260" y="450" width="56" height="30" rx="6" fill="#E3F2ED" stroke="#86C0AA" stroke-width="1.2"/>
-  <path class="edge" d="M 196 407 L 220 407 Q 228 407 228 415 L 228 457 Q 228 465 236 465 L 258 465" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+  <path class="edge" d="M 196 407 L 220 407 Q 228 407 228 415 L 228 457 Q 228 465 236 465 L 258 465" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
   <rect x="380" y="392" width="56" height="30" rx="15" fill="#F9E6EA" stroke="#D9909F" stroke-width="1.2"/>
   <text x="408" y="412.25" text-anchor="middle" font-size="15" fill="#A84B61" data-tex="src" display="none">$\mathcal{L}_{\text{task}}$</text>
 <g data-tex="out" class="tex-line" data-tex-hash="1d52f30cc76e" data-tex-src="5c80c15df217"><g class="tex-math" data-tex="\mathcal{L}_{\text{task}}" data-pt="7.425" data-script-pt="5.2" data-size="15" data-script-size="10.5051" data-x="388.505" data-y="412.25" data-wd="38.990" data-ht="10.250" data-dp="2.143" fill="#A84B61" transform="translate(388.505 412.25) scale(2.02778)"><g transform="translate(72 66.9452)"><g fill='#a84b61'><path d='M-70.424-67.67C-70.025-68.21-69.884-68.758-69.803-69.061C-69.618-69.778-69.27-70.969-68.671-71.539C-68.568-71.635-68.42-71.657-68.279-71.657C-67.924-71.657-67.695-71.391-67.695-71.028C-67.695-70.91-67.717-70.829-67.717-70.807C-67.717-70.762-67.695-70.74-67.636-70.74C-67.569-70.74-67.377-70.792-67.17-70.947C-67.014-71.058-66.933-71.139-66.933-71.421C-66.933-71.739-67.125-72.145-67.673-72.145C-68.309-72.145-68.997-71.731-69.411-71.265C-70.099-70.488-70.387-69.386-70.595-68.58C-70.809-67.759-71.231-67.285-71.275-67.241C-71.334-67.197-71.623-66.953-71.623-66.849C-71.623-66.797-71.549-66.797-71.534-66.797C-71.482-66.797-71.201-66.834-70.831-67.204C-70.454-67.204-70.151-67.152-69.529-66.997C-69.115-66.893-68.701-66.797-68.272-66.797C-67.776-66.797-67.347-67.049-67.11-67.226C-66.578-67.618-66.541-67.981-66.541-67.988C-66.541-68.025-66.563-68.055-66.622-68.055C-66.733-68.055-67.207-67.877-67.303-67.596C-67.406-67.285-67.495-67.285-67.665-67.285C-68.065-67.285-68.612-67.419-68.841-67.478C-69.278-67.589-69.707-67.692-70.143-67.692C-70.232-67.692-70.328-67.692-70.424-67.67Z'/><path d='M-64.87-67.892H-63.953V-68.12H-64.87V-69.073H-65.087C-65.092-68.586-65.351-68.079-65.879-68.063V-67.892H-65.331V-66.541C-65.331-65.951-64.844-65.831-64.523-65.831C-64.134-65.831-63.844-66.116-63.844-66.541V-66.826H-64.062V-66.556C-64.062-66.168-64.29-66.018-64.471-66.018C-64.87-66.018-64.87-66.432-64.87-66.541V-67.892Z'/><path d='M-60.631-67.426C-60.631-67.923-61.154-68.208-61.796-68.208C-62.111-68.208-62.712-68.193-62.712-67.753C-62.712-67.561-62.567-67.473-62.438-67.473C-62.298-67.473-62.163-67.571-62.163-67.747C-62.163-67.872-62.236-67.949-62.282-67.98C-62.111-68.037-61.863-68.037-61.806-68.037C-61.366-68.037-61.091-67.794-61.091-67.421V-67.287C-61.594-67.261-61.873-67.245-62.272-67.105C-62.614-66.986-62.914-66.769-62.914-66.432C-62.914-65.945-62.313-65.831-61.899-65.831C-61.5-65.831-61.19-65.992-61.029-66.256C-61.009-66.075-60.889-65.857-60.625-65.857C-60.589-65.857-59.999-65.857-59.999-66.354V-66.639H-60.216V-66.365C-60.216-66.313-60.216-66.085-60.423-66.085S-60.631-66.313-60.631-66.365V-67.426ZM-61.091-66.624C-61.091-66.054-61.713-66.002-61.842-66.002C-62.148-66.002-62.438-66.163-62.438-66.432C-62.438-66.603-62.329-67.079-61.091-67.131V-66.624Z'/><path d='M-57.5-68.063C-57.5-68.151-57.5-68.208-57.583-68.208C-57.609-68.208-57.629-68.203-57.671-68.172C-57.692-68.151-57.785-68.068-57.806-68.068C-57.811-68.068-57.821-68.068-57.852-68.089C-57.971-68.156-58.163-68.208-58.422-68.208C-59.276-68.208-59.452-67.815-59.452-67.576C-59.452-67.09-58.852-66.997-58.375-66.924C-58.075-66.877-57.598-66.805-57.598-66.453C-57.598-66.272-57.749-66.002-58.375-66.002C-58.727-66.002-59.069-66.132-59.224-66.681C-59.25-66.774-59.255-66.789-59.343-66.789C-59.452-66.789-59.452-66.748-59.452-66.639V-65.976C-59.452-65.888-59.452-65.831-59.369-65.831C-59.328-65.831-59.323-65.837-59.224-65.935L-59.09-66.065C-58.831-65.837-58.505-65.831-58.375-65.831C-57.51-65.831-57.34-66.282-57.34-66.541C-57.34-66.774-57.469-66.945-57.666-67.069C-57.873-67.198-58.028-67.219-58.463-67.287C-58.795-67.338-59.193-67.4-59.193-67.675C-59.193-67.856-58.991-68.053-58.427-68.053C-57.997-68.053-57.749-67.882-57.718-67.525C-57.712-67.447-57.707-67.416-57.609-67.416C-57.5-67.416-57.5-67.452-57.5-67.561V-68.063Z'/><path d='M-54.965-67.287C-54.882-67.343-54.411-67.665-54.385-67.675C-54.043-67.882-53.774-67.892-53.675-67.892V-68.12C-53.862-68.099-54.053-68.099-54.116-68.099C-54.312-68.099-54.623-68.11-54.794-68.12V-67.892C-54.721-67.882-54.716-67.83-54.716-67.82C-54.716-67.804-54.716-67.727-54.866-67.623L-55.71-67.043V-69.482L-56.58-69.425V-69.197C-56.197-69.197-56.151-69.161-56.151-68.907V-66.323C-56.151-66.163-56.151-66.116-56.487-66.116H-56.58V-65.888C-56.378-65.904-56.145-65.909-55.943-65.909C-55.736-65.909-55.503-65.904-55.301-65.888V-66.116H-55.395C-55.731-66.116-55.731-66.163-55.731-66.323V-66.769L-55.307-67.059L-54.716-66.422C-54.628-66.323-54.566-66.261-54.566-66.194C-54.566-66.121-54.67-66.116-54.701-66.116V-65.888C-54.488-65.904-54.136-65.909-54.059-65.909C-53.862-65.909-53.717-65.904-53.53-65.888V-66.116C-53.763-66.116-53.893-66.116-54.116-66.36L-54.965-67.287Z'/></g></g></g><!--/m--></g><!--/tex-->
@@ -186,7 +186,7 @@
   <use class="badge" xlink:href="#badge-train" x="657.5" y="404"/><text class="t-dim" x="670" y="408.55" fill="#4B5563">Trainable</text>
   <path d="M560 434H586" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/><text class="t-dim" x="596" y="438.55" fill="#4B5563">Forward</text>
   <path d="M670 434H696" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/><text class="t-dim" x="706" y="438.55" fill="#4B5563">Loss</text>
-  <rect x="560" y="456" width="16" height="11" rx="3" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.2"/><text class="t-dim" x="584" y="466.05" fill="#4B5563">Proposed</text>
+  <rect x="560" y="456" width="16" height="11" rx="3" fill="#FBDFC8" stroke="#C8641F" stroke-width="1.2"/><text class="t-dim" x="584" y="466.05" fill="#4B5563">Proposed</text>
   </g>
 
   <text class="t-stage" x="20" y="548" fill="#1F2933">Model components</text>
@@ -218,9 +218,9 @@
   <use xlink:href="#thumb-views" x="250" y="572"/>
   <text class="t-dim" x="270" y="640" text-anchor="middle" fill="#6B7280">views</text>
   <path class="edge" d="M 370 592 L 398 592" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 452 592 L 478 592" fill="none" stroke="#3A6A9E" stroke-width="1.6" marker-end="url(#ah-frozen)"/>
+  <path class="edge" d="M 452 592 L 478 592" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
   <path class="edge" d="M 492 592 L 518 592" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 556 592 L 586 592" fill="none" stroke="#3B806A" stroke-width="1.6" marker-end="url(#ah-train)"/>
+  <path class="edge" d="M 556 592 L 586 592" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
   <use xlink:href="#thumb-image" x="330" y="572"/>
   <g class="layers">
     <rect x="400" y="560" width="52" height="64" rx="7" fill="#E4EEF8" stroke="#8DB0D6" stroke-width="1.2"/>
@@ -250,9 +250,9 @@
   <text class="t-stage" x="20" y="680" fill="#1F2933">Operation views</text>
   <g data-lint="ignore" stroke-width="1.2">
     <rect x="20" y="696" width="44" height="12" rx="3" fill="#FFFFFF" stroke="#A8B1BF" stroke-dasharray="3 2.5"/>
-    <rect x="20" y="712" width="44" height="12" rx="3" fill="#FDEBDC" stroke="#E79A5D"/>
+    <rect x="20" y="712" width="44" height="12" rx="3" fill="#FBDFC8" stroke="#C8641F"/>
     <rect x="20" y="728" width="44" height="12" rx="3" fill="#FFFFFF" stroke="#A8B1BF" stroke-dasharray="3 2.5"/>
-    <rect x="20" y="744" width="44" height="12" rx="3" fill="#FDEBDC" stroke="#E79A5D"/>
+    <rect x="20" y="744" width="44" height="12" rx="3" fill="#FBDFC8" stroke="#C8641F"/>
   </g>
   <text class="t-dim" x="42" y="776" text-anchor="middle" fill="#6B7280">select</text>
   <g data-lint="ignore">
@@ -273,8 +273,8 @@
       <rect x="152" y="720" width="12" height="12" fill="#D9772F" fill-opacity="0.80"/>
       <rect x="152" y="732" width="12" height="12" fill="#D9772F" fill-opacity="0.10"/>
       <rect x="152" y="744" width="12" height="12" fill="#D9772F" fill-opacity="0.90"/>
-      <path d="M152 708H164M152 720H164M152 732H164M152 744H164" stroke="#E79A5D" stroke-width="0.8" fill="none"/>
-      <rect x="152" y="696" width="12" height="60" rx="1.5" fill="none" stroke="#E79A5D" stroke-width="1.1"/>
+      <path d="M152 708H164M152 720H164M152 732H164M152 744H164" stroke="#C8641F" stroke-width="0.8" fill="none"/>
+      <rect x="152" y="696" width="12" height="60" rx="1.5" fill="none" stroke="#C8641F" stroke-width="1.1"/>
     </g>
     <g class="vector">
       <rect x="184" y="696" width="12" height="60" rx="1.5" fill="#FFFFFF"/>

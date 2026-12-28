@@ -56,8 +56,8 @@ attributes on each `<text>`. (A CSS `fill` in a class would silently override th
     </style>
     <marker id="ah-data" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#4B5768"/></marker>
     <marker id="ah-frozen" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#3A6A9E"/></marker>
-    <marker id="ah-proposed" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#B5602A"/></marker>
-    <marker id="ah-train" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#3B806A"/></marker>
+    <marker id="ah-proposed" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#9C4A18"/></marker>
+    <marker id="ah-train" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#35755F"/></marker>
     <marker id="ah-loss" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#A84B61"/></marker>
     <marker id="ah-aux" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#6A5A9B"/></marker>
     <g id="badge-frozen">
@@ -164,7 +164,7 @@ Rules:
 <text class="t-mod" x="348" y="115.25" text-anchor="middle" fill="#1F2933">Fusion</text>
 
 <!-- the proposed method's own box: accent palette, thicker outline, name in bold (t-ours), once per figure -->
-<rect id="ours" x="590" y="164" width="88" height="44" rx="7" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+<rect id="ours" x="590" y="164" width="88" height="44" rx="7" fill="#FBDFC8" stroke="#C8641F" stroke-width="2"/>
 <text class="t-mod t-ours" x="634" y="191.25" text-anchor="middle" fill="#1F2933">Ours</text>
 
 <!-- dims chip (pill): rx = h/2 -->
@@ -204,14 +204,14 @@ Worked examples (from the gallery):
 
 ```xml
 <!-- straight: source right edge x=76, target left edge x=140 → end at 138 -->
-<path class="edge" d="M 76 407 L 138 407" fill="none" stroke="#3A6A9E" stroke-width="1.6" marker-end="url(#ah-frozen)"/>
+<path class="edge" d="M 76 407 L 138 407" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
 <!-- Z (H-V-H): (196,407) → target left edge (260,465), middle x = 228 -->
-<path class="edge" d="M 196 407 L 220 407 Q 228 407 228 415 L 228 457 Q 228 465 236 465 L 258 465" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path class="edge" d="M 196 407 L 220 407 Q 228 407 228 415 L 228 457 Q 228 465 236 465 L 258 465" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
 <!-- loss (dashed L): (316,465) → loss pill bottom (408,422) -->
 <path class="edge" d="M 316 465 L 400 465 Q 408 465 408 457 L 408 424" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
 ```
 
-Generate any of these with `svg_geom.py elbow x0,y0 x1,y1 --mode hvh --mid 228 --arrow --marker ah-proposed --stroke "#B5602A"`
+Generate any of these with `svg_geom.py elbow x0,y0 x1,y1 --mode hvh --mid 228 --arrow --marker ah-proposed --stroke "#9C4A18"`
 or `svg_geom.py ortho "x0,y0 x1,y1 x2,y2 …" --arrow`. Both pull the end back 2u, shrink radii that do not fit, and warn
 when the last run is too short for an arrowhead.
 
@@ -336,9 +336,9 @@ attach to outside that group, or the lint finds no border at the arrowhead.
 <!-- select: all candidates stay visible; ghosts = not chosen -->
 <g data-lint="ignore" stroke-width="1.2">
   <rect x="20" y="696" width="44" height="12" rx="3" fill="#FFFFFF" stroke="#A8B1BF" stroke-dasharray="3 2.5"/>
-  <rect x="20" y="712" width="44" height="12" rx="3" fill="#FDEBDC" stroke="#E79A5D"/>
+  <rect x="20" y="712" width="44" height="12" rx="3" fill="#FBDFC8" stroke="#C8641F"/>
   <rect x="20" y="728" width="44" height="12" rx="3" fill="#FFFFFF" stroke="#A8B1BF" stroke-dasharray="3 2.5"/>
-  <rect x="20" y="744" width="44" height="12" rx="3" fill="#FDEBDC" stroke="#E79A5D"/>
+  <rect x="20" y="744" width="44" height="12" rx="3" fill="#FBDFC8" stroke="#C8641F"/>
 </g>
 ```
 
@@ -346,7 +346,7 @@ attach to outside that group, or the lint finds no border at the arrowhead.
 G="$SKILL_DIR/scripts/svg_geom.py"
 # weight: input shades, weights, and their product, so that the output follows from the two inputs
 python3 $G vector 120 696 12 60 --values "0.7,0.5,0.8,0.6,0.7" --fill "#4B5768" --stroke "#A3AEBD"
-python3 $G vector 152 696 12 60 --values "0.9,0.1,0.8,0.1,0.9" --fill "#D9772F" --stroke "#E79A5D"
+python3 $G vector 152 696 12 60 --values "0.9,0.1,0.8,0.1,0.9" --fill "#D9772F" --stroke "#C8641F"
 python3 $G vector 184 696 12 60 --values "0.63,0.05,0.64,0.06,0.63" --fill "#4B5768" --stroke "#A3AEBD"
 # --print-values prints the shades of a noise or heat grid, to compute the next grid from them
 python3 $G grid 0 0 36 36 --rows 6 --cols 6 --gap 0.8 --mode heat --seed 2 --print-values
@@ -444,11 +444,11 @@ glyph 16×10 centred on (x, y). Make variants with `svg_geom.py grid … --mode 
   </g>
   <g id="glyph-bell">
     <path d="M0 14C9.6 14 11.5 0 16 0C20.5 0 22.4 14 32 14Z" fill="#EBA26A" fill-opacity="0.35"/>
-    <path d="M0 14C9.6 14 11.5 0 16 0C20.5 0 22.4 14 32 14" fill="none" stroke="#B5602A" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M0 14H32" stroke="#B5602A" stroke-width="0.8" stroke-opacity="0.6"/>
+    <path d="M0 14C9.6 14 11.5 0 16 0C20.5 0 22.4 14 32 14" fill="none" stroke="#9C4A18" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M0 14H32" stroke="#9C4A18" stroke-width="0.8" stroke-opacity="0.6"/>
   </g>
   <g id="tok-row">
-    <rect width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="11" width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="22" width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="33" width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="44" width="8" height="8" rx="2" fill="#FDEBDC" stroke="#E79A5D"/>
+    <rect width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="11" width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="22" width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="33" width="8" height="8" rx="2" fill="#E4EEF8" stroke="#8DB0D6"/><rect x="44" width="8" height="8" rx="2" fill="#FBDFC8" stroke="#C8641F"/>
   </g>
   <g id="glyph-sigmoid"><path d="M-8 5C0 5 0 -5 8 -5" fill="none" stroke="#4B5768" stroke-width="1.4" stroke-linecap="round"/></g>
   <g id="thumb-views">   <!-- needs thumb-image -->
@@ -492,7 +492,7 @@ One row, T3 text, ≥ 20u between items. Icon-to-text gap 8u. Text baseline = ic
   <text class="t-dim" x="580" y="408.55" fill="#4B5563">Frozen</text>
   <use class="badge" xlink:href="#badge-train" x="657.5" y="404"/>
   <text class="t-dim" x="670" y="408.55" fill="#4B5563">Trainable</text>
-  <rect x="560" y="456" width="16" height="11" rx="3" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.2"/>
+  <rect x="560" y="456" width="16" height="11" rx="3" fill="#FBDFC8" stroke="#C8641F" stroke-width="1.2"/>
   <text class="t-dim" x="584" y="466.05" fill="#4B5563">Proposed</text>
 </g>
 ```
@@ -533,7 +533,7 @@ python3 $G ortho "470,190 470,240 650,240 650,198" --arrow --dash --marker ah-lo
 python3 $G trapezoid 100 98 88 100 --inset 20 --kind encoder                         # + safe text box, ports, badge
 python3 $G trapezoid 600 110 76 80 --inset 16 --kind decoder --fill "#E3F2ED" --stroke "#86C0AA"
 python3 $G stack 250 164 30 44 --n 3 --dx 5 --dy 5
-python3 $G cuboid 330 164 28 44 --depth 10 --fill "#FDEBDC" --stroke "#E79A5D"
+python3 $G cuboid 330 164 28 44 --depth 10 --fill "#FBDFC8" --stroke "#C8641F"
 python3 $G layers 400 560 52 64 --n 4 --pad 6 --gap 3                                # pretrained model (layer stack)
 python3 $G vector 480 564 12 56 --cells 6 --shade --fill "#3A6A9E"                    # feature vector
 python3 $G grid 0 0 36 36 --rows 6 --cols 6 --gap 0.8 --mode heat --seed 2 --color "#D9772F"

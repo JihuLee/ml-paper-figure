@@ -11,8 +11,8 @@
     </style>
     <marker id="ah-data" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#4B5768"/></marker>
     <marker id="ah-frozen" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#3A6A9E"/></marker>
-    <marker id="ah-proposed" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#B5602A"/></marker>
-    <marker id="ah-train" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#3B806A"/></marker>
+    <marker id="ah-proposed" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#9C4A18"/></marker>
+    <marker id="ah-train" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#35755F"/></marker>
     <marker id="ah-loss" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#A84B61"/></marker>
     <marker id="ah-aux" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#6A5A9B"/></marker>
     <g id="badge-frozen">
@@ -78,14 +78,14 @@
 
   <!-- ===== edges (under modules) ===== -->
   <path id="e-img-enc" class="edge" d="M 68 140 L 94 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path id="e-enc-feat" class="edge" d="M 184 140 L 234 140" fill="none" stroke="#3A6A9E" stroke-width="1.6" marker-end="url(#ah-frozen)"/>
+  <path id="e-enc-feat" class="edge" d="M 184 140 L 234 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
   <path id="e-feat-head" class="edge" d="M 270 140 L 296 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path id="e-head-sample" class="edge" d="M 382 140 Q 390 140 390 132 L 390 108 Q 390 100 398 100 L 410 100" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-  <path id="e-head-umap" class="edge" d="M 382 140 Q 390 140 390 148 L 390 172 Q 390 180 398 180 L 410 180" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-  <path id="e-sample-gate" class="edge" d="M 516 100 L 532 100 Q 540 100 540 108 L 540 131" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-  <path id="e-umap-gate" class="edge" d="M 516 180 L 532 180 Q 540 180 540 172 L 540 149" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-  <path id="e-gate-dec" class="edge" d="M 547 140 L 610 140" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-  <path id="e-dec-yhat" class="edge" d="M 688 140 L 714 140" fill="none" stroke="#3B806A" stroke-width="1.6" marker-end="url(#ah-train)"/>
+  <path id="e-head-sample" class="edge" d="M 382 140 Q 390 140 390 132 L 390 108 Q 390 100 398 100 L 410 100" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-head-umap" class="edge" d="M 382 140 Q 390 140 390 148 L 390 172 Q 390 180 398 180 L 410 180" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-sample-gate" class="edge" d="M 516 100 L 532 100 Q 540 100 540 108 L 540 131" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-umap-gate" class="edge" d="M 516 180 L 532 180 Q 540 180 540 172 L 540 149" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-gate-dec" class="edge" d="M 547 140 L 610 140" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-dec-yhat" class="edge" d="M 688 140 L 714 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
   <path id="e-yhat-ltask" class="edge" d="M 736 160 L 736 212" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
   <path id="e-head-lkl" class="edge" d="M 340 166 L 340 218 Q 340 226 348 226 L 612 226" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
 
@@ -107,16 +107,16 @@
   <text class="t-mod" x="249" y="178" text-anchor="middle"><tspan class="t-math">F</tspan></text>
   <text class="t-dim" x="249" y="194" text-anchor="middle" fill="#6B7280">N×D</text>
 
-  <rect id="head" x="298" y="114" width="84" height="52" rx="7" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+  <rect id="head" x="298" y="114" width="84" height="52" rx="7" fill="#FBDFC8" stroke="#C8641F" stroke-width="1.6"/>
   <text class="t-mod" x="340" y="135.88" text-anchor="middle">Gaussian</text>
   <text class="t-mod" x="340" y="154.62" text-anchor="middle">Head</text>
 
-  <rect id="sample" x="412" y="78" width="104" height="44" rx="7" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+  <rect id="sample" x="412" y="78" width="104" height="44" rx="7" fill="#FBDFC8" stroke="#C8641F" stroke-width="1.6"/>
   <use xlink:href="#thumb-noise" transform="translate(421 87) scale(0.72)"/>
   <text class="t-mod" x="454" y="105.25">Sample</text>
   <text class="t-dim" x="464" y="71" text-anchor="middle" fill="#6B7280"><tspan class="t-math">z</tspan> = <tspan class="t-math">μ</tspan> + <tspan class="t-math">σ</tspan> ⊙ <tspan class="t-math">ε</tspan></text>
 
-  <rect id="umap" x="412" y="158" width="104" height="44" rx="7" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+  <rect id="umap" x="412" y="158" width="104" height="44" rx="7" fill="#FBDFC8" stroke="#C8641F" stroke-width="2"/>
   <use xlink:href="#thumb-heat" transform="translate(421 167) scale(0.72)"/>
   <text class="t-mod" x="454" y="185.25">U-Map</text>
   <text class="t-dim" x="464" y="151" text-anchor="middle" fill="#6B7280"><tspan class="t-math">U</tspan> = ‖<tspan class="t-math">σ</tspan>‖</text>
@@ -150,7 +150,7 @@
     <text class="t-dim" x="402" y="274.55" fill="#4B5563">Frozen</text>
     <use class="badge" xlink:href="#badge-train" x="472.5" y="270"/>
     <text class="t-dim" x="486" y="274.55" fill="#4B5563">Trainable</text>
-    <rect x="563" y="264.5" width="16" height="11" rx="3" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.2"/>
+    <rect x="563" y="264.5" width="16" height="11" rx="3" fill="#FBDFC8" stroke="#C8641F" stroke-width="1.2"/>
     <text class="t-dim" x="587" y="274.55" fill="#4B5563">Proposed (UAM)</text>
   </g>
 </svg>
