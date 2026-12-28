@@ -44,8 +44,11 @@ from __future__ import annotations
 
 import argparse
 import atexit
+import base64
+import contextlib
 import hashlib
 import html
+import io
 import json
 import math
 import os
@@ -258,8 +261,8 @@ def static_lint(svg_path: Path):
                 if v.startswith("#"):
                     refs.append(v[1:])
                 elif v.startswith("data:"):
-                    if tg == "image" and re.match(r"data:image/(png|jpe?g|webp|gif)", v):
-                        issues.append(issue("warn", "raster-image", "embedded raster <image>; prefer vector shapes (rasters blur in print and bloat the PDF)"))
+                    if tg == "image" and not el.get("data-real") and re.match(r"data:image/(png|jpe?g|webp|gif)", v):
+                        issues.append(issue("warn", "raster-image", "embedded raster <image>; prefer vector shapes (rasters blur in print and bloat the PDF). A real photo or model output: add data-real=\"<source>\" (design-system.md §6.2)"))
                 else:
                     issues.append(issue("error", "external-ref", f"<{tg}> references external resource '{v[:60]}' - the SVG must be self-contained"))
             for u in re.findall(r"url\(\s*['\"]?([^)'\"]+)['\"]?\s*\)", v):
@@ -1431,7 +1434,7 @@ def outline_pdf_text(pdf, chromium_kind, chromium_path, tool=None):
 # ----------------------------------------------------------------------------- PDF checks
 
 
-def check_pdf(pdf, wpt, hpt, png, first_family):
+def check_pdf(pdf, wpt, hpt, png, first_family, real_images=0):
     issues, info = [], {}
     pages, size = None, None
     if shutil.which("pdfinfo"):
@@ -1489,7 +1492,7 @@ def check_pdf(pdf, wpt, hpt, png, first_family):
         r = run(["pdfimages", "-list", pdf])
         n = max(0, len([l for l in r.stdout.splitlines()[2:] if l.strip()]))
         info["raster_images"] = n
-        if n:
+        if n > 2 * real_images:     # a real picture may bring a transparency mask, listed as a second image
             issues.append(issue("warn", "pdf-raster", f"PDF contains {n} raster image(s): filters, emoji, <image> or opacity on a <g> were rasterised (use fill-opacity or pre-blended colours)"))
     if png and shutil.which("pdftoppm"):
         try:
@@ -1580,6 +1583,61 @@ def style_lint(svg_text):
     show = ", ".join(f"{h} ({k})" for h, k in sorted(left.items(), key=lambda kv: kv[1])[:5])
     return [issue("warn", "style-mix", f"{len(left)} {presets.BASE} colour(s) in a {presets.style_of(svg_text)} figure: {show}. "
                   "Use the preset's value for that role (style.py show)")]
+
+
+MIN_HERO_CONTRAST = 2.5     # against the card; the solid accents of all presets reach it, their pale fills do not
+MIN_IMAGE_DPI = 200
+
+
+def hero_lint(root, svg_text):
+    """The element marked data-hero needs a colour that stands out from the card."""
+    heroes = [el for el in root.iter() if el.get("data-hero") is not None]
+    if not heroes:
+        return []
+    name = presets.style_of(svg_text)
+    card = presets.load(name if name in presets.names() else presets.BASE)["colors"]["card.fill"]
+    best = 0
+    for hero in heroes:
+        for el in hero.iter():
+            if not isinstance(el.tag, str) or el.tag.split("}")[-1] in ("text", "tspan"):
+                continue
+            if el.tag.split("}")[-1] == "image":
+                return []       # a real picture stands out by its content
+            style_attr = dict(p.split(":", 1) for p in el.get("style", "").replace(" ", "").split(";") if ":" in p)
+            for v in (el.get("fill"), el.get("stroke"), style_attr.get("fill"), style_attr.get("stroke")):
+                if v and presets.HEX.fullmatch(v) and presets.is_coloured(v, name):
+                    best = max(best, presets.contrast(v, card))
+    if best >= MIN_HERO_CONTRAST:
+        return []
+    return [issue("warn", "hero-weak", f"the hero's accent has a contrast of {best:.1f}:1 with the card (want >= {MIN_HERO_CONTRAST}:1); draw what "
+                  "matters in it in proposed.vivid or proposed.ink")]
+
+
+def image_lint(root, u_per_pt):
+    """Real pictures (data-real) are allowed, but must be sharp enough at printed size."""
+    out = []
+    for el in root.iter():
+        if not isinstance(el.tag, str) or el.tag.split("}")[-1] != "image" or not el.get("data-real"):
+            continue
+        href = next((v for k, v in el.attrib.items() if k.split("}")[-1] == "href"), "")
+        try:
+            from PIL import Image
+            px = Image.open(io.BytesIO(base64.b64decode(href.split(",", 1)[1]))).size[0]
+            dpi = px / (float(el.get("width")) / u_per_pt / 72)
+        except Exception:
+            continue
+        if dpi < MIN_IMAGE_DPI:
+            out.append(issue("warn", "image-resolution", f"image '{el.get('data-real')[:40]}' prints at {dpi:.0f} dpi (want >= {MIN_IMAGE_DPI})"))
+    return out
+
+
+def claim_view(svg_text):
+    """The figure with every text of class t-ours replaced by "Ours"; a panel letter stays."""
+    def one(m):
+        letter = re.match(r"\s*(\([a-z]\))", re.sub(r"<[^>]+>", "", m.group(2)))
+        return f"{m.group(1)}{letter.group(1) + ' ' if letter else ''}Ours</text>"
+    svg_text = re.sub(r'(<text\b[^>]*class="[^"]*\bt-ours\b[^"]*"[^>]*>)(.*?)</text>', one, svg_text, flags=re.S)
+    return re.sub(r'(<tspan\b[^>]*class="[^"]*\bt-ours\b[^"]*"[^>]*>)[^<]*</tspan>', r"\1Ours</tspan>", svg_text)
 
 
 def read_tex_setup(svg_text):
@@ -1897,6 +1955,7 @@ def main(argv=None):
     ap.add_argument("--scale", type=float, help="PNG pixels per user unit (default 2 review / 3 export)")
     ap.add_argument("--dpi", type=float, help="PNG resolution at the printed width (overrides --scale)")
     ap.add_argument("--preview-dpi", type=float, default=120.0, help="DPI of the printed-size preview (default 120)")
+    ap.add_argument("--claim-view", metavar="PNG", help="only write this image: the figure with the method's name (class t-ours) hidden, for the claim read")
     ap.add_argument("--grid", type=float, default=50.0, help="debug grid spacing in user units (default 50)")
     ap.add_argument("--backend", default="auto", help="auto | chromium | rsvg | inkscape | cairosvg | resvg")
     ap.add_argument("--chromium-path", default=os.environ.get("ML_FIG_CHROMIUM"), help="explicit Chromium executable")
@@ -1955,6 +2014,22 @@ def main(argv=None):
     stem = svg_path.stem
     tname, tpt, tdesc = parse_target(a.target)
 
+    if a.claim_view:
+        out = Path(a.claim_view).expanduser()
+        with tempfile.TemporaryDirectory(prefix="mlfig_") as td:
+            tmp = Path(td) / "view.svg"
+            tmp.write_text(claim_view(svg_path.read_text(encoding="utf-8")), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                main([str(tmp), "--target", a.target, "--preview-dpi", "200"] + (["--paper", a.paper] if a.paper else []))
+            made = tmp.with_name("view.preview.png")
+            if not made.is_file():
+                print("error: the claim view could not be rendered; run the normal check first", file=sys.stderr)
+                return 2
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(made, out)
+        print(f"{out}: the figure with the method's name hidden, for the claim read (reader-check.md §3)")
+        return 0
+
     notes = []
     if a.caption and not Path(a.caption).expanduser().is_file():
         print(f"error: --caption file not found: {a.caption}", file=sys.stderr)
@@ -1990,7 +2065,7 @@ def main(argv=None):
             print_report(svg_path, static, None, {}, None, {}, tname, tpt, tdesc, {"notes": notes}, a)
             return 2
         svg_text = meta["text"]
-    static += tex_issues + style_lint(svg_text)
+    static += tex_issues + style_lint(svg_text) + hero_lint(meta["root"], svg_text) + image_lint(meta["root"], VW / tpt)
     cap_path = Path(a.caption).expanduser() if a.caption else svg_path.with_name(f"{stem}.caption.tex")
     if cap_path.is_file():
         static += caption_lint(cap_path, meta["root"], svg_text, notes, a.paper)
@@ -2153,7 +2228,8 @@ def main(argv=None):
             pdf_info["math"] = "glyph outlines"
         counts = {s: sum(1 for i in issues if i["sev"] == s) for s in ("error", "warn", "info")}
         outlined = pdf_info.get("text", "").startswith("outlined")
-        p_issues, p_info = check_pdf(written["pdf"], pdf_wpt, pdf_hpt, written.get("png"), None if outlined else meta.get("first_family"))
+        real = sum(1 for el in meta["root"].iter() if isinstance(el.tag, str) and el.tag.split("}")[-1] == "image" and el.get("data-real"))
+        p_issues, p_info = check_pdf(written["pdf"], pdf_wpt, pdf_hpt, written.get("png"), None if outlined else meta.get("first_family"), real)
         p_issues = outline_issues + p_issues
         pdf_info.update(p_info)
         tag_issues(p_issues, counts)

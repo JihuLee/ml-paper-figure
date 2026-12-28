@@ -283,7 +283,7 @@ For other counts, repeat `<rect width="8" height="8" rx="2">` every 11u.
 
 ### 5.5 Operators
 
-`<use xlink:href="#op-add" x="cx" y="cy"/>` (⊕), `#op-mul` (⊗), `#op-dot` (⊙, element-wise product), `#op-cat` (∥).
+`<use xlink:href="#op-add" x="cx" y="cy"/>` (⊕), `#op-mul` (⊗), `#op-dot` (⊙, element-wise product), `#op-cat` (∥), `#op-sub` (−), `#op-eq` (=).
 Use the symbol the paper uses for that operation; a gate written as $(1-U)\odot z$ is `#op-dot`, not `#op-mul`. These are r = 7 circles centred on (cx, cy).
 Connect to them like any box: their left border is at cx − 7.
 
@@ -398,6 +398,8 @@ glyph 16×10 centred on (x, y). Make variants with `svg_geom.py grid … --mode 
   <g id="op-dot"><circle r="7" fill="#FFFFFF" stroke="#4B5768" stroke-width="1.2"/><circle r="2" fill="#4B5768"/></g>
   <g id="op-mul"><circle r="7" fill="#FFFFFF" stroke="#4B5768" stroke-width="1.2"/><path d="M-2.6 -2.6L2.6 2.6M2.6 -2.6L-2.6 2.6" stroke="#4B5768" stroke-width="1.4" stroke-linecap="round"/></g>
   <g id="op-cat"><circle r="7" fill="#FFFFFF" stroke="#4B5768" stroke-width="1.2"/><path d="M-1.6 -3.6V3.6M1.6 -3.6V3.6" stroke="#4B5768" stroke-width="1.4" stroke-linecap="round"/></g>
+  <g id="op-sub"><circle r="7" fill="#FFFFFF" stroke="#4B5768" stroke-width="1.2"/><path d="M-3.6 0H3.6" stroke="#4B5768" stroke-width="1.4" stroke-linecap="round"/></g>
+  <g id="op-eq"><circle r="7" fill="#FFFFFF" stroke="#4B5768" stroke-width="1.2"/><path d="M-3.4 -1.8H3.4M-3.4 1.8H3.4" stroke="#4B5768" stroke-width="1.4" stroke-linecap="round"/></g>
   <g id="thumb-image">
     <rect width="40" height="40" rx="3" fill="#DCE8F5"/>
     <circle cx="29" cy="11" r="4.5" fill="#F2C46D"/>
