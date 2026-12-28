@@ -5,7 +5,7 @@ blueprint. The goal is the quiet, structured look of strong NeurIPS/CVPR overvie
 legible flow, nothing decorative.
 
 ## Contents
-1. Tone, takeaway and hero
+1. Tone
 2. Canvas & scale
 3. Layout & containers
 4. Colour palette
@@ -20,53 +20,11 @@ legible flow, nothing decorative.
 
 ---
 
-## 1. Tone, takeaway and hero
+## 1. Tone
 
-- **One focal point.** A reviewer should find "what is new" in about three seconds. The hero (§1.2) is the only strongly accented element; frozen and standard parts recede.
+- **One focal point.** A reviewer should find "what is new" in about three seconds. The proposed module is the only warm, accented element; frozen and standard parts recede.
 - **Flat vector.** No drop shadows, glows, bevels or decorative gradients. Use 3D only as a tensor metaphor (stacks, cuboids). No clip-art.
 - **Pure white canvas (`#FFFFFF`)**, light neutral cards for grouping, pastel role fills, and dark role inks for lines, text accents and arrowheads.
-
-### 1.1 Takeaway and opening
-
-A mechanism drawing answers "how does it work?". A reviewer also asks "why bother?". Decide what sentence the figure must
-leave behind, then the kind of figure, then the layout. Reaching for a left-to-right pipeline first is the usual mistake.
-
-| The paper's claim is mainly | Opening | What it looks like |
-|---|---|---|
-| it differs from a usual way the source describes: simpler, cheaper, fixes a failure | `contrast` | the same input through both; the difference is visible **at the outcome**, not only in the middle |
-| a new behaviour, dataset or benchmark | `worked-item` | one concrete item followed through the steps |
-| a new operation whose working is the news | `mechanism` | the operation unfolded (§6.1), little else |
-| a benefit the user can document | `mechanism+evidence` | the operation, plus one small panel from the user's data (§6.2) |
-| a new capability | `teaser` | real inputs and outputs, large |
-
-- **Contrast, then subtract.** Drop every step that is identical on both sides, or draw it once. If the contrast and the full
-  process do not both fit, the process moves to Figure 2.
-- Show what goes wrong in the usual way as the source states it: wasted work, a wrong answer, a missed target. Two neutral diagrams
-  side by side are not a contrast.
-- Subtraction has a floor. Keep the path from the input through the new part to the output unbroken, and show where every ingredient of the new part comes from,
-  if only as a small label or operator. State a comparison the reader would otherwise have to count (`2 on average` on both sides).
-- Never invent a usual way, a failure or a gain. Without a usual way in the source, use another opening.
-- A toy example may show the outcome the source claims in words (the average ends nearer the target). Compute it from the method's own steps with
-  ordinary values, do not search for values that make the gain look large, and let the caption say that the **outcome**, not only the data, is illustrative.
-- Any opening may carry a small grey panel with the usual way when the source states one and the two share no input (a benchmark next to
-  earlier benchmarks), and an evidence panel (§6.2).
-- If the source names a closest earlier method and you draw a different one as the usual way, tell the user. That is a note for the user,
-  not a verdict on novelty and not text for the figure.
-
-### 1.2 Hero
-
-The hero is the one drawn object that **is** the takeaway: the rows of cells where the cut falls at different places, the arrows that now reach the target,
-the table cell that was edited. A card, a title or a box with a name cannot be the hero.
-
-- It is the largest drawn object, clearly larger than the next one. No fixed share of the canvas: that depends on the paper.
-- It alone carries the solid accent, `proposed.vivid` (or `proposed.ink` for lines). In a contrast, the same items may appear again at the outcome in the
-  middle tone `proposed.glyph`, so the eye can follow them. The pale `proposed.fill` hardly differs from
-  a card (contrast about 1.1:1), so use it only for areas around the hero.
-- If the point is one small thing in a large field, the hero is the field with that thing in the accent, enlarged if needed (say so in the caption).
-- Label it directly, so that the eye needs no legend.
-- If the contribution is a whole process, the hero is the **item that travels through it**, repeated in the accent at each stage.
-- Do not wrap the hero's arrows and labels in `data-lint="ignore"`: nothing would check them. Keep it for cells and pictures.
-- Making the hero stand out means making other things smaller, greyer or absent, before making it louder.
 
 ## 2. Canvas & scale
 
@@ -155,10 +113,9 @@ Text colours: primary `#1F2933` (module names, titles), secondary `#4B5563` (sub
 Rules:
 - **One accent.** The `proposed` colour (orange; blue in `textbook`) appears only on the contribution (and the trainable flame badge).
 - **Arrow colour means the kind of flow, not the module it leaves.** All forward arrows use the `data` ink; only the arrows that the contribution adds may use the `proposed` ink (put "added by ours" in the legend if they mix with ordinary ones). Loss and supervision paths use the `loss` ink, conditioning the `aux` ink. Readers look for a meaning in every extra arrow colour, so do not add one per role.
-- **One style, one meaning.** Within a figure, a dashed outline, a fade or a tint always says the same thing. Outlines and arrows are read separately, so a dashed ghost box and a dashed loss arrow do not clash. If dashed outlines mark removed items in one panel, do not use them for items that are merely left out of the loss in another.
+- **One style, one meaning.** Within a figure, a dashed outline, a fade or a tint always says the same thing. If dashed outlines mark removed items in one panel, do not use them for items that are merely left out of the loss in another.
 - The proposed module also gets a thicker outline (1.6u vs 1.2u, times the preset's factor), so it stays the focal point in grayscale print.
 - **Never encode meaning by colour alone.** Pair it with a label, line style (solid vs dashed), badge or shape. Blue vs orange is the primary contrast and is safe for all common colour-vision deficiencies. In `textbook` all roles but one are grey, so `frozen`, `train` and `loss` need a badge, a label or a line style every time.
-- **Two levels of accent.** `proposed.fill` marks the area of the contribution; the solid `proposed.vivid` belongs to the hero alone. Text on `proposed.vivid`: `text.primary`, but white in `textbook`.
 - Use at most 4–5 roles in one figure. Mini visualisations (thumbnails, heatmaps) may be slightly more saturated but stay soft.
 
 ## 5. Typography
@@ -264,21 +221,6 @@ reduce the other to a label, an operator or a plain loop arrow.
   unused candidates, because without them there is no visible choice.
 - Unfold only what the paper describes. Everything else stays a compact shape, so the figure keeps one focal point.
 
-### 6.2 Real material and the evidence panel
-
-Real examples persuade more than invented ones. Order of preference: an item, output or image from the user or the source; then a shortened version of
-it, marked as shortened; then an invented one, which the caption calls illustrative.
-
-**Evidence panel** (optional, at most one, at most a third of the width unless the output itself is the contribution):
-- Only from a file the user supplied or a table in the source. No material, no panel, and never a placeholder.
-- Compute the marks from the file with a few lines of code. Do not type numbers in from memory.
-- One comparison, at most 5 values, with unit and baseline named. Bars start at zero. Show the spread if the file has it.
-- The caption gives dataset, setting and source, and how an example was chosen (`first test item`, `selected by us`).
-- Do not pick the one setting that wins if the others lose; ask the user which one the paper leads with, or, if
-  nobody can answer, take the one in the abstract. If the source contradicts itself, use neither wording as a claim ("best"), state the setting, and report it.
-- **Real images** (photos, model outputs, screenshots) go in as `<image>` with a `data:` URI, `data-real="<where it comes from>"` and at least 200 dpi
-  at printed size. Crop to what matters. Without `data-real` the lint treats an image as a pasted raster.
-
 ## 7. Connectors
 
 - **Routing.** Rounded orthogonal paths with corner radius 6–8u. Prefer straight segments. Use diagonals only inside a tight fan-in/fan-out cluster.
@@ -309,7 +251,7 @@ it, marked as shortened; then an invented one, which the caption calls illustrat
 
 ## 9. Information density
 
-- Most one-idea figures need 5–8 objects and about 20 labels. The ceiling for a full-width Figure 1 is ~12 modules, ~15 edges and ~40 text items; it is not a target. Anything beyond belongs in a later figure or an inset. A greyed prior-work panel and the cells of one example table do not count.
+- Budget for a full-width Figure 1: ≤ ~12 modules, ≤ ~15 edges, ≤ ~40 text items. Anything beyond belongs in a later figure or an inset. A greyed prior-work panel and the cells of one example table do not count.
 - **Labels are names, not sentences**: ≤ 3 words and ≤ 2 lines per box. The lint warns when one box holds more than 8
   words or 3 lines (`verbose-label`).
 - **Show, don't describe.** Input and preprocessing blocks are where sentences creep in ("resize to 224×224, normalise
@@ -319,7 +261,7 @@ it, marked as shortened; then an invented one, which the caption calls illustrat
 
 ## 10. Adapting the defaults
 
-- **Prior work vs ours:** same items, same order and same scale in both panels (if both show the same picture, the prior one may be reduced as a whole); grey out the prior method and put the accent only on what changed. The prior panel may drop every step that is not part of the contrast, so it is usually the smaller one (20–35 % of the canvas).
+- **Prior work vs ours:** same items, same order and same scale in both panels; grey out the prior method and put the accent only on what changed. The prior panel may drop every step that is not part of the contrast, so it is usually the smaller one (20–35 % of the canvas).
 - **Problem → method → effect:** when the point is what the method fixes, show the problem in (a), the mechanism in (b) and the same picture as (a) with the fix in (c). Panels (a) and (c) share scale and layout, and the caption says if the improvement drawn in (c) is illustrative.
 - **Several parties** (server and clients, agents, teacher and student sites): one container per party, a card stack for many identical ones. Draw what each party keeps inside its container and label every crossing arrow with what is sent. A cycle between two rows is fine: one direction on the left, the other on the right.
 - **Training vs inference:** separate panels (a)/(b), or a dashed `aux` region labelled "training only".
@@ -334,10 +276,9 @@ it, marked as shortened; then an invented one, which the caption calls illustrat
 - Arrows through modules, diagonal spaghetti, arrowheads floating short of or piercing their target.
 - Emoji or Unicode pictographs as icons, which render as bitmaps or tofu in camera-ready PDFs.
 - Sentences inside the figure; every module a different colour; boxes misaligned by 1–3u.
-- Cards and (a)/(b)/(c) titles around parts that are not separate stages, parties or alternatives.
 - The contribution as a named box between two arrows, with nothing that shows what it does.
 - Model components as text boxes: an "LLM" or "Linear Head" rectangle instead of a layer stack or a small head shape.
-- Raster screenshots pasted into a vector schematic. Use vector thumbnails, or real crops as §6.2 describes.
+- Raster screenshots pasted into a vector schematic. Use vector thumbnails; if real images are essential, use small, clean crops.
 
 ## 12. Caption
 
@@ -351,5 +292,5 @@ The figure shows the mechanism; the caption says how to read it. Draft `<name>.c
    and colours that the legend leaves out. Say when shades, items or numbers are illustrative.
 
 Write in the paper's own terms and notation. Claim nothing the paper does not claim, and leave results out unless the
-figure has an evidence panel or the user asks for them. The lint reports `caption-symbol` and `caption-panel` for symbols and panels that the caption never
+user asks for them. The lint reports `caption-symbol` and `caption-panel` for symbols and panels that the caption never
 mentions, and `caption-empty` for a placeholder.

@@ -51,24 +51,6 @@ def load(name):
     return st
 
 
-def _luminance(h):
-    v = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-    r, g, b = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in v]
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b
-
-
-def contrast(a, b):
-    hi, lo = sorted((_luminance(a), _luminance(b)), reverse=True)
-    return (hi + 0.05) / (lo + 0.05)
-
-
-def is_coloured(value, style_name):
-    """Is this one of the accent colours? A dark grey outline has contrast too, but it does not mark the hero."""
-    if style_name not in names():
-        return True
-    return value.upper() in {v.upper() for k, v in load(style_name)["colors"].items() if k.startswith("proposed.")}
-
-
 def style_of(svg_text):
     m = re.search(r"<svg\b[^>]*\bdata-style=\"([^\"]+)\"", svg_text)
     return m.group(1) if m else BASE

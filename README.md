@@ -51,13 +51,10 @@ and reports the smallest printed font size, what the readers found, and any acce
 | Principle | Why |
 |---|---|
 | One focal point: the accent color marks only the contribution | A reviewer looks for what is new first |
-| Decide the one-sentence takeaway first, from the paper's own text | Problem, change and consequence decide the layout, not the module list |
 | Draw what the method does, not a box with its name | "Gating Module" does not tell what happens to the input |
 | One mark, one meaning | Readers look for a meaning in every color and dashed line |
 | Never color alone | Black-and-white print and color vision deficiency; the default palette starts from the Okabe–Ito hues |
 | Sizes are set in printed points | Text that looks large on screen can print below 6pt |
-| Cut what the takeaway does not need, but keep the path from input to output whole | Clutter hides the claim; a skipped step costs trust |
-| Real examples and numbers from the paper, or none | An invented result misleads the reader |
 | Whoever draws the figure does not grade it | Knowing the paper fills every gap, so a fresh reader checks it |
 
 The meaning of colors and arrows is fixed; only the look changes with the style. The three looks match what
@@ -134,8 +131,7 @@ LaTeX, the skill typesets the symbols in the figure ([example](skills/ml-paper-f
   <img alt="Architecture: the agent follows SKILL.md, uses svg_geom.py and render_svg.py, renders with local tools, and loops review images back" src="docs/architecture.png">
 </picture>
 
-1. **Plan.** Extract stages, modules, tensor shapes and flows, and settle the style. Write the takeaway (problem, change, consequence), each
-   part traced to the paper, and choose how the figure opens: a contrast, one worked item, the mechanism, or a teaser. Write down the questions a reader should be able to
+1. **Plan.** Extract stages, modules, tensor shapes and flows, and settle the style. Write down the questions a reader should be able to
    answer from the figure (what goes in and out, what is new, what the new part does, and one question from the paper's
    own claim), and pick the one operation to unfold instead of naming it in a box. Fix the canvas (2 SVG units = 1 printed pt for the
    target venue) and every module's box before drawing.
@@ -145,8 +141,8 @@ LaTeX, the skill typesets the symbols in the figure ([example](skills/ml-paper-f
 3. **Render & critique.** `render_svg.py` lints the geometry (overflowing text, arrows through boxes, floating
    arrowheads, near-misalignment, font size in printed pt, math script sizes) and writes a debug overlay and a
    printed-size preview for the agent to inspect. At most three rounds.
-   Then independent readers check the content: a *source check* compares arrows, operators and symbols with the
-   paper or code, a *claim read* says what the picture alone claims, with the method's name hidden, and a *cold read* answers the planned questions from the printed-size image and the caption alone.
+   Then two independent readers check the content: a *source check* compares arrows, operators and symbols with the
+   paper or code, and a *cold read* answers the planned questions from the printed-size image and the caption alone.
    They run as subagents, so they add time and tokens to each figure. Without subagents the agent does the source check
    itself and hands you the cold-read prompt.
 4. **Export.** Vector PDF sized to the venue's printed width, high-res PNG, caption draft, and PDF checks (single page, no
