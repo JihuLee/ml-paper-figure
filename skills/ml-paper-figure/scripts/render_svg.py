@@ -536,6 +536,49 @@ JS_ANALYZE = r"""async (opt) => {
     edges.push({ el, name, pts, L: L * sc, box, vis: grow(box, sw / 2), start: pts[0], end: pts[pts.length - 1], mEnd: cs.markerEnd !== 'none' && !el.closest('.legend') });
   }
 
+  // ---- emphasis: text contrast, arrow colour, frame weight (design-system.md §4)
+  const rgba = v => { const m = /^rgba?\(([^)]+)\)$/.exec(v || ''); if (!m) return null;
+    const p = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number); return p.length < 3 || p.some(isNaN) ? null : [p[0], p[1], p[2], p[3] === undefined ? 1 : p[3]]; };
+  const lum = c => { const f = c.slice(0, 3).map(x => { x /= 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const hex = c => '#' + c.slice(0, 3).map(x => Math.round(x).toString(16).padStart(2, '0')).join('').toUpperCase();
+  const before = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const pics = [...svg.querySelectorAll('image, [data-lint="ignore"]')].filter(e => !e.closest('defs, text') && !e.querySelector('text'))
+    .map(e => { try { const m = matOf(e); return { el: e, box: bboxPts(corners(e.getBBox()).map(([x, y]) => tp(m, x, y))) }; } catch (x) { return null; } }).filter(Boolean);
+  const groundAt = (T, x, y) => { let g = [255, 255, 255, 1];
+    for (const S of shapes) {
+      if (!before(S.el, T.el) || !inside(S, x, y)) continue;
+      if (!S.geom) { g = null; continue; }
+      const cs = getComputedStyle(S.el), c = rgba(cs.fill); if (!c) { g = null; continue; }
+      const a = c[3] * parseFloat(cs.fillOpacity) * parseFloat(cs.opacity);
+      if (a > 0.99) g = c; else if (g) g = [0, 1, 2].map(i => g[i] * (1 - a) + c[i] * a);
+    } return g; };
+  for (const T of texts) {
+    if (T.math) continue;
+    const cs = getComputedStyle(T.el), fg = rgba(cs.fill); if (!fg || fg[3] < 0.99) continue;
+    const halo = paintOn(cs.stroke) && /^stroke/.test(cs.paintOrder) ? rgba(cs.stroke) : null;
+    if (!halo && pics.some(P => before(P.el, T.el) && !P.el.contains(T.el) && overlaps(P.box, T.box))) continue;   // a picture: judge by eye
+    let worst = null;
+    for (const k of [0.15, 0.5, 0.85]) { const g = halo || groundAt(T, T.box.x0 + k * (T.box.x1 - T.box.x0), T.cy); if (!g) continue;
+      const q = ratio(fg, g); if (!worst || q < worst.q) worst = { q, g }; }
+    if (worst && worst.q < 4.45) add(worst.q < 3 ? 'error' : 'warn', 'text-contrast', `${T.name}: ${hex(fg)} on ${hex(worst.g)} has contrast ${worst.q.toFixed(1)}:1 (want >= 4.5). On a role fill use primary or secondary text`, T.box);
+  }
+  const key = v => { const c = rgba(v); return c ? hex(c) : ''; };
+  const legendInk = new Set([...svg.querySelectorAll('.legend [stroke], .legend[stroke], #legend [stroke]')].map(e => key(getComputedStyle(e).stroke)));
+  for (const E of edges) {
+    const cs = getComputedStyle(E.el), c = rgba(cs.stroke);
+    if (!E.mEnd || !c || !E.el.matches('.edge') || cs.strokeDasharray !== 'none') continue;
+    const h = hex(c); if (h === opt.dataInk || h === opt.proposedInk || legendInk.has(h) || Math.max(...c.slice(0, 3)) - Math.min(...c.slice(0, 3)) <= 40) continue;
+    if (texts.some(T => overlaps(grow(E.vis, 14), T.box) && key(getComputedStyle(T.el).fill) === h)) continue;                 // named by a label in its own colour
+    add('warn', 'edge-colour', `${E.name}: solid arrow in ${h}. Arrow colour means the kind of flow, not the module it leaves; use the data ink (${opt.dataInk}), or explain the colour in the legend`, E.box);
+  }
+  const acc = shapes.filter(S => S.geom && S.tag !== 'circle' && S.tag !== 'ellipse' && key(getComputedStyle(S.el).stroke) === opt.proposedStroke).map(S => ({ S, w: (S.box.x0 - S.vis.x0) * 2 }));
+  for (const F of acc) {
+    if (F.S.area < 0.12 * VW * VH) continue;
+    const held = acc.filter(o => o !== F && o.S.area >= 200 && o.S.area < 0.5 * F.S.area && o.S.box.x0 >= F.S.box.x0 && o.S.box.x1 <= F.S.box.x1 && o.S.box.y0 >= F.S.box.y0 && o.S.box.y1 <= F.S.box.y1);
+    if (held.length && F.w >= Math.max(...held.map(o => o.w)) - 0.05) add('warn', 'frame-weight', `${F.S.name}: this accented frame (${R(F.w)}u) is as heavy as the new part it holds. Make the frame thinner (1.2u) and the main module heavier (2.0u)`, F.S.box);
+  }
+
   // ---- canvas bounds
   const outBy = b => Math.max(VB.x0 - b.x0, VB.y0 - b.y0, b.x1 - VB.x1, b.y1 - VB.y1);
   const bounds = (b, name) => { const o = outBy(b);
@@ -1572,6 +1615,13 @@ def caption_lint(path, root, svg_text, notes, paper=None):
     return out
 
 
+def accent_inks(svg_text):
+    """The colours the emphasis lint compares with, from the preset the figure names."""
+    name = presets.style_of(svg_text)
+    c = presets.load(name if name in presets.names() else presets.BASE)["colors"]
+    return {"dataInk": c["data.ink"].upper(), "proposedInk": c["proposed.ink"].upper(), "proposedStroke": c["proposed.stroke"].upper()}
+
+
 def style_lint(svg_text):
     """A figure that names its preset (data-style on the root) must not carry colours of the base preset."""
     left = presets.foreign_tokens(svg_text)
@@ -2041,7 +2091,7 @@ def main(argv=None):
 
     opt = {"step": 2.0, "edgeMargin": a.edge_margin, "minPad": a.min_pad, "tipOffset": a.tip_offset, "alignTol": a.align_tol,
            "targetPt": tpt, "targetName": tname, "minPt": a.min_pt, "errPt": a.err_pt, "textGap": 2.0, "endSkip": 3.0,
-           "mathScriptErrPt": tex_math.MIN_SCRIPT_PT, "maxLabelWords": 8, "maxLabelLines": 3}
+           "mathScriptErrPt": tex_math.MIN_SCRIPT_PT, "maxLabelWords": 8, "maxLabelLines": 3, **accent_inks(svg_text)}
     analysis, written, geometry = None, {}, "approximate"
     issues = None
     chromium = backends.get("chromium")

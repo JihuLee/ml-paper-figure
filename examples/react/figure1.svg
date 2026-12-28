@@ -18,8 +18,8 @@
 </defs>
 <rect id="bg" width="800" height="368" fill="#FFFFFF"/>
 <!-- cards and lanes -->
-<rect id="card-a" x="12" y="12" width="148" height="344" rx="16" fill="#EAF4FF" stroke="#2B3A68" stroke-width="1.4"/>
-<rect id="card-b" x="174" y="12" width="614" height="344" rx="16" fill="#EAF4FF" stroke="#2B3A68" stroke-width="1.4"/>
+<rect id="card-a" x="12" y="12" width="148" height="344" rx="16" fill="#EAF4FF" stroke="#A9BEDD" stroke-width="1.2"/>
+<rect id="card-b" x="174" y="12" width="614" height="344" rx="16" fill="#EAF4FF" stroke="#A9BEDD" stroke-width="1.2"/>
 <rect id="llm" x="314" y="48" width="462" height="196" rx="12" fill="#CBE4FF" stroke="#2A3A66" stroke-width="1.68"/>
 <rect id="env" x="186" y="256" width="446" height="88" rx="12" fill="#E4DBFF" stroke="#3C3A78" stroke-width="1.68"/>
 <text class="t-stage" x="26" y="37" text-anchor="start" fill="#1B2547">(a) Baselines</text>
@@ -47,7 +47,7 @@
 <rect id="examples" x="191" y="181" width="80" height="30" rx="6" fill="#FDFDFF" stroke="#2C3B69" stroke-width="1.54"/>
 </g>
 <g data-lint="ignore">
-<rect x="198" y="189" width="18" height="14" rx="6.5" fill="#FFDDA6" stroke="#E8590C" stroke-width="1.4"/>
+<rect x="198" y="189" width="18" height="14" rx="6.5" fill="#FFCB80" stroke="#CC4A06" stroke-width="1.4"/>
 <rect x="222" y="189" width="18" height="14" rx="3" fill="#FDFDFF" stroke="#2C3B69" stroke-width="1.4"/>
 <path d="M 247.5 189 L 259 189 L 264 194 L 264 201.5 Q 264 203 262.5 203 L 247.5 203 Q 246 203 246 201.5 L 246 190.5 Q 246 189 247.5 189 Z" fill="#FDFDFF" stroke="#2C3B69" stroke-width="1.4" stroke-linejoin="round"/>
 <path d="M 259 189 L 259 194 L 264 194" fill="none" stroke="#2C3B69" stroke-width="0.98" stroke-linejoin="round" data-lint="ignore"/>
@@ -63,7 +63,7 @@
 </g>
 <text class="t-mod" x="364" y="67" text-anchor="start" fill="#1B2547">Frozen LLM</text>
 <use class="badge" xlink:href="#badge-frozen" x="774" y="50"/>
-<rect id="t1" x="324" y="76" width="124" height="64" rx="20" fill="#FFDDA6" stroke="#E8590C" stroke-width="2.24"/>
+<rect id="t1" x="324" y="76" width="124" height="64" rx="20" fill="#FFCB80" stroke="#CC4A06" stroke-width="2.8"/>
 <text class="t-mod" x="386" y="97.5" text-anchor="middle" fill="#1B2547">Thought 1</text>
 <text class="t-sub" x="386" y="114" text-anchor="middle" fill="#3A4670">Need to search</text>
 <text class="t-sub" x="386" y="130.5" text-anchor="middle" fill="#3A4670">Milhouse</text>
@@ -71,7 +71,7 @@
 <text class="t-mod" x="386" y="189.5" text-anchor="middle" fill="#1B2547">Action 1</text>
 <text class="t-sub" x="386" y="206" text-anchor="middle" fill="#3A4670">search</text>
 <text class="t-sub" x="386" y="222.5" text-anchor="middle" fill="#3A4670">[Milhouse]</text>
-<rect id="t2" x="483" y="76" width="124" height="64" rx="20" fill="#FFDDA6" stroke="#E8590C" stroke-width="2.24"/>
+<rect id="t2" x="483" y="76" width="124" height="64" rx="20" fill="#FFCB80" stroke="#CC4A06" stroke-width="2.8"/>
 <text class="t-mod" x="545" y="97.5" text-anchor="middle" fill="#1B2547">Thought 2</text>
 <text class="t-sub" x="545" y="114" text-anchor="middle" fill="#3A4670">Not stated, so</text>
 <text class="t-sub" x="545" y="130.5" text-anchor="middle" fill="#3A4670">look it up</text>
@@ -79,7 +79,7 @@
 <text class="t-mod" x="545" y="189.5" text-anchor="middle" fill="#1B2547">Action 2</text>
 <text class="t-sub" x="545" y="206" text-anchor="middle" fill="#3A4670">lookup</text>
 <text class="t-sub" x="545" y="222.5" text-anchor="middle" fill="#3A4670">[named after]</text>
-<rect id="t3" x="642" y="76" width="124" height="64" rx="20" fill="#FFDDA6" stroke="#E8590C" stroke-width="2.24"/>
+<rect id="t3" x="642" y="76" width="124" height="64" rx="20" fill="#FFCB80" stroke="#CC4A06" stroke-width="2.8"/>
 <text class="t-mod" x="704" y="97.5" text-anchor="middle" fill="#1B2547">Thought 3</text>
 <text class="t-sub" x="704" y="114" text-anchor="middle" fill="#3A4670">The answer is</text>
 <text class="t-sub" x="704" y="130.5" text-anchor="middle" fill="#3A4670">Richard Nixon</text>

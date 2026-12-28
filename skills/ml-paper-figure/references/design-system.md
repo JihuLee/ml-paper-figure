@@ -22,7 +22,7 @@ legible flow, nothing decorative.
 
 ## 1. Tone
 
-- **One focal point.** A reviewer should find "what is new" in about three seconds. The proposed module is the only warm, accented element; frozen and standard parts recede.
+- **One focal point.** A reviewer should find "what is new" in about three seconds. The proposed module is the only accented element; frozen and standard parts recede. It must also stand out in grayscale (§4.1).
 - **Flat vector.** No drop shadows, glows, bevels or decorative gradients. Use 3D only as a tensor metaphor (stacks, cuboids). No clip-art.
 - **Pure white canvas (`#FFFFFF`)**, light neutral cards for grouping, pastel role fills, and dark role inks for lines, text accents and arrowheads.
 
@@ -101,11 +101,11 @@ a **stroke** (box outline) and an **ink** (text accents, icons, and the arrows a
 | `card` | stage containers | `#F7F8FA` | `#E2E6EC` | `#1F2933` (title) |
 | `data` | inputs, outputs, tensors, tokens, prompts | `#EEF1F5` | `#A3AEBD` | `#4B5768` |
 | `frozen` | pretrained / fixed backbone, teacher | `#E4EEF8` | `#8DB0D6` | `#3A6A9E` |
-| `proposed` | **your contribution** (accent; one per figure) | `#FDEBDC` | `#E79A5D` | `#B5602A` |
-| `train` | trainable standard parts: heads, decoders, adapters | `#E3F2ED` | `#86C0AA` | `#3B806A` |
+| `proposed` | **your contribution** (accent; one per figure) | `#FBDFC8` | `#C8641F` | `#9C4A18` |
+| `train` | trainable standard parts: heads, decoders, adapters | `#E3F2ED` | `#86C0AA` | `#35755F` |
 | `loss` | objectives, supervision, ground truth | `#F9E6EA` | `#D9909F` | `#A84B61` |
 | `aux` | memory, retrieval, optional / inference-only paths | `#EEEAF6` | `#A99BCB` | `#6A5A9B` |
-| `highlight` | callouts, zoom-in frames (sparingly) | `#FBF3D6` | `#DDBF5F` | `#8C6D12` |
+| `highlight` | callouts, zoom-in frames (sparingly) | `#FBF3D6` | `#DDBF5F` | `#886A11` |
 
 Text colours: primary `#1F2933` (module names, titles), secondary `#4B5563` (sub-labels, legend), muted `#6B7280`
 (tensor shapes, notes). Never use pure black.
@@ -114,9 +114,35 @@ Rules:
 - **One accent.** The `proposed` colour (orange; blue in `textbook`) appears only on the contribution (and the trainable flame badge).
 - **Arrow colour means the kind of flow, not the module it leaves.** All forward arrows use the `data` ink; only the arrows that the contribution adds may use the `proposed` ink (put "added by ours" in the legend if they mix with ordinary ones). Loss and supervision paths use the `loss` ink, conditioning the `aux` ink. Readers look for a meaning in every extra arrow colour, so do not add one per role.
 - **One style, one meaning.** Within a figure, a dashed outline, a fade or a tint always says the same thing. If dashed outlines mark removed items in one panel, do not use them for items that are merely left out of the loss in another.
-- The proposed module also gets a thicker outline (1.6u vs 1.2u, times the preset's factor), so it stays the focal point in grayscale print.
 - **Never encode meaning by colour alone.** Pair it with a label, line style (solid vs dashed), badge or shape. Blue vs orange is the primary contrast and is safe for all common colour-vision deficiencies. In `textbook` all roles but one are grey, so `frozen`, `train` and `loss` need a badge, a label or a line style every time.
+- **Text contrast.** Every label has at least 4.5:1 against what is really behind it. On a role fill use primary or secondary text, never muted; on a `mid` tone use primary.
 - Use at most 4–5 roles in one figure. Mini visualisations (thumbnails, heatmaps) may be slightly more saturated but stay soft.
+
+### 4.1 Levels of emphasis
+
+Hue alone does not guide a reader: many print in grayscale, and pale orange is as light as pale blue. So the levels also differ in darkness and
+line weight. They say what to read first and which line to follow; they never replace a label. Widths are multiplied by the preset's factor.
+
+| Level | What | Outline / line | Fill |
+|---|---|---|---|
+| 1 | the main new module (one or two; repeats of one module count once) | 2.0u, `proposed.stroke` | `proposed.fill` |
+| 2 | other new modules, and the small items the new part picks (cells, bars, tokens, rows; short side ≤ 30u) | 1.6u, `proposed.stroke` | `proposed.fill`; picked items `proposed.mid` |
+| 2 | arrows the contribution adds | 2.0u, `proposed.ink` | – |
+| 3 | ordinary modules; the frame of an accented panel | 1.2u, own role stroke | own role fill |
+| 3 | main path | 1.6u, `data.ink` | – |
+| 4 | bypass, skip and return lines | 1.2u, `data.ink` | – |
+| 5 | panel frames, ghosts | 1u, `card.stroke` / `ghost.stroke` | `card.fill` / white |
+
+- **Same item, same strength.** If a prior-work panel shows picked items too, its picks are never stronger than yours: fill between `data.fill` and
+  `data.mid`, outline `data.stroke`. Picked still has to look different from ghosted: solid and filled against dashed and white.
+- **A frame is weaker than what it holds.** The outline of an accented panel is thinner than the main new module inside it.
+- **One solid spot, optional.** The exact item that changed (one cell, one bar, a header strip) may be filled with `proposed.vivid`: at most one per
+  figure, inside the new module, up to about 2% of the canvas, with primary text on it. Never fill a whole module this way.
+- **If the loop is the contribution**, it is an added arrow (level 2), not a return line.
+- Cells whose shade is a value, and pictures, keep their own colours.
+- **Labels on pictures.** Put a label on flat ground first. If it must sit on contours, a plot or a thumbnail, give it a halo in the ground colour
+  (`paint-order="stroke" stroke="#FFFFFF" stroke-width="3"`), and never cover a data point.
+- Lines that carry meaning are at least 1u wide; only cell separators and texture may be finer. A removed or past step is a dashed ghost, not a pale solid line.
 
 ## 5. Typography
 
@@ -229,10 +255,11 @@ reduce the other to a label, an operator or a plain loop arrow.
 
 | Flow | Style | Width | Colour |
 |---|---|---|---|
-| forward data | solid + arrowhead | 1.6u, times the preset's arrow factor | `data` ink (`proposed` ink for what the contribution adds) |
+| forward data | solid + arrowhead | 1.6u, times the preset's arrow factor | `data` ink |
+| forward data that the contribution adds | solid + arrowhead | 2.0u, times the factor | `proposed` ink |
 | loss / supervision | dashed `5 3.5` + arrowhead | 1.4u | `loss` ink |
 | gradient / feedback (optional) | dotted `2 2.5` + arrowhead | 1.2u | `loss` ink |
-| skip / residual | solid, routed above the spine | 1.2u | `data` ink |
+| skip / residual / bypass / return | solid + arrowhead, routed outside the spine | 1.2u | `data` ink |
 | comparison, equality check | solid line without arrowheads, `=` or `≠` operator circle in the middle | 1.2u | `data` ink |
 | conditioning / auxiliary / inference-only | dashed `5 3.5` | 1.4u | `aux` ink |
 
@@ -278,6 +305,7 @@ reduce the other to a label, an operator or a plain loop arrow.
 - Sentences inside the figure; every module a different colour; boxes misaligned by 1–3u.
 - The contribution as a named box between two arrows, with nothing that shows what it does.
 - Model components as text boxes: an "LLM" or "Linear Head" rectangle instead of a layer stack or a small head shape.
+- A baseline drawn stronger than the new part, or a long bypass as heavy as the main path.
 - Raster screenshots pasted into a vector schematic. Use vector thumbnails; if real images are essential, use small, clean crops.
 
 ## 12. Caption

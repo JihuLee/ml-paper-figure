@@ -11,30 +11,30 @@
     </style>
     <marker id="ah-data" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#4B5768"/></marker>
     <marker id="ah-frozen" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#3A6A9E"/></marker>
-    <marker id="ah-proposed" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#B5602A"/></marker>
+    <marker id="ah-proposed" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#9C4A18"/></marker>
     <marker id="ah-aux" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#6A5A9B"/></marker>
     <marker id="ah-grey" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#8A95A3"/></marker>
   </defs>
   <rect id="bg" width="900" height="380" fill="#FFFFFF"/>
   <rect id="card-a" x="12" y="12" width="876" height="88" rx="10" fill="#F7F8FA" stroke="#E2E6EC"/>
-  <rect id="card-b" x="12" y="112" width="876" height="256" rx="10" fill="#F7F8FA" stroke="#E79A5D" stroke-width="1.2"/>
+  <rect id="card-b" x="12" y="112" width="876" height="256" rx="10" fill="#F7F8FA" stroke="#C8641F" stroke-width="1.2"/>
   <text class="t-stage" x="26" y="37" text-anchor="start" fill="#4B5563">(a) Standard RAG</text>
   <text class="t-sub" x="26" y="58" text-anchor="start" fill="#6B7280">retrieves once, before generation</text>
-  <text class="t-stage t-ours" x="26" y="137" text-anchor="start" fill="#B5602A">(b) Retrieve When Unsure (ours)</text>
+  <text class="t-stage t-ours" x="26" y="137" text-anchor="start" fill="#9C4A18">(b) Retrieve When Unsure (ours)</text>
   <path class="edge" d="M 340 46 L 406 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
   <path class="edge" d="M 496 46 L 562 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
   <path class="edge" d="M 610 46 L 676 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
   <path class="edge" d="M 726 46 L 792 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
   <path class="edge" d="M 72 253 L 98 253" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 148 253 L 176 253" fill="none" stroke="#3A6A9E" stroke-width="1.6" marker-end="url(#ah-frozen)"/>
-  <path class="edge" d="M 334 219 L 796 219" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-  <path class="edge" d="M 334 287 L 362 287" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-  <path class="edge" d="M 436 287 L 462 287" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-  <path class="edge" d="M 548 287 L 574 287" fill="none" stroke="#3A6A9E" stroke-width="1.6" marker-end="url(#ah-frozen)"/>
-  <path class="edge" d="M 622 287 L 648 287" fill="none" stroke="#6A5A9B" stroke-width="1.6" marker-end="url(#ah-aux)"/>
+  <path class="edge" d="M 148 253 L 176 253" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" d="M 334 219 L 796 219" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path class="edge" d="M 334 287 L 362 287" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path class="edge" d="M 436 287 L 462 287" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path class="edge" d="M 548 287 L 574 287" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" d="M 622 287 L 648 287" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
   <path class="edge" d="M 692 287 L 718 287" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 768 287 L 796 287" fill="none" stroke="#3A6A9E" stroke-width="1.6" marker-end="url(#ah-frozen)"/>
-  <path class="edge" d="M 836 321 L 836 344 Q 836 352 828 352 L 132 352 Q 124 352 124 344 L 124 279" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" d="M 768 287 L 796 287" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" d="M 836 321 L 836 344 Q 836 352 828 352 L 132 352 Q 124 352 124 344 L 124 279" fill="none" stroke="#4B5768" stroke-width="1.2" marker-end="url(#ah-data)"/>
   <rect id="a-q" x="300" y="24" width="40" height="44" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
   <g data-lint="ignore">
     <rect x="307" y="32" width="26" height="4.5" rx="2" fill="#8E99A8"/>
@@ -75,7 +75,7 @@
   <text class="t-sub" x="52" y="219" text-anchor="middle" fill="#4B5563">Question</text>
   <g class="layers" id="lm"><rect x="100" y="229" width="48" height="48" rx="7" fill="#E4EEF8" stroke="#8DB0D6" stroke-width="1.2"/><rect x="106.0" y="235" width="6.75" height="36" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/><rect x="115.75" y="235" width="6.75" height="36" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/><rect x="125.5" y="235" width="6.75" height="36" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/><rect x="135.25" y="235" width="6.75" height="36" rx="2.5" fill="#BDD2E9" stroke="#8DB0D6" stroke-width="0.8"/></g>
   <text class="t-mod" x="124" y="219" text-anchor="middle" fill="#1F2933">Frozen LM</text>
-  <rect id="check" x="178" y="185" width="156" height="136" rx="7" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+  <rect id="check" x="178" y="185" width="156" height="136" rx="7" fill="#FBDFC8" stroke="#C8641F" stroke-width="2"/>
   <text class="t-mod" x="256" y="163" text-anchor="middle" fill="#1F2933">Draft sentence</text>
   <text class="t-sub" x="256" y="178.5" text-anchor="middle" fill="#4B5563">token probabilities</text>
   <text class="t-sub" x="256" y="200" text-anchor="middle" fill="#1F2933">None below threshold</text>
@@ -88,8 +88,8 @@
     <path d="M 194 227 H 318" stroke="#1F2933" stroke-width="1.2" stroke-dasharray="4 2.5" fill="none"/>
     <path d="M 198 244 H 314" stroke="#A3AEBD" stroke-width="1" fill="none"/>
   </g>
-  <path d="M 186 253 H 242 M 270 253 H 326" stroke="#E79A5D" stroke-width="1" fill="none"/>
-  <text class="t-sub" x="256" y="257" text-anchor="middle" fill="#B5602A">or</text>
+  <path d="M 186 253 H 242 M 270 253 H 326" stroke="#C8641F" stroke-width="1" fill="none"/>
+  <text class="t-sub" x="256" y="257" text-anchor="middle" fill="#9C4A18">or</text>
   <text class="t-sub" x="256" y="272" text-anchor="middle" fill="#1F2933">Some below threshold</text>
   <g data-lint="ignore">
     <rect x="205" y="287.1" width="14" height="28.9" rx="1.5" fill="#8E99A8"/>

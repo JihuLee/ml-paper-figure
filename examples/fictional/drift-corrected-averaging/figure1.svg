@@ -7,8 +7,8 @@
 .t-ours { font-weight: 700; }
 </style>
 <marker id="ah-data" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#4B5768"/></marker>
-<marker id="ah-proposed" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#B5602A"/></marker>
-<marker id="ah-small" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="5.5" markerHeight="4.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#B5602A"/></marker>
+<marker id="ah-proposed" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#9C4A18"/></marker>
+<marker id="ah-small" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="5.5" markerHeight="4.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#9C4A18"/></marker>
 <marker id="ah-ghost" viewBox="0 0 10 8" refX="7.5" refY="4" markerWidth="8" markerHeight="6.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8L2.5 4Z" fill="#A3AEBD"/></marker>
 <g id="badge-lock">
       <circle r="7.5" fill="#FFFFFF" stroke="#3A6A9E" stroke-width="1.1"/>
@@ -22,9 +22,9 @@
 <rect id="bg" width="970" height="416" fill="#FFFFFF"/>
 <rect id="card-a" x="12" y="12" width="186" height="368" rx="10" fill="#F7F8FA" stroke="#E2E6EC" stroke-width="1"/>
 <rect id="card-c" x="772" y="12" width="186" height="368" rx="10" fill="#F7F8FA" stroke="#E2E6EC" stroke-width="1"/>
-<rect id="card-b" x="212" y="12" width="546" height="368" rx="10" fill="#F7F8FA" stroke="#E79A5D" stroke-width="1.6"/>
+<rect id="card-b" x="212" y="12" width="546" height="368" rx="10" fill="#F7F8FA" stroke="#C8641F" stroke-width="1.2"/>
 <text class="t-stage" x="26" y="37" fill="#1F2933">(a) Plain Averaging</text>
-<text class="t-stage t-ours" x="226" y="37" fill="#B5602A">(b) One Round of Drift-Corrected Averaging</text>
+<text class="t-stage t-ours" x="226" y="37" fill="#9C4A18">(b) One Round of Drift-Corrected Averaging</text>
 <text class="t-stage" x="786" y="37" fill="#1F2933">(c) Drift Corrected</text>
 <g data-lint="ignore">
 <path d="M 105.0 322.0 L 84.4 275.1" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
@@ -50,18 +50,18 @@
 <g data-lint="ignore">
 <path d="M 865.0 322.0 L 840.3 265.8" fill="none" stroke="#A3AEBD" stroke-width="1.3" stroke-dasharray="3 2.5" marker-end="url(#ah-ghost)"/>
 <path d="M 865.0 322.0 L 889.5 277.7" fill="none" stroke="#A3AEBD" stroke-width="1.3" stroke-dasharray="3 2.5" marker-end="url(#ah-ghost)"/>
-<path d="M 865.0 322.0 L 860.6 260.0" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-<path d="M 860.5 258.0 L 856.1 196.0" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-<path d="M 856.0 194.0 L 857.5 132.0" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-<path d="M 865.0 322.0 L 872.3 260.0" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-<path d="M 872.5 258.0 L 879.8 196.0" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-<path d="M 880.0 194.0 L 881.5 132.0" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path d="M 865.0 322.0 L 860.6 260.0" fill="none" stroke="#9C4A18" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path d="M 860.5 258.0 L 856.1 196.0" fill="none" stroke="#9C4A18" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path d="M 856.0 194.0 L 857.5 132.0" fill="none" stroke="#9C4A18" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path d="M 865.0 322.0 L 872.3 260.0" fill="none" stroke="#9C4A18" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path d="M 872.5 258.0 L 879.8 196.0" fill="none" stroke="#9C4A18" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path d="M 880.0 194.0 L 881.5 132.0" fill="none" stroke="#9C4A18" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
 <path d="M 857.5 130.0 L 869.5 130.0" stroke="#A3AEBD" stroke-width="1.2" stroke-dasharray="2 2.5" fill="none"/>
 <path d="M 881.5 130.0 L 869.5 130.0" stroke="#A3AEBD" stroke-width="1.2" stroke-dasharray="2 2.5" fill="none"/>
 <circle cx="814" cy="206" r="4.5" fill="#FFFFFF" stroke="#4B5768" stroke-width="1.4"/>
 <circle cx="916" cy="230" r="4.5" fill="#FFFFFF" stroke="#4B5768" stroke-width="1.4"/>
 <polygon points="872.0,90.5 873.9,95.4 879.1,95.7 875.0,99.0 876.4,104.1 872.0,101.2 867.6,104.1 869.0,99.0 864.9,95.7 870.1,95.4" fill="#4B5768"/>
-<path d="M 869.5 123.5 L 876.0 130.0 L 869.5 136.5 L 863.0 130.0 Z" fill="#FDEBDC" stroke="#B5602A" stroke-width="1.4"/>
+<path d="M 869.5 123.5 L 876.0 130.0 L 869.5 136.5 L 863.0 130.0 Z" fill="#FBDFC8" stroke="#9C4A18" stroke-width="1.4"/>
 <circle cx="865" cy="322" r="4.5" fill="#4B5768"/></g>
 <text class="t-sub" x="872" y="82" text-anchor="middle" fill="#4B5563">Global Optimum</text>
 <text class="t-sub" x="816" y="178" text-anchor="middle" fill="#4B5563">Client 1</text>
@@ -76,16 +76,16 @@
 <rect data-lint="ignore" x="230" y="190" width="512" height="174" rx="8" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
 <rect id="client" x="226" y="186" width="512" height="174" rx="8" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
 </g>
-<rect id="correction" x="450" y="194" width="178" height="128" rx="8" fill="#FDEBDC" stroke="#E79A5D" stroke-width="1.6"/>
+<rect id="correction" x="450" y="194" width="178" height="128" rx="8" fill="#FBDFC8" stroke="#C8641F" stroke-width="2"/>
 <path class="edge" d="M 300 114 L 300 210" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 488 124 L 488 224" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-<path class="edge" d="M 590 226 L 590 116" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path class="edge" d="M 488 124 L 488 224" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" d="M 590 226 L 590 116" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
 <path class="edge" d="M 686 226 L 686 116" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 562 96 L 518 96" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
-<path class="edge" d="M 640 78 L 640 65 Q 640 57 632 57 L 308 57 Q 300 57 300 65 L 300 76" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" d="M 562 96 L 518 96" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" d="M 640 78 L 640 65 Q 640 57 632 57 L 308 57 Q 300 57 300 65 L 300 76" fill="none" stroke="#4B5768" stroke-width="1.2" marker-end="url(#ah-data)"/>
 <path class="edge" d="M 328 230 L 337 230 Q 345 230 345 238 L 345 238.5 Q 345 246 352.5 246 L 360 246" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
 <path class="edge" d="M 324 294 L 337 294 Q 345 294 345 286 L 345 269.5 Q 345 262 352.5 262 L 360 262" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 714 254 L 720 254 Q 726 254 726 260 L 726 337 Q 726 345 718 345 L 248 345 Q 240 345 240 337 L 240 238 Q 240 230 248 230 L 270 230" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" d="M 714 254 L 720 254 Q 726 254 726 260 L 726 337 Q 726 345 718 345 L 248 345 Q 240 345 240 337 L 240 238 Q 240 230 248 230 L 270 230" fill="none" stroke="#4B5768" stroke-width="1.2" marker-end="url(#ah-data)"/>
 <g class="layers">
   <rect id="gmodel" x="272" y="78" width="56" height="36" rx="7" fill="#E3F2ED" stroke="#86C0AA" stroke-width="1.2"/>
   <rect x="279" y="85" width="7.5" height="22" rx="2.5" fill="#B9DCCF" stroke="#86C0AA" stroke-width="0.8"/>
@@ -103,27 +103,27 @@
 <rect id="mean" x="562" y="78" width="156" height="36" rx="7" fill="#EEF1F5" stroke="#A3AEBD" stroke-width="1.2"/>
 <rect id="pdata" x="276" y="278" width="48" height="32" rx="4" fill="#EEF1F5" stroke="#A3AEBD" stroke-width="1.2"/>
 <g data-lint="ignore"><rect x="282" y="284" width="36" height="4" rx="1.5" fill="#A3AEBD"/><rect x="282" y="292" width="36" height="4" rx="1.5" fill="#A3AEBD"/><rect x="282" y="300" width="36" height="4" rx="1.5" fill="#A3AEBD"/></g>
-<rect id="scontrol" x="460" y="68" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#E79A5D" stroke-width="1.2"/>
+<rect id="scontrol" x="460" y="68" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#C8641F" stroke-width="1.2"/>
 <g data-lint="ignore">
-<path d="M 488.0 114.0 L 488.0 82.0" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path d="M 488.0 114.0 L 488.0 82.0" fill="none" stroke="#9C4A18" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
 <circle cx="488.0" cy="114" r="2.4" fill="#4B5768"/></g>
 <rect id="grad" x="362" y="226" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
 <g data-lint="ignore">
 <path d="M 399.5 272.0 L 381.4 237.8" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
 <circle cx="399.5" cy="272" r="2.4" fill="#4B5768"/></g>
-<rect id="ctile" x="460" y="226" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#E79A5D" stroke-width="1.2"/>
+<rect id="ctile" x="460" y="226" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#C8641F" stroke-width="1.2"/>
 <g data-lint="ignore">
-<path d="M 488.0 272.0 L 488.0 240.0" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path d="M 488.0 272.0 L 488.0 240.0" fill="none" stroke="#9C4A18" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
 <circle cx="488.0" cy="272" r="2.4" fill="#4B5768"/></g>
-<rect id="cktile" x="562" y="226" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#E79A5D" stroke-width="1.2"/>
+<rect id="cktile" x="562" y="226" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#C8641F" stroke-width="1.2"/>
 <g data-lint="ignore">
-<path d="M 599.0 272.0 L 582.0 240.8" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path d="M 599.0 272.0 L 582.0 240.8" fill="none" stroke="#9C4A18" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
 <circle cx="599.0" cy="272" r="2.4" fill="#4B5768"/></g>
-<rect id="step" x="658" y="226" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#E79A5D" stroke-width="1.2"/>
+<rect id="step" x="658" y="226" width="56" height="56" rx="6" fill="#FFFFFF" stroke="#C8641F" stroke-width="1.2"/>
 <g data-lint="ignore">
 <path d="M 695.5 272.0 L 677.4 237.8" fill="none" stroke="#A3AEBD" stroke-width="1.3" stroke-dasharray="3 2.5" marker-end="url(#ah-ghost)"/>
-<path d="M 676.5 236 L 693.1 235" fill="none" stroke="#B5602A" stroke-width="1.2" marker-end="url(#ah-small)"/>
-<path d="M 695.5 272.0 L 694.6 237.0" fill="none" stroke="#B5602A" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path d="M 676.5 236 L 693.1 235" fill="none" stroke="#9C4A18" stroke-width="1.2" marker-end="url(#ah-small)"/>
+<path d="M 695.5 272.0 L 694.6 237.0" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
 <circle cx="695.5" cy="272" r="2.4" fill="#4B5768"/></g>
 <use xlink:href="#op-add" x="434" y="254"/>
 <use xlink:href="#op-sub" x="539" y="254"/>
@@ -158,7 +158,7 @@
 <g class="legend">
 <path d="M296 400H322" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
 <text class="t-sub" x="332" y="404.55" fill="#4B5563">Also in plain averaging</text>
-<path d="M500 400H526" fill="none" stroke="#B5602A" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
+<path d="M500 400H526" fill="none" stroke="#9C4A18" stroke-width="1.6" marker-end="url(#ah-proposed)"/>
 <text class="t-sub" x="536" y="404.55" fill="#4B5563">Added by drift correction</text>
 </g>
 </svg>
