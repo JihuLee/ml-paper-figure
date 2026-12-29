@@ -38,7 +38,13 @@ Lint (exact geometry when Chromium is available, approximate otherwise)
   font sizes in printed points at the target paper width, math groups (one text box each; printed base and script
   sizes, script >= 5pt), math baseline vs the adjacent sans text.
 
-Exit status: 0 = no errors (and no warnings with --strict), 1 = issues found, 2 = fatal (parse error, no renderer).
+Result
+  PASS     every check ran and found no error
+  PARTIAL  no error found, but the checks listed under SKIPPED did not run (no Chromium, no poppler, ...)
+  FAIL     errors found, or a requested PNG/PDF was not written
+
+Exit status: 0 = PASS or PARTIAL, 1 = FAIL (with --strict also on warnings and on PARTIAL), 2 = fatal (parse error,
+no renderer, requested PNG/PDF not written).
 """
 from __future__ import annotations
 
@@ -1373,6 +1379,35 @@ def approx_geometry(root, vb, opt):
     return issues, stats
 
 
+BROWSER_ONLY = ("arrows (routes through boxes and labels, floating or piercing arrowheads, crossings)",
+                "text over shapes, alignment, contrast, emphasis colours, missing glyphs and module shapes")
+
+
+def skipped_checks(geometry, wanted, written, pdf_info):
+    """What a full run would have checked and this one did not, one line each."""
+    out = []
+    if not geometry.startswith("exact"):
+        out += [f"{c}: need Chromium" for c in BROWSER_ONLY]
+        out.append("exact text widths: need Chromium; overflow and padding are estimates")
+    lost = [Path(wanted[k]).name for k in ("debug", "preview") if wanted.get(k) and not written.get(k)]
+    if lost:
+        old = [Path(wanted[k]).name for k in ("debug", "preview")
+               if wanted.get(k) and not written.get(k) and Path(wanted[k]).exists()]
+        out.append(f"review image(s) not written: {', '.join(lost)}"
+                   + (f" ({', '.join(old)} on disk is from an earlier run)" if old else ""))
+    if written.get("pdf"):
+        if pdf_info.get("size_pt") is None or pdf_info.get("pages") is None:
+            out.append("PDF page count and size: need pdfinfo (poppler-utils) or pypdf")
+        if not shutil.which("pdffonts"):
+            out.append("PDF font embedding: needs pdffonts (poppler-utils)" if tex_math.tex_env().get("pymupdf") else
+                       "PDF font types and embedding: need pdffonts (poppler-utils)")
+        if "raster_images" not in pdf_info:
+            out.append("rasterised content in the PDF: needs pdfimages (poppler-utils)")
+        if written.get("png") and not isinstance(pdf_info.get("png_pdf_diff"), float):
+            out.append("PDF against PNG: needs pdftoppm (poppler-utils) and Pillow")
+    return out
+
+
 def pil_debug_overlay(png, out, issues, vb, scale, grid):
     try:
         from PIL import Image, ImageDraw
@@ -1406,6 +1441,12 @@ def pil_debug_overlay(png, out, issues, vb, scale, grid):
 
 
 # ----------------------------------------------------------------------------- PDF text handling
+
+
+def error_line(e):
+    """The line of a (Node or Python) error that says what went wrong, not the last stack frame."""
+    lines = [ln.strip() for ln in str(e).splitlines() if ln.strip()]
+    return next((ln for ln in lines if re.search(r"\b\w*Error\b: ", ln)), lines[0] if lines else e.__class__.__name__)[:300]
 
 
 def pdf_font_types(pdf):
@@ -2113,11 +2154,13 @@ def main(argv=None):
         try:
             res = run_chromium(chromium[0], cfg, svg_text)
             analysis = res.get("analysis")
+            if analysis is None:
+                raise RuntimeError("Chromium returned no geometry")
             issues = res.get("issues")
             written.update(res.get("files", {}))
             geometry = "exact (chromium)"
         except Exception as e:
-            notes.append(f"chromium failed, falling back: {str(e).splitlines()[-1][:300]}")
+            notes.append(f"chromium failed, falling back: {error_line(e)}")
             if render_be == "chromium":
                 render_be = next((b for b in order[1:] if b in backends), None)
             if pdf_be == "chromium":
@@ -2219,15 +2262,33 @@ def main(argv=None):
         if old:
             notes.append(f"{', '.join(old)} show an older version of the SVG; run once without --export to redraw them")
 
+    missing = [k for k in ("png", "pdf") if files[k] and not written.get(k)]
+    if missing:
+        counts = {s: sum(1 for i in issues if i["sev"] == s) for s in ("error", "warn", "info")}
+        lost = []
+        for k in missing:
+            old = " The file on disk is from an earlier run." if Path(files[k]).exists() else ""
+            lost.append(issue("error", "not-rendered", f"{Path(files[k]).name} was not written: no working renderer (see the notes).{old}"))
+        tag_issues(lost, counts)
+        issues += lost
+    skipped = skipped_checks(geometry, files, written, pdf_info)
+    result = verdict(issues, skipped, a.strict)
+
     be_desc = {"render": render_be, "pdf": pdf_be if want_pdf else None, "geometry": geometry}
     stats = analysis.get("stats", {})
-    print_report(svg_path, issues, stats, written, be_desc, pdf_info, tname, tpt, tdesc, {"scale": scale, "notes": notes, "VW": VW, "VH": VH}, a)
+    print_report(svg_path, issues, stats, written, be_desc, pdf_info, tname, tpt, tdesc, {"scale": scale, "notes": notes, "VW": VW, "VH": VH, "skipped": skipped}, a)
     if a.json:
-        Path(a.json).write_text(json.dumps({"svg": str(svg_path), "issues": issues, "stats": stats, "files": written,
+        Path(a.json).write_text(json.dumps({"svg": str(svg_path), "result": result, "skipped": skipped, "issues": issues, "stats": stats, "files": written,
                                             "backend": be_desc, "pdf": pdf_info, "target": {"name": tname, "pt": tpt}}, indent=2))
-    n_err = sum(1 for i in issues if i["sev"] == "error")
-    n_warn = sum(1 for i in issues if i["sev"] == "warn")
-    return 1 if n_err or (a.strict and n_warn) else 0
+    if missing:
+        return 2
+    return 1 if result == "FAIL" or (a.strict and skipped) else 0
+
+
+def verdict(issues, skipped, strict):
+    if any(i["sev"] == "error" or (strict and i["sev"] == "warn") for i in issues):
+        return "FAIL"
+    return "PARTIAL" if skipped else "PASS"
 
 
 def print_report(svg_path, issues, stats, files, be, pdf_info, tname, tpt, tdesc, extra, a):
@@ -2311,11 +2372,15 @@ def print_report(svg_path, issues, stats, files, be, pdf_info, tname, tpt, tdesc
             out.append(f"       ... {n} more {c}")
     n_err = sum(1 for i in issues if i["sev"] == "error")
     n_warn = sum(1 for i in issues if i["sev"] == "warn")
-    verdict = "FAIL" if n_err or (a.strict and n_warn) else "PASS"
-    hint = ""
-    if not a.export and not a.check and files:
-        hint = "  Next: open the .debug.png (issue boxes + grid) and .preview.png (printed size) and run the visual checklist."
-    out.append(f"RESULT    {verdict}: {n_err} error(s), {n_warn} warning(s).{hint}")
+    skipped = extra.get("skipped") or []
+    if skipped:
+        out.append(f"SKIPPED ({len(skipped)})")
+        out += [f"  -    {s}" for s in skipped]
+    result = verdict(issues, skipped, a.strict)
+    hint = "  Not a full pass: check the SKIPPED items by eye and report them." if result == "PARTIAL" else ""
+    if files.get("debug") and files.get("preview"):
+        hint += "  Next: open the .debug.png (issue boxes + grid) and .preview.png (printed size) and run the visual checklist."
+    out.append(f"RESULT    {result}: {n_err} error(s), {n_warn} warning(s).{hint}")
     print("\n".join(out))
 
 

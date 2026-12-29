@@ -180,6 +180,8 @@ docs/                            # diagram above (HTML source + PNGs)
 - Optional: poppler-utils (PDF checks and Type 3 → outline conversion) and Pillow (PNG/PDF comparison).
 - Node.js 22.20+ for `npx skills` only.
 
+When a missing tool keeps a check from running, the result is `PARTIAL` with a list of the skipped checks, not `PASS`.
+
 Everything runs locally; no cloud APIs.
 
 ## Standalone scripts
