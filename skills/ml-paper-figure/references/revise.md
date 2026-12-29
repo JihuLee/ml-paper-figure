@@ -43,6 +43,7 @@ Read the changed passage in full, then go through the blueprint from top to bott
 - **modules**: name, symbol, shape, role (did something frozen become trained?);
 - **edges**: source, target, line style, label; does a removed step leave its neighbours unconnected?
 - **questions** and **unfold**: does an expected answer change?
+- **example**: if the data file changed, the lint reports the values that no longer match; if the item was replaced, every panel changes;
 - **drawn values**: the output must still follow from the input. A new threshold, count or operator changes the bars, cells or
   kept items after it, in every row and panel that repeats them;
 - **legend, notes, panel titles**, and every sentence of the **caption**, including symbols that no longer exist.

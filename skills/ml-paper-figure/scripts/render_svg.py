@@ -26,6 +26,7 @@ Blueprint
   With fig.blueprint.md next to the SVG (or --blueprint FILE) the lint compares the drawing with the plan
   (blueprint_check.py): arrows and modules that are missing, reversed arrows, arrows that miss the modules they name,
   and wrong line styles. Connectors name their modules with data-from="id" data-to="id".
+  If the blueprint has an `example:` list, everything drawn with a data-src is compared with those files (example_check.py).
 
 Style
   A root element with data-style="<preset>" (style.py) is checked for colours left over from the base preset.
@@ -77,6 +78,7 @@ except Exception:  # pragma: no cover
 import tex_math  # noqa: E402
 import blueprint_check  # noqa: E402
 import caption_check  # noqa: E402
+import example_check  # noqa: E402
 import style as presets  # noqa: E402
 
 SVG_NS = "http://www.w3.org/2000/svg"
@@ -685,8 +687,12 @@ JS_ANALYZE = r"""async (opt) => {
   }
   const wordsOf = T => (T.math ? 1 : (T.el.textContent || '').trim().split(/\s+/).filter(Boolean).length);
   const textOf = T => (T.math ? '$' + (T.el.dataset.tex || '') + '$' : (T.el.textContent || '').replace(/\s+/g, ' ').trim());
-  for (const [C, Ts] of byBox) {
+  // text quoted from a real example (example_check.py) is content, not the name of the box
+  const quoted = T => { const s = T.el.getAttribute && T.el.getAttribute('data-src'); return s && s !== 'label' && !s.startsWith('computed'); };
+  for (const [C, all] of byBox) {
     if (C.el.closest('.legend')) continue;
+    const Ts = all.filter(T => !quoted(T));
+    if (!Ts.length) continue;
     const centreIn = b => inBox(C.box, (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2);
     const holdsMore = shapes.some(S => S !== C && !S.bg && S.area < C.area * 0.95 && !S.el.closest('.badge') && centreIn(S.box))
       || ignoredBoxes.some(b => area(b) < C.area * 0.95 && centreIn(b));
@@ -1424,9 +1430,9 @@ BROWSER_ONLY = ("arrows (routes through boxes and labels, floating or piercing a
                 "text over shapes, alignment, contrast, emphasis colours, missing glyphs and module shapes")
 
 
-def skipped_checks(geometry, wanted, written, pdf_info, plan_skipped=None):
+def skipped_checks(geometry, wanted, written, pdf_info, plan_skipped=()):
     """What a full run would have checked and this one did not, one line each."""
-    out = [plan_skipped] if plan_skipped else []
+    out = list(plan_skipped)
     if not geometry.startswith("exact"):
         out += [f"{c}: need Chromium" for c in BROWSER_ONLY]
         out.append("exact text widths: need Chromium; overflow and padding are estimates")
@@ -2134,17 +2140,25 @@ def main(argv=None):
         notes.append(f"caption: no {cap_path.name}; the figure ships without a caption draft")
 
     plan_path = Path(a.blueprint).expanduser() if a.blueprint else svg_path.with_name(f"{stem}.blueprint.md")
-    plan, plan_skipped = None, None
+    plan, plan_skipped = None, []
     if plan_path.is_file():
-        found = blueprint_check.read_plan(plan_path.read_text(encoding="utf-8"))
+        plan_text = plan_path.read_text(encoding="utf-8")
+        found = blueprint_check.read_plan(plan_text)
         if not found["edges"]:
-            plan_skipped = f"drawing against {plan_path.name}: the blueprint lists no readable edges"
+            plan_skipped.append(f"drawing against {plan_path.name}: the blueprint lists no readable edges")
         elif not blueprint_check.tagged(meta["root"]):
-            plan_skipped = f"drawing against {plan_path.name}: needs data-from/data-to on the connectors (svg-primitives.md §0)"
+            plan_skipped.append(f"drawing against {plan_path.name}: needs data-from/data-to on the connectors (svg-primitives.md §0)")
         else:
             plan = found
             static += [issue(*i) for i in blueprint_check.check(meta["root"], plan)]
             notes.append(f"blueprint: {plan_path.name}, {len(plan['modules'])} modules and {sum(plan['edges'].values())} arrows compared")
+        example = example_check.read_example(plan_text)
+        if example:
+            cap = cap_path.read_text(encoding="utf-8") if cap_path.is_file() else None
+            found, ex_stats, lost = example_check.check(meta["root"], example, plan_path.parent, cap)
+            static += [issue(*i) for i in found]
+            notes.append(example_check.summary(ex_stats))
+            plan_skipped += [f"drawn values against the example: {s}" for s in lost]
 
     review = not a.export and not a.check
     want_png = not a.check and not a.no_png

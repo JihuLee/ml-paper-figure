@@ -58,7 +58,8 @@ temporary file first. Send this prompt and nothing about what you already verifi
 > (3) every symbol, subscript, shape, count and module name;
 > (4) what is frozen, trained, training-only or inference-only;
 > (5) mini pictures of an operation: does the drawn output follow from the drawn input?
-> (6) anything drawn or claimed in the caption that the source does not state, and any step of the main path that is missing.
+> (6) with a real example: is every `computed:` value right, and does any "…" change what the full text says? Example files: `<paths, or "none">`;
+> (7) anything drawn or claimed in the caption that the source does not state, and any step of the main path that is missing.
 > Answer with two tables, "contradictions" and "omissions", with the columns: element | figure or caption says |
 > source says | where in the source | certain or unsure. Write "none" for an empty table. List only omissions on the main path or
 > in the contribution. Then list what you could not check.

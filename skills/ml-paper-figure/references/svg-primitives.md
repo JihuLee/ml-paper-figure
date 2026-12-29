@@ -34,6 +34,7 @@ The colours, outlines and corners here are those of the default style, `soft-pas
 | `class="legend"` on the legend group | legend line samples skip arrow-target checks |
 | `class="stack"` / `class="cuboid"` / `class="layers"` / `class="vector"` on composite shapes | excluded from alignment checks |
 | `class="on-edge"` on a label and its white halo that sit on a line | excused from edge-crosses-label checks |
+| `data-src="task:question"` | drawn from a real example; compared with the file (real-example.md §3) |
 | `data-lint="ignore"` | skip this subtree entirely (mini visualisations made of many cells) |
 
 Coordinates: integers on a 4u grid. Draw order inside `<svg>`: background → cards → edges → modules → labels → badges → legend.
