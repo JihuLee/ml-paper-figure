@@ -1,12 +1,16 @@
 ---
 name: ml-paper-figure
 license: MIT
-description: 'Design publication-ready Figure 1 diagrams for ML/AI papers (NeurIPS, ICML, ICLR, CVPR, ECCV, ACL, AAAI): framework overviews, model-architecture schematics, method/pipeline and teaser figures. Produces one self-contained SVG plus a vector PDF for LaTeX \includegraphics and a high-res PNG, using a render-and-critique loop with an offline lint script. Use this skill whenever the user wants to draw, redesign or polish an overview/architecture/pipeline/method figure for a paper or rebuttal, or hands over a Methods section, LaTeX/Markdown text or PyTorch model code and wants it turned into a diagram — even if they only say "make Figure 1", "draw my model" or "visualize this architecture", in any language. Not for plots of experimental results (bar/line charts, tables) or cloud-infrastructure diagrams.'
+description: 'Design publication-ready Figure 1 diagrams for ML/AI papers (NeurIPS, ICML, ICLR, CVPR, ECCV, ACL, AAAI): framework overviews, model-architecture schematics, method/pipeline and teaser figures. Produces one self-contained SVG plus a vector PDF for LaTeX \includegraphics and a high-res PNG, using a render-and-critique loop with an offline lint script. Use this skill whenever the user wants to draw, redesign, polish or update an overview/architecture/pipeline/method figure for a paper or rebuttal, or hands over a Methods section, LaTeX/Markdown text or PyTorch model code and wants it turned into a diagram, or has co-author comments on such a figure — even if they only say "make Figure 1", "draw my model" or "visualize this architecture", in any language. Not for plots of experimental results (bar/line charts, tables) or cloud-infrastructure diagrams.'
 ---
 
 # ML Paper Figure 1
 
 Build the figure as hand-written SVG in four gated phases: **Plan → Draft → Render & Critique (≤ 3 rounds) → Export**.
+
+**To change a figure that already exists** (the method changed, co-authors commented, one part looks wrong), follow `references/revise.md`
+instead. It changes only what has to change and shows both versions.
+
 Do not start writing SVG before the blueprint exists. Coordinates chosen ad hoc are the main cause of overflowing
 labels and arrows through boxes, and the lint and the visual review only work well against a plan.
 
@@ -29,6 +33,8 @@ the checks under `SKIPPED` did not run) or `FAIL`. `PARTIAL` is not a pass: chec
 | `references/svg-primitives.md` | Phase 2. It holds the copy-paste `<defs>` (markers, badges, thumbnails), text-centering and connector formulas, and ML shape templates. |
 | `assets/primitives-gallery.png` | Optional. A rendered view of every primitive, useful for picking metaphors. |
 | `assets/example-figure1.svg` (+ `.png`) | Optional. A complete, lint-clean Figure 1 (frozen encoder → proposed module → decoder + dashed losses) to copy structure from. |
+| `references/revise.md` | The request is about an existing figure. It covers finding what a change touches, co-author comments, minimal edits and the before/after check. |
+| `scripts/revise.py` | With `revise.md`: `snapshot`, `stale`, `start`, `diff`, `done`. |
 | `scripts/svg_geom.py` | Use it any time you need exact coordinates. It prints connector paths, trapezoids, stacks, grids and centred labels with a fit check. |
 | `scripts/style.py` | Phase 1 to choose the look, Phase 2 to get its values. `list` names the presets, `show <style>` prints one, `primitives <style>` prints `svg-primitives.md` in that style, `apply` restyles a finished figure. |
 | `assets/styles/preview.png` | Phase 1. One figure in every preset, to show the user when asking for a style. |
@@ -154,7 +160,12 @@ After round 3, stop iterating even if minor issues remain, and list them in the 
 python3 "$SKILL_DIR/scripts/render_svg.py" <name>.svg --target <venue> --export
 ```
 
-This produces `<name>.pdf` (vector, page size equals the printed width, so its text sizes are the real printed sizes), a high-res `<name>.png` (3 px/u, or `--dpi 300`), and PDF checks: single page, fonts embedded, only Type 1 / TrueType fonts (Type 3 is an error), no rasterised content, and the PDF matching the PNG. If the renderer would embed Type 3 fonts for the sans text (Chromium does this for CFF fonts such as Inter `.otf` or TeX Gyre `.otf`, and NeurIPS/ICML-style checkers reject them), that text is converted to vector outlines automatically (`--pdf-text auto|fonts|outline`; needs pdftocairo or PyMuPDF). To keep real fonts, pass TrueType versions of the figure fonts with `--font-dir` (svg-primitives.md §9). `$…$` math is stamped in afterwards from pdflatex output, so the PDF carries the real Type 1 math fonts (e.g. CMMI6 with CMMI5 scripts); the report lists the fonts and their printed sizes. It also removes the review images, so finish the reader check first or pass `--keep-review`. Then give the user:
+This produces `<name>.pdf` (vector, page size equals the printed width, so its text sizes are the real printed sizes), a high-res `<name>.png` (3 px/u, or `--dpi 300`), and PDF checks: single page, fonts embedded, only Type 1 / TrueType fonts (Type 3 is an error), no rasterised content, and the PDF matching the PNG. If the renderer would embed Type 3 fonts for the sans text (Chromium does this for CFF fonts such as Inter `.otf` or TeX Gyre `.otf`, and NeurIPS/ICML-style checkers reject them), that text is converted to vector outlines automatically (`--pdf-text auto|fonts|outline`; needs pdftocairo or PyMuPDF). To keep real fonts, pass TrueType versions of the figure fonts with `--font-dir` (svg-primitives.md §9). `$…$` math is stamped in afterwards from pdflatex output, so the PDF carries the real Type 1 math fonts (e.g. CMMI6 with CMMI5 scripts); the report lists the fonts and their printed sizes. It also removes the review images, so finish the reader check first or pass `--keep-review`.
+
+Keep the source text the figure was drawn from, so that a later revision can tell what changed: `revise.py snapshot <name>.svg <main.tex or method file> …`
+(files in reading order). It writes `<name>.sources.json` next to the figure: a local copy of the text, so tell the user not to publish it with the figure.
+
+Then give the user:
 
 - the files (`.svg` source, `.pdf` for LaTeX, `.png` for slides/preview, `.caption.tex` for the caption draft);
 - a LaTeX snippet matching the target width, with the caption draft filled in:
