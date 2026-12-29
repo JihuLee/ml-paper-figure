@@ -44,6 +44,13 @@ Before drawing, the agent asks once which style you want, with a recommendation,
 the paper does not say. Name a style in your request to skip the question. The agent then writes `figure1.blueprint.md`, `figure1.svg`, `figure1.caption.tex`, then `figure1.pdf` and `figure1.png`,
 and reports the smallest printed font size, what the readers found, and any accepted warnings.
 
+To change a finished figure, say what changed or paste your co-authors' comments:
+
+> Section 3.2 changed: the gate now keeps the top 5 passages. Update Figure 1.
+
+The agent edits only the parts the change touches, updates the caption and blueprint with them, and shows the old and new version with every
+change outlined. A comment that contradicts the paper is not applied; it comes back to you as a decision.
+
 ## Design philosophy
 
 **A reader who has not seen the paper should be able to say, from the figure and its caption, what is new and how it works.**
@@ -160,6 +167,7 @@ skills/ml-paper-figure/
 ├── scripts/
 │   ├── render_svg.py            # lint, render (PNG/PDF), review images, PDF checks
 │   ├── tex_math.py              # $…$ math: paper preamble/macros, latex -> dvisvgm, pdflatex snippets for the PDF
+│   ├── revise.py                # what changed in the source and in the drawing since the last version
 │   ├── caption_check.py         # symbols and panels drawn in the figure but missing from the caption
 │   ├── blueprint_check.py       # arrows and modules planned in the blueprint but missing or reversed in the drawing
 │   ├── style.py                 # style presets: list, show, restyle a finished figure
@@ -197,6 +205,8 @@ python3 scripts/render_svg.py fig.svg --export --font-dir ~/fonts/ttf           
 python3 scripts/tex_math.py --paper ../paper/main.tex --show       # the math preamble and macros taken from the paper
 python3 scripts/caption_check.py fig.svg fig.caption.tex            # symbols and panels the caption never mentions
 python3 scripts/blueprint_check.py fig.svg fig.blueprint.md         # arrows and modules planned but not drawn, or reversed
+python3 scripts/revise.py stale fig.svg                             # what changed in the paper since the figure was drawn
+python3 scripts/revise.py diff fig.svg --expect gate                # after an edit: did anything else change? + before/after image
 python3 scripts/style.py apply fig.svg --style textbook -o fig-textbook.svg         # the same figure in another style
 python3 scripts/svg_geom.py elbow 382,140 412,100 --mode hvh --mid 390 --arrow --marker ah-proposed
 ```
