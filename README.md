@@ -44,6 +44,12 @@ Before drawing, the agent asks once which style you want, with a recommendation,
 the paper does not say. Name a style in your request to skip the question. The agent then writes `figure1.blueprint.md`, `figure1.svg`, `figure1.caption.tex`, then `figure1.pdf` and `figure1.png`,
 and reports the smallest printed font size, what the readers found, and any accepted warnings.
 
+For a dataset, benchmark, agent or language-model paper, one real item often explains more than placeholder shapes:
+
+> Use record `sample_017` of `data/tasks.jsonl` as the running example.
+
+The item is followed through the figure, and every text, tick and bar drawn from it is compared with the file.
+
 To change a finished figure, say what changed or paste your co-authors' comments:
 
 > Section 3.2 changed: the gate now keeps the top 5 passages. Update Figure 1.
@@ -162,6 +168,8 @@ skills/ml-paper-figure/
 ├── SKILL.md                     # trigger + 4-phase protocol + quality bar
 ├── references/
 │   ├── design-system.md         # venue sizes, spacing, palette roles, type tiers, metaphors, connectors, caption
+│   ├── real-example.md          # one real data item through the figure: choosing, tagging, shortening
+│   ├── revise.md                # changing a finished figure, co-author comments
 │   ├── reader-check.md          # reader questions, cold read, source check
 │   └── svg-primitives.md        # copy-paste <defs>, text and path formulas, ML shape templates
 ├── scripts/
@@ -169,6 +177,7 @@ skills/ml-paper-figure/
 │   ├── tex_math.py              # $…$ math: paper preamble/macros, latex -> dvisvgm, pdflatex snippets for the PDF
 │   ├── revise.py                # what changed in the source and in the drawing since the last version
 │   ├── caption_check.py         # symbols and panels drawn in the figure but missing from the caption
+│   ├── example_check.py         # drawn texts, ticks and bars that differ from the real example they come from
 │   ├── blueprint_check.py       # arrows and modules planned in the blueprint but missing or reversed in the drawing
 │   ├── style.py                 # style presets: list, show, restyle a finished figure
 │   └── svg_geom.py              # exact coordinates for paths, shapes, grids, labels

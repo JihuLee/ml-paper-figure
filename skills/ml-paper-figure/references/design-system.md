@@ -229,7 +229,7 @@ operation, not by the topic of the paper (templates in svg-primitives.md §5.9):
 | iterate / refine | denoising, decoding, agent loops, self-training | the first, a middle and the last state, plus the loop arrow with its stop condition |
 
 If the contribution is a dataset, benchmark or protocol, unfold **one item**: carry a single concrete example through
-the construction or scoring steps, and show one case that passes and one that fails.
+the construction or scoring steps, and show one case that passes and one that fails. Prefer a real item over an invented one (real-example.md).
 
 A method often combines two kinds. Unfold the one that answers the paper-specific question (reader-check.md §1) and
 reduce the other to a label, an operator or a plain loop arrow.

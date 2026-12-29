@@ -33,6 +33,8 @@ the checks under `SKIPPED` did not run) or `FAIL`. `PARTIAL` is not a pass: chec
 | `references/svg-primitives.md` | Phase 2. It holds the copy-paste `<defs>` (markers, badges, thumbnails), text-centering and connector formulas, and ML shape templates. |
 | `assets/primitives-gallery.png` | Optional. A rendered view of every primitive, useful for picking metaphors. |
 | `assets/example-figure1.svg` (+ `.png`) | Optional. A complete, lint-clean Figure 1 (frozen encoder → proposed module → decoder + dashed losses) to copy structure from. |
+| `references/real-example.md` | Phase 1, when there is a real data item to draw: choosing it, permission, `data-src` tags, honest shortening. |
+| `scripts/example_check.py` | `show` lists the fields of a record; the render script runs the check. |
 | `references/revise.md` | The request is about an existing figure. It covers finding what a change touches, co-author comments, minimal edits and the before/after check. |
 | `scripts/revise.py` | With `revise.md`: `snapshot`, `stale`, `start`, `diff`, `done`. |
 | `scripts/svg_geom.py` | Use it any time you need exact coordinates. It prints connector paths, trapezoids, stacks, grids and centred labels with a fit check. |
@@ -60,12 +62,15 @@ the checks under `SKIPPED` did not run) or `FAIL`. `PARTIAL` is not a pass: chec
      Show or link `assets/styles/preview.png` if the user can see images. If the paper already has figures made elsewhere, look at them first and pick the closest preset.
    - **Venue** (only if neither the request nor the paper's class file tells): it decides the width.
    - **What is new or frozen** (only if the source does not say).
+   - **A real example** (only if the paper's method works on items a reader can recognise: a question, a document, a task, a trajectory; look through the paper and project first):
+     offer the one you found, or ask for a file (`real-example.md`). Without one, content is invented and the caption says so.
 
    Never ask about anything the source, the request or a default settles, and never ask a second round. For everything else, state your assumption and go on.
    A user with house colours can copy a file from `assets/styles/`, change its values and pass the path wherever a style name goes.
 3. **Write the reader questions** (`reader-check.md` §1): the common questions that apply to every paper, plus one drawn from this
    paper's own claim, each with the answer the source gives. They decide what the figure must show, and Phase 3 tests them on a fresh reader.
 4. **Pick the one operation to unfold** (`design-system.md` §6.1): the step inside the contribution that a name alone does not explain.
+   If the user or the paper supplies a real item, carry that one through the figure (`real-example.md`).
    Classify it (select, weight, combine, merge/split, match, iterate, or one item for a dataset or benchmark) and draw what happens to the values, not a box with its name. Everything else stays compact.
 5. **Fix the canvas**: target venue and width, and `viewBox` from the table in `design-system.md` §2. The default is 2 units per printed pt, e.g. NeurIPS `800 × ~300`.
 6. **Write the blueprint** to `<name>.blueprint.md` next to the figure, and summarise it to the user in a few lines. Files go where the user keeps
@@ -82,6 +87,8 @@ questions:                    # reader-check.md §1; expected answers come from 
   - {q: "What does the new part do to what it receives?", a: "...", source: "Sec. 3.2, Eq. 4"}
   - {q: "<how the contribution produces its claimed effect>", a: "...", source: "abstract; Sec. 3.2"}
 unfold: {module: <id>, kind: "select | weight | combine | merge | match | iterate | item", shows: "what the reader sees change"}   # design-system.md §6.1
+example:                      # only with a real item, real-example.md; the lint compares the drawn values with the file
+  - {id: task, file: ../data/tasks.jsonl, record: "id=sample_017", name: "sample_017"}
 stages:                       # card x-ranges tile the width with gaps; cards share one y-range
   - id: a
     title: "(a) Frozen Encoder"
@@ -186,6 +193,6 @@ Then give the user:
 - Every arrow starts and ends on a border, never runs through a module or label, and follows rounded orthogonal routes.
 - One style preset throughout, chosen before drawing.
 - One clear focal point (the contribution), consistent role colours, and a legend only for non-obvious encodings.
-- Faithful to the paper: module names, symbols and tensor shapes match the text or code. Nothing is invented. Mark anything assumed.
+- Faithful to the paper: module names, symbols and tensor shapes match the text or code. Nothing is invented without saying so. Mark anything assumed.
 - Math is typeset by LaTeX in the paper's math font and notation, with LaTeX script sizes (≥ 5pt printed).
 - Deliverables are a single self-contained SVG, a vector PDF (Type 1/TrueType or outlined fonts, never Type 3), a PNG and a caption draft, all rendered locally with no cloud APIs.
