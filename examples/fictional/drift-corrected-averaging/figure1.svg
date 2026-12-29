@@ -35,11 +35,11 @@
 <path d="M 142.2 254.8 L 151.5 238.2" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
 <path d="M 57.6 214.1 L 105.0 225.3" stroke="#A3AEBD" stroke-width="1.2" stroke-dasharray="2 2.5" fill="none"/>
 <path d="M 152.4 236.4 L 105.0 225.3" stroke="#A3AEBD" stroke-width="1.2" stroke-dasharray="2 2.5" fill="none"/>
-<circle cx="54" cy="206" r="4.5" fill="#FFFFFF" stroke="#4B5768" stroke-width="1.4"/>
-<circle cx="156" cy="230" r="4.5" fill="#FFFFFF" stroke="#4B5768" stroke-width="1.4"/>
-<polygon points="112.0,90.5 113.9,95.4 119.1,95.7 115.0,99.0 116.4,104.1 112.0,101.2 107.6,104.1 109.0,99.0 104.9,95.7 110.1,95.4" fill="#4B5768"/>
-<path d="M 105.0 218.8 L 111.5 225.3 L 105.0 231.8 L 98.5 225.3 Z" fill="#EEF1F5" stroke="#4B5768" stroke-width="1.4"/>
-<circle cx="105" cy="322" r="4.5" fill="#4B5768"/></g>
+<circle id="opt1-a" cx="54" cy="206" r="4.5" fill="#FFFFFF" stroke="#4B5768" stroke-width="1.4"/>
+<circle id="opt2-a" cx="156" cy="230" r="4.5" fill="#FFFFFF" stroke="#4B5768" stroke-width="1.4"/>
+<polygon id="gopt-a" points="112.0,90.5 113.9,95.4 119.1,95.7 115.0,99.0 116.4,104.1 112.0,101.2 107.6,104.1 109.0,99.0 104.9,95.7 110.1,95.4" fill="#4B5768"/>
+<path id="avg-a" d="M 105.0 218.8 L 111.5 225.3 L 105.0 231.8 L 98.5 225.3 Z" fill="#EEF1F5" stroke="#4B5768" stroke-width="1.4"/>
+<circle id="start-a" cx="105" cy="322" r="4.5" fill="#4B5768"/></g>
 <text class="t-sub" x="112" y="82" text-anchor="middle" fill="#4B5563">Global Optimum</text>
 <text class="t-sub" x="56" y="178" text-anchor="middle" fill="#4B5563">Client 1</text>
 <text class="t-sub" x="56" y="194" text-anchor="middle" fill="#4B5563">Optimum</text>
@@ -77,15 +77,15 @@
 <rect id="client" x="226" y="186" width="512" height="174" rx="8" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1"/>
 </g>
 <rect id="correction" x="450" y="194" width="178" height="128" rx="8" fill="#FBDFC8" stroke="#C8641F" stroke-width="2"/>
-<path class="edge" d="M 300 114 L 300 210" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 488 124 L 488 224" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-<path class="edge" d="M 590 226 L 590 116" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-<path class="edge" d="M 686 226 L 686 116" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 562 96 L 518 96" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-<path class="edge" d="M 640 78 L 640 65 Q 640 57 632 57 L 308 57 Q 300 57 300 65 L 300 76" fill="none" stroke="#4B5768" stroke-width="1.2" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 328 230 L 337 230 Q 345 230 345 238 L 345 238.5 Q 345 246 352.5 246 L 360 246" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 324 294 L 337 294 Q 345 294 345 286 L 345 269.5 Q 345 262 352.5 262 L 360 262" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 714 254 L 720 254 Q 726 254 726 260 L 726 337 Q 726 345 718 345 L 248 345 Q 240 345 240 337 L 240 238 Q 240 230 248 230 L 270 230" fill="none" stroke="#4B5768" stroke-width="1.2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="gmodel" data-to="lmodel" d="M 300 114 L 300 210" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="scontrol" data-to="ctile" d="M 488 124 L 488 224" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" data-from="cktile" data-to="mean" d="M 590 226 L 590 116" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" data-from="step" data-to="mean" d="M 686 226 L 686 116" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="mean" data-to="scontrol" d="M 562 96 L 518 96" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" data-from="mean" data-to="gmodel" d="M 640 78 L 640 65 Q 640 57 632 57 L 308 57 Q 300 57 300 65 L 300 76" fill="none" stroke="#4B5768" stroke-width="1.2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="lmodel" data-to="grad" d="M 328 230 L 337 230 Q 345 230 345 238 L 345 238.5 Q 345 246 352.5 246 L 360 246" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="pdata" data-to="grad" d="M 324 294 L 337 294 Q 345 294 345 286 L 345 269.5 Q 345 262 352.5 262 L 360 262" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="step" data-to="lmodel" d="M 714 254 L 720 254 Q 726 254 726 260 L 726 337 Q 726 345 718 345 L 248 345 Q 240 345 240 337 L 240 238 Q 240 230 248 230 L 270 230" fill="none" stroke="#4B5768" stroke-width="1.2" marker-end="url(#ah-data)"/>
 <g class="layers">
   <rect id="gmodel" x="272" y="78" width="56" height="36" rx="7" fill="#E3F2ED" stroke="#86C0AA" stroke-width="1.2"/>
   <rect x="279" y="85" width="7.5" height="22" rx="2.5" fill="#B9DCCF" stroke="#86C0AA" stroke-width="0.8"/>

@@ -18,19 +18,19 @@
 <rect id="card-b" x="12" y="196" width="656" height="114" rx="10" fill="#F7F8FA" stroke="#E2E6EC"/>
 <text class="t-stage" x="26" y="35" text-anchor="start" fill="#1F2933">(a) MAE pre-training</text>
 <text class="t-stage" x="26" y="221" text-anchor="start" fill="#1F2933">(b) After pre-training</text>
-<path class="edge" d="M 108 98 L 135 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 219 98 L 246 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 268.5 98 L 296 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 388 98 L 417 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 439.5 98 L 466 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 550 98 L 577 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 661 98 L 692 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 508 40 L 508 56" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 343 150 L 343 227" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-<path class="edge" d="M 734 140 L 734 156" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
-<path class="edge" d="M 734 202 L 734 184" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
-<path class="edge" d="M 96 263 L 296 263" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 388 263 L 417 263" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="img" data-to="masked" d="M 108 98 L 135 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="masked" data-to="vis" d="M 219 98 L 246 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="vis" data-to="enc" d="M 268.5 98 L 296 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="enc" data-to="latent" d="M 388 98 L 417 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="latent" data-to="full" d="M 439.5 98 L 466 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="full" data-to="dec" d="M 550 98 L 577 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="dec" data-to="pred" d="M 661 98 L 692 98" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="mtok" data-to="full" d="M 508 40 L 508 56" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="enc" data-to="enc2" d="M 343 150 L 343 227" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" data-from="pred" data-to="loss" d="M 734 140 L 734 156" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<path class="edge" data-from="target" data-to="loss" d="M 734 202 L 734 184" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<path class="edge" data-from="img2" data-to="enc2" d="M 96 263 L 296 263" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="enc2" data-to="task0" d="M 388 263 L 417 263" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
 <rect id="img" x="26" y="58" width="80" height="80" fill="#F7F8FA"/>
 <g data-lint="ignore"><polygon points="26,76.5 26,58 44.5,58 44.5,76.5" fill="#CFE3F3"/><polygon points="41.17,68.36 41.14,68.94 41.05,69.51 40.9,70.08 40.69,70.62 40.43,71.14 40.11,71.62 39.74,72.07 39.33,72.48 38.88,72.85 38.4,73.17 37.88,73.43 37.34,73.64 36.77,73.79 36.2,73.88 35.62,73.91 35.04,73.88 34.47,73.79 33.9,73.64 33.36,73.43 32.84,73.17 32.36,72.85 31.91,72.48 31.5,72.07 31.13,71.62 30.81,71.14 30.55,70.62 30.34,70.08 30.19,69.51 30.1,68.94 30.07,68.36 30.1,67.78 30.19,67.21 30.34,66.64 30.55,66.1 30.81,65.59 31.13,65.1 31.5,64.65 31.91,64.24 32.36,63.87 32.84,63.55 33.36,63.29 33.9,63.08 34.47,62.93 35.04,62.84 35.62,62.81 36.2,62.84 36.77,62.93 37.34,63.08 37.88,63.29 38.4,63.55 38.88,63.87 39.33,64.24 39.74,64.65 40.11,65.1 40.43,65.59 40.69,66.1 40.9,66.64 41.05,67.21 41.14,67.78" fill="#F4CC74"/>
 <polygon points="46.5,76.5 46.5,58 65,58 65,76.5" fill="#CFE3F3"/><polygon points="65,76.5 48.69,76.5 49.01,75.6 49.43,74.58 49.91,73.59 50.44,72.61 51.01,71.67 51.64,70.76 52.31,69.89 53.03,69.05 53.79,68.25 54.59,67.49 55.43,66.77 56.3,66.1 57.21,65.47 58.16,64.9 59.13,64.37 60.12,63.89 61.14,63.47 62.18,63.1 63.24,62.79 64.32,62.53 65,62.4" fill="#4F6DB0"/><polygon points="65,76.5 54.29,76.5 54.52,75.6 54.83,74.58 55.17,73.59 55.55,72.61 55.96,71.67 56.42,70.76 56.9,69.89 57.42,69.05 57.96,68.25 58.54,67.49 59.14,66.77 59.77,66.1 60.43,65.47 61.11,64.9 61.81,64.37 62.52,63.89 63.26,63.47 64.01,63.1 64.77,62.79 65,62.71" fill="#F3EEE2"/><polygon points="65,76.5 60.3,76.5 60.43,75.6 60.61,74.58 60.81,73.59 61.03,72.61 61.27,71.67 61.53,70.76 61.82,69.89 62.12,69.05 62.44,68.25 62.77,67.49 63.13,66.77 63.49,66.1 63.88,65.47 64.27,64.9 64.68,64.37 65,64" fill="#4F6DB0"/>
@@ -124,7 +124,7 @@
 <polygon points="714.5,265.5 733,265.5 733,284 714.5,284" fill="#F1F7FB"/><polygon points="714.5,265.5 733,265.5 733,284 714.5,284" fill="#E4F0E8"/><polygon points="714.5,283.25 715.24,283.26 716.72,283.24 718.2,283.18 719.68,283.07 721.16,282.92 722.64,282.72 724.12,282.49 725.6,282.21 727.08,281.9 728.56,281.55 730.04,281.17 731.52,280.75 733,280.31 733,280.31 733,284 714.5,284" fill="#D4E4DC"/>
 <polygon points="735,265.5 753.5,265.5 753.5,284 735,284" fill="#CFE3F3"/><polygon points="735,265.5 753.5,265.5 753.5,284 735,284" fill="#A5CDB3"/><polygon points="735,280.31 735,280.31 736.48,279.85 737.96,279.36 739.44,278.86 740.92,278.34 742.4,277.8 743.88,277.26 745.36,276.72 746.84,276.17 748.32,275.63 749.8,275.09 751.28,274.57 752.76,274.05 753.5,273.81 753.5,284 735,284" fill="#6FA58B"/><polygon points="735.02,265.5 742.38,265.5 741.88,269.94 735.52,269.94" fill="#7A5C46"/><rect x="735" y="265.5" width="18.5" height="18.5" rx="1.5" fill="none" stroke="#D9909F" stroke-width="1.2"/>
 <polygon points="755.5,265.5 774,265.5 774,284 755.5,284" fill="#CFE3F3"/><polygon points="755.5,265.5 768.22,265.5 769.56,265.92 771.04,266.4 772.52,266.88 774,267.37 774,284 755.5,284" fill="#A5CDB3"/><polygon points="755.5,273.81 756.24,273.56 757.72,273.08 759.2,272.63 760.68,272.21 762.16,271.81 763.64,271.45 765.12,271.12 766.6,270.83 768.08,270.58 769.56,270.36 771.04,270.19 772.52,270.07 774,269.98 774,284 755.5,284" fill="#6FA58B"/><rect x="755.5" y="265.5" width="18.5" height="18.5" rx="1.5" fill="none" stroke="#D9909F" stroke-width="1.2"/></g>
-<g data-lint="ignore"><rect x="499.45" y="20.7" width="17.1" height="17.1" rx="4" fill="#DCD5EE" stroke="#A99BCB" stroke-width="1.2"/></g>
+<g id="mtok" data-lint="ignore"><rect x="499.45" y="20.7" width="17.1" height="17.1" rx="4" fill="#DCD5EE" stroke="#A99BCB" stroke-width="1.2"/></g>
 <text class="t-sub" x="66" y="154" text-anchor="middle" fill="#4B5563">image patches</text>
 <text class="t-sub" x="177" y="154" text-anchor="middle" fill="#4B5563">75% removed</text>
 <text class="t-sub" x="177" y="170" text-anchor="middle" fill="#6B7280">at random</text>

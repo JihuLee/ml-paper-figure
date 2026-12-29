@@ -32,7 +32,7 @@ stages:
       - {id: lora-b, kind: B left, A on top, product in the corner, role: proposed, box: [631, 22, 143, 121], label: "LoRA update"}
       - {id: sum-b, kind: op-add, at: [516, 100.5], source: "W = W_0 + BA"}
       - {id: w-b, kind: matrix 10x12, box: [477, 199, 78, 65], label: "Merged weight", symbol: "W", source: "'explicitly compute and store W = W_0 + BA'"}
-      - {id: in-b / out-b, kind: vectors, label: input / output, source: "'perform inference as usual'"}
+      - {id: [in-b, out-b], kind: vectors, label: input / output, source: "'perform inference as usual'"}
       - {id: other, kind: ghost box with B' and A', role: aux, box: [631, 184, 143, 102], label: "Another task", source: "'adding a different B'A''"}
 edges:
   - {from: in-a, to: w0-a, role: data, source: "'multiplied with the same input'"}
@@ -46,7 +46,8 @@ edges:
   - {from: sum-b, to: w-b, label: "add and store"}
   - {from: in-b, to: w-b, role: data}
   - {from: w-b, to: out-b, role: data}
-  - {between: [lora-b, other], label: "subtract | then add", two opposite arrows, source: "'subtracting BA and then adding a different B'A''"}
+  - {from: lora-b, to: other, label: "subtract", source: "'subtracting BA'"}
+  - {from: other, to: lora-b, label: "then add", source: "'and then adding a different B'A''"}
 colors: {pre-trained weight: frozen, LoRA: proposed, other task: aux, vectors and arrows: data}
 legend: [frozen, trained, added by LoRA]
 values: >

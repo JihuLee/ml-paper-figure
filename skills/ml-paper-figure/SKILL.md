@@ -32,6 +32,7 @@ the checks under `SKIPPED` did not run) or `FAIL`. `PARTIAL` is not a pass: chec
 | `scripts/svg_geom.py` | Use it any time you need exact coordinates. It prints connector paths, trapezoids, stacks, grids and centred labels with a fit check. |
 | `scripts/style.py` | Phase 1 to choose the look, Phase 2 to get its values. `list` names the presets, `show <style>` prints one, `primitives <style>` prints `svg-primitives.md` in that style, `apply` restyles a finished figure. |
 | `assets/styles/preview.png` | Phase 1. One figure in every preset, to show the user when asking for a style. |
+| `scripts/blueprint_check.py` | Run by `render_svg.py` when `<name>.blueprint.md` lies next to the SVG. It reports planned arrows and modules that are missing, reversed or drawn in the wrong line style. |
 | `scripts/tex_math.py` | Used by `render_svg.py` for `$…$` math. Run `--paper main.tex --show` to see the math setup and macros taken from the paper, `--test 'w_{ij}' --pt 6` to typeset one snippet. |
 
 ## Phase 1: Plan (blueprint before any SVG)
@@ -92,6 +93,10 @@ legend: [forward, loss, frozen, trainable]                    # only encodings t
 notes: "proposed card ~45% of width; spine at y = 140"
 ```
 
+The lint compares `modules` and `edges` with the drawing, so write them in this form: one plain id per module, `from`/`to` with
+one id or a list `[a, b]` (never `a -> b -> c` or "a and b"), and `style` one of `forward`, `skip`, `loop`, `compare` (solid) or `loss`,
+`gradient`, `conditioning` (dashed). `count: 2` plans two arrows between the same modules.
+
 Blueprint checks before moving on: every question has an answer from the source and an element that shows it; every module and edge names where the source states it (section, equation or code line), or `assumed`; every module has a box and its conventional shape; boxes inside a card leave ≥ 14u card padding; neighbours that an arrow joins are ≥ 28u apart (≥ 40u if the arrow carries a label); label widths fit their boxes (`svg_geom.py label …` reports padding); box labels are names of ≤ 3 words and ≤ 2 lines, with any description moved to the caption; every symbol is defined in the caption or earlier text; and the spine (main path) is one straight line where possible.
 
 ## Phase 2: Draft (one self-contained SVG)
@@ -105,7 +110,7 @@ put `data-style="<style>"` on the root `<svg>`, which lets the lint find colours
 - Start from the skeleton and core `<defs>` there (font stack, typography classes, one arrowhead per palette role, vector badges). Add optional thumbnail defs only when used.
 - **Self-contained**: no external images, no web fonts or `@import`, no `<foreignObject>`, no scripts, no emoji. Use the vector badges instead of ❄️/🔥, because emoji become bitmaps or tofu in PDFs.
 - Draw order: background → cards → edges → modules → labels → badges → legend. Edges sit under modules so their ends tuck under borders.
-- Give modules ids (`id="enc"`), connectors `class="edge"` and `fill="none"`, and mini visuals `data-lint="ignore"`. Lint messages then name elements you can find.
+- Give modules the ids of the blueprint (`id="enc"`), connectors `class="edge"`, `fill="none"` and the modules they join (`data-from="enc" data-to="dec"`), and mini visuals `data-lint="ignore"`. Lint messages then name elements you can find.
 - Compute coordinates with the formulas or `svg_geom.py`, not by eye. Text centre baseline is `cy + 0.35 × font-size`. Paths end **2u before** the target border, since the standard arrowhead tip overshoots by 2u.
 - **Math is LaTeX**: write symbols between `$…$` inside a `<text>` (`weights $w_{ij}$`, `$\mathcal{L}_{\text{KL}}$`) in the paper's notation. The render script typesets them in the paper's math font and macros (`--paper main.tex`) and writes the result into the SVG. Edit only the source `<text>`; never fake math with italic serif text or `<tspan dy>` subscripts (svg-primitives.md §2); the lint flags those as `fake-math`.
   **Without TeX**, `$…$` cannot be typeset and stays a lint error. Then use words in the drawing ("threshold"; single plain letters such as A, B and shapes such as H×W×3 are fine), keep the symbols in the caption and say
@@ -132,7 +137,7 @@ Each round:
    - [ ] **Print legibility** (`preview.png`): smallest text still readable; script reports min ≥ 6pt at the target width; strokes visible; roles distinguishable.
    - [ ] **Hierarchy**: the proposed module is the first thing the eye lands on, and its name is bold in the figure; stage titles (a)/(b)/(c) are scannable; one accent colour. Check it in grayscale too: the new part is darker or heavier than its neighbours, no baseline item is stronger than its counterpart in ours, and bypass lines are lighter than the main path (design-system.md §4.1).
    - [ ] **Component shapes**: pretrained models, heads and feature vectors use their conventional shapes, not text boxes; input blocks show their content as a picture, not a sentence.
-   - [ ] **Semantics**: every blueprint module and edge is present and correct; solid = forward, dashed = loss; badges and legend match what is drawn.
+   - [ ] **Semantics**: every blueprint module and edge is present and correct (the lint compares them: `edge-missing`, `edge-reversed`, `module-missing`, …; fix whichever of plan and drawing disagrees with the source, never the plan just to silence the lint); solid = forward, dashed = loss; badges and legend match what is drawn.
    - [ ] **Mechanism**: with the labels covered, the unfolded operation still shows what changes; the drawn output follows from the drawn input.
    - [ ] **Notation**: every symbol is defined in the caption or earlier text; each entity has one name across figure, caption and text; sub/superscripts match the body (italic vs upright).
 4. **Reader check** (`reader-check.md`), once a round ends with 0 lint errors, with fresh subagents that did not draw the figure. A figure can pass every item above and still explain nothing.

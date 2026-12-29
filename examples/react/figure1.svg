@@ -25,16 +25,16 @@
 <text class="t-stage" x="26" y="37" text-anchor="start" fill="#1B2547">(a) Baselines</text>
 <text class="t-stage" x="188" y="37" text-anchor="start" fill="#1B2547">(b) <tspan class="t-ours">ReAct</tspan>: thoughts and actions in turn</text>
 <!-- edges -->
-<path class="edge" d="M 286 108 L 312 108" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 271 196 L 312 196" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 386 140 L 386 166" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 386 232 L 386 266" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 545 140 L 545 166" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 545 232 L 545 266" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 704 140 L 704 166" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 704 232 L 704 266" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 448 300 L 457 300 Q 463 300 463 294 L 463 114 Q 463 108 469 108 L 481 108" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 607 300 L 616 300 Q 622 300 622 294 L 622 114 Q 622 108 628 108 L 640 108" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="question" data-to="llm" d="M 286 108 L 312 108" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="examples" data-to="llm" d="M 271 196 L 312 196" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="t1" data-to="a1" d="M 386 140 L 386 166" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="a1" data-to="o1" d="M 386 232 L 386 266" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="t2" data-to="a2" d="M 545 140 L 545 166" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="a2" data-to="o2" d="M 545 232 L 545 266" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="t3" data-to="a3" d="M 704 140 L 704 166" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="a3" data-to="answer" d="M 704 232 L 704 266" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="o1" data-to="t2" d="M 448 300 L 457 300 Q 463 300 463 294 L 463 114 Q 463 108 469 108 L 481 108" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="o2" data-to="t3" d="M 607 300 L 616 300 Q 622 300 622 294 L 622 114 Q 622 108 628 108 L 640 108" fill="none" stroke="#2B3A67" stroke-width="2" marker-end="url(#ah-data)"/>
 <!-- (b) inputs -->
 <text class="t-mod" x="236" y="67" text-anchor="middle" fill="#1B2547">Question</text>
 <path id="question" d="M 200 76 L 272 76 Q 286 76 286 90 L 286 126 Q 286 140 272 140 L 218 140 L 204 149 L 206 140 L 200 140 Q 186 140 186 126 L 186 90 Q 186 76 200 76 Z" fill="#FDFDFF" stroke="#2C3B69" stroke-width="1.68" stroke-linejoin="round"/>
@@ -109,7 +109,7 @@
 <!-- (a) the same three rows (T, A, O) with parts left out -->
 <text class="t-mod" x="24" y="67" text-anchor="start" fill="#1B2547">Reason only</text>
 <text class="t-sub" x="148" y="67" text-anchor="end" fill="#3A4670">CoT</text>
-<g id="cot" data-lint="ignore">
+<g id="cot" data-plan="ignore" data-lint="ignore">
 <path class="edge" d="M 50 86 L 71.5 86" fill="none" stroke="#2B3A67" stroke-width="1.6" marker-end="url(#ah-mini)"/>
 <path class="edge" d="M 99 86 L 120.5 86" fill="none" stroke="#2B3A67" stroke-width="1.6" marker-end="url(#ah-mini)"/>
 <rect x="24" y="74" width="26" height="24" rx="10" fill="#B9C4DD" stroke="#2C3B69" stroke-width="1.54"/>
@@ -131,7 +131,7 @@
 </g>
 <text class="t-mod" x="24" y="207" text-anchor="start" fill="#1B2547">Act only</text>
 <text class="t-sub" x="148" y="207" text-anchor="end" fill="#3A4670">Act</text>
-<g id="act" data-lint="ignore">
+<g id="act" data-plan="ignore" data-lint="ignore">
 <path class="edge" d="M 37 276 L 37 288.5" fill="none" stroke="#2B3A67" stroke-width="1.6" marker-end="url(#ah-mini)"/>
 <path class="edge" d="M 50 302 L 57 302 Q 61 302 61 298 L 61 268 Q 61 264 65 264 L 71.5 264" fill="none" stroke="#2B3A67" stroke-width="1.6" marker-end="url(#ah-mini)"/>
 <path class="edge" d="M 86 276 L 86 288.5" fill="none" stroke="#2B3A67" stroke-width="1.6" marker-end="url(#ah-mini)"/>

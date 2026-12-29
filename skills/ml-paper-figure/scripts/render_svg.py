@@ -22,6 +22,11 @@ Caption
   With fig.caption.tex next to the SVG (or --caption FILE) the lint also reports symbols and panels that the figure
   shows and the caption never mentions (caption_check.py).
 
+Blueprint
+  With fig.blueprint.md next to the SVG (or --blueprint FILE) the lint compares the drawing with the plan
+  (blueprint_check.py): arrows and modules that are missing, reversed arrows, arrows that miss the modules they name,
+  and wrong line styles. Connectors name their modules with data-from="id" data-to="id".
+
 Style
   A root element with data-style="<preset>" (style.py) is checked for colours left over from the base preset.
 
@@ -70,6 +75,7 @@ try:  # shared Inter width table (used by the approximate geometry fallback)
 except Exception:  # pragma: no cover
     _text_width = None
 import tex_math  # noqa: E402
+import blueprint_check  # noqa: E402
 import caption_check  # noqa: E402
 import style as presets  # noqa: E402
 
@@ -781,6 +787,40 @@ JS_ANALYZE = r"""async (opt) => {
     }
   }
 
+  // ---- arrows that name their modules (data-from / data-to) must start and end there, in the planned style
+  const byId = new Map();
+  const idBox = id => { if (!byId.has(id)) { let b = null; const el = svg.querySelector('#' + CSS.escape(id));
+      if (el && !el.closest('defs')) { try { const m = matOf(el); b = m && bboxPts(corners(el.getBBox()).map(([x, y]) => tp(m, x, y))); } catch (e) {} } byId.set(id, b); }
+    return byId.get(id); };
+  const distTo = (p, id) => { const b = idBox(id); return b ? Math.hypot(Math.max(b.x0 - p[0], 0, p[0] - b.x1), Math.max(b.y0 - p[1], 0, p[1] - b.y1)) : Infinity; };
+  const nearest = (p, names) => Math.min(...names.map(n => distTo(p, n)));
+  const TOUCH = opt.tipOffset + 6;
+  // the module's own label may sit between its border and the arrow: look back along the arrow, across a text only
+  const acrossLabel = (p, q, names) => { const l = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, d = [(p[0] - q[0]) / l, (p[1] - q[1]) / l];
+    let seen = false; for (let s = 0; s <= 60; s += 2) { const x = [p[0] + d[0] * s, p[1] + d[1] * s];
+      if (nearest(x, names) <= TOUCH) return seen; if (texts.some(T => inBox(grow(T.box, 2), x[0], x[1]))) seen = true; } return false; };
+  const named = edges.map(E => ({ E, a: (E.el.dataset.from || '').split(/\s+/).filter(Boolean), b: (E.el.dataset.to || '').split(/\s+/).filter(Boolean) })).filter(N => N.a.length && N.b.length);
+  for (const N of named) {
+    const { E, a, b } = N, name = `arrow ${a.join('+')} -> ${b.join('+')}`, box = grow(E.box, 4);
+    const lost = [...a, ...b].filter(n => !idBox(n));
+    if (lost.length) { add('error', 'edge-unknown-id', `${name}: no drawn element has id ${lost.map(n => `"${n}"`).join(', ')}`, box); continue; }
+    const cs = getComputedStyle(E.el), mStart = cs.markerStart !== 'none', mEnd = cs.markerEnd !== 'none';
+    // fork and join: a branch may start or end on another connector of the same source or target
+    const meets = (p, side) => named.some(O => O !== N && O[side].some(n => N[side].includes(n)) && O.E.pts.some(q => near(p, q, 3)));
+    let from = E.start, to = E.end, from2 = E.pts[1], to2 = E.pts[E.pts.length - 2]; if (mStart && !mEnd) [from, to, from2, to2] = [to, from, to2, from2];
+    const joins = meets(to, 'b'), okA = nearest(from, a) <= TOUCH || meets(from, 'a') || acrossLabel(from, from2, a), okB = nearest(to, b) <= TOUCH || joins || acrossLabel(to, to2, b);
+    if (!okA || !okB) {
+      if (nearest(from, b) <= TOUCH && nearest(to, a) <= TOUCH) add('error', 'edge-reversed', `${name} points from ${b.join('+')} to ${a.join('+')} in the drawing`, box);
+      else add('error', 'edge-detached', `${name}: ` + [okA ? '' : `starts ${R(nearest(from, a))}u away from #${a.join(', #')}`, okB ? '' : `ends ${R(nearest(to, b))}u away from #${b.join(', #')}`].filter(Boolean).join(' and '), box);
+    }
+    const style = a.length === 1 && b.length === 1 && opt.planStyles ? opt.planStyles[a[0] + ' ' + b[0]] : null;
+    const heads = mStart || mEnd;
+    if (style === 'compare' ? heads : !heads && !joins)
+      add('error', 'edge-style', heads ? `${name} is planned as a comparison and must have no arrowhead` : `${name} has no arrowhead`, box);
+    if (style && opt.planDashed[style] !== undefined && opt.planDashed[style] !== (cs.strokeDasharray !== 'none'))
+      add('error', 'edge-style', `${name} is planned as "${style}" and must be ${opt.planDashed[style] ? 'dashed' : 'solid'}`, box);
+  }
+
   // ---- near-misalignment (things that are almost, but not exactly, aligned)
   const al = [];
   const bx = shapes.filter(S => !S.bg && Math.min(S.box.x1 - S.box.x0, S.box.y1 - S.box.y0) >= 8 && !S.el.closest('.stack, .cuboid, .layers, .vector, .badge, .legend, [class*="mini"]'));
@@ -1380,12 +1420,13 @@ def approx_geometry(root, vb, opt):
 
 
 BROWSER_ONLY = ("arrows (routes through boxes and labels, floating or piercing arrowheads, crossings)",
+                "whether arrows touch the modules they name and have the planned line style",
                 "text over shapes, alignment, contrast, emphasis colours, missing glyphs and module shapes")
 
 
-def skipped_checks(geometry, wanted, written, pdf_info):
+def skipped_checks(geometry, wanted, written, pdf_info, plan_skipped=None):
     """What a full run would have checked and this one did not, one line each."""
-    out = []
+    out = [plan_skipped] if plan_skipped else []
     if not geometry.startswith("exact"):
         out += [f"{c}: need Chromium" for c in BROWSER_ONLY]
         out.append("exact text widths: need Chromium; overflow and padding are estimates")
@@ -2008,6 +2049,7 @@ def main(argv=None):
                     help="extra font folder for the renderers (repeatable). TrueType fonts here replace CFF (.otf) fonts of the "
                          "same family, so Chromium PDFs embed TrueType instead of Type 3")
     ap.add_argument("--caption", help="caption draft to compare with the figure's symbols and panels (default: <svg stem>.caption.tex)")
+    ap.add_argument("--blueprint", help="plan to compare the arrows and modules with (default: <svg stem>.blueprint.md)")
     ap.add_argument("--keep-review", action="store_true", help="with --export, keep the .debug/.preview PNGs of the last review run (they are not redrawn)")
     ap.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
     ap.add_argument("--json", help="write the full report as JSON to this path")
@@ -2050,6 +2092,9 @@ def main(argv=None):
     if a.caption and not Path(a.caption).expanduser().is_file():
         print(f"error: --caption file not found: {a.caption}", file=sys.stderr)
         return 2
+    if a.blueprint and not Path(a.blueprint).expanduser().is_file():
+        print(f"error: --blueprint file not found: {a.blueprint}", file=sys.stderr)
+        return 2
     bad_dirs = [d for d in a.font_dir if not Path(d).expanduser().is_dir()]
     if bad_dirs:
         print(f"error: --font-dir is not a folder: {', '.join(bad_dirs)}", file=sys.stderr)
@@ -2087,6 +2132,19 @@ def main(argv=None):
         static += caption_lint(cap_path, meta["root"], svg_text, notes, a.paper)
     elif a.export:
         notes.append(f"caption: no {cap_path.name}; the figure ships without a caption draft")
+
+    plan_path = Path(a.blueprint).expanduser() if a.blueprint else svg_path.with_name(f"{stem}.blueprint.md")
+    plan, plan_skipped = None, None
+    if plan_path.is_file():
+        found = blueprint_check.read_plan(plan_path.read_text(encoding="utf-8"))
+        if not found["edges"]:
+            plan_skipped = f"drawing against {plan_path.name}: the blueprint lists no readable edges"
+        elif not blueprint_check.tagged(meta["root"]):
+            plan_skipped = f"drawing against {plan_path.name}: needs data-from/data-to on the connectors (svg-primitives.md §0)"
+        else:
+            plan = found
+            static += [issue(*i) for i in blueprint_check.check(meta["root"], plan)]
+            notes.append(f"blueprint: {plan_path.name}, {len(plan['modules'])} modules and {sum(plan['edges'].values())} arrows compared")
 
     review = not a.export and not a.check
     want_png = not a.check and not a.no_png
@@ -2132,7 +2190,9 @@ def main(argv=None):
 
     opt = {"step": 2.0, "edgeMargin": a.edge_margin, "minPad": a.min_pad, "tipOffset": a.tip_offset, "alignTol": a.align_tol,
            "targetPt": tpt, "targetName": tname, "minPt": a.min_pt, "errPt": a.err_pt, "textGap": 2.0, "endSkip": 3.0,
-           "mathScriptErrPt": tex_math.MIN_SCRIPT_PT, "maxLabelWords": 8, "maxLabelLines": 3, **accent_inks(svg_text)}
+           "mathScriptErrPt": tex_math.MIN_SCRIPT_PT, "maxLabelWords": 8, "maxLabelLines": 3, **accent_inks(svg_text),
+           "planStyles": {f"{x} {y}": s for (x, y), s in plan["styles"].items()} if plan else None,
+           "planDashed": {s: s in blueprint_check.DASHED for s in blueprint_check.STYLES}}
     analysis, written, geometry = None, {}, "approximate"
     issues = None
     chromium = backends.get("chromium")
@@ -2271,7 +2331,7 @@ def main(argv=None):
             lost.append(issue("error", "not-rendered", f"{Path(files[k]).name} was not written: no working renderer (see the notes).{old}"))
         tag_issues(lost, counts)
         issues += lost
-    skipped = skipped_checks(geometry, files, written, pdf_info)
+    skipped = skipped_checks(geometry, files, written, pdf_info, plan_skipped)
     result = verdict(issues, skipped, a.strict)
 
     be_desc = {"render": render_be, "pdf": pdf_be if want_pdf else None, "geometry": geometry}

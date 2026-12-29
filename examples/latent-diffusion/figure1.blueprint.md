@@ -30,6 +30,7 @@ stages:
       - {id: b-add, kind: op-add, source: "forward process, Sec. 3.2"}
       - {id: b-zt, kind: latent-grid, label: noisy latent, source: "Sec. 3.2: z_t"}
       - {id: b-unet, kind: UNet hourglass with cross-attention bars, role: proposed, label: UNet, source: "Sec. 3.2, 3.3"}
+      - {id: b-cond, kind: word, label: condition, source: "Eq. 3"}
       - {id: b-pred, kind: noise-grid (added noise + small error), label: predicted noise, source: "Eq. 2-3"}
       - {id: b-loss, kind: pill, role: loss, label: loss, source: "Eq. 2-3"}
   - id: c
@@ -39,8 +40,9 @@ stages:
     modules:
       - {id: c-y, kind: text chip, label: "a boat at sunset", source: "Sec. 3.3 (y such as text); wording illustrative"}
       - {id: c-tau, kind: trapezoid-encoder, role: aux, label: "Condition Encoder", source: "Sec. 3.3 (tau_theta)"}
-      - {id: c-s1..c-s4, kind: latent-grid, label: "noise (first), clean latent (last)", source: "Sec. 3.2"}
-      - {id: c-u1..c-u3, kind: same UNet, role: proposed, source: "Sec. 3.2-3.3"}
+      - {id: [c-s1, c-s2, c-s3, c-s4], kind: latent-grid, label: "noise (first), clean latent (last)", source: "Sec. 3.2"}
+      - {id: [c-u1, c-u2, c-u3], kind: same UNet, role: proposed, source: "Sec. 3.2-3.3"}
+      - {id: c-more, kind: dots for the steps in between, source: "Sec. 3.2"}
       - {id: c-dec, kind: trapezoid-decoder, role: frozen, label: Decoder, source: "Sec. 3.2: single pass through D"}
       - {id: c-out, kind: thumbnail, label: image, source: "Sec. 3.2"}
 edges:
@@ -48,16 +50,26 @@ edges:
   - {from: a-enc, to: a-z, style: forward, source: "Sec. 3.1"}
   - {from: a-z, to: a-dec, style: forward, source: "Sec. 3.1"}
   - {from: a-dec, to: a-rec, style: forward, source: "Sec. 3.1"}
-  - {from: b-img, to: b-enc -> b-z -> b-add, style: forward, source: "Eq. 2"}
+  - {from: b-img, to: b-enc, style: forward, source: "Eq. 2"}
+  - {from: b-enc, to: b-z, style: forward, source: "Eq. 2"}
+  - {from: b-z, to: b-add, style: forward, source: "Eq. 2"}
   - {from: b-eps, to: b-add, style: forward, source: "Eq. 2"}
-  - {from: b-add, to: b-zt -> b-unet -> b-pred, style: forward, source: "Eq. 2"}
+  - {from: b-add, to: b-zt, style: forward, source: "Eq. 2"}
+  - {from: b-zt, to: b-unet, style: forward, source: "Eq. 2"}
+  - {from: b-unet, to: b-pred, style: forward, source: "Eq. 2"}
   - {from: b-pred, to: b-loss, style: loss, source: "Eq. 2"}
   - {from: b-eps, to: b-loss, style: loss, source: "Eq. 2"}
-  - {from: condition, to: b-unet, style: conditioning, source: "Eq. 3"}
+  - {from: b-cond, to: b-unet, style: conditioning, source: "Eq. 3"}
   - {from: c-y, to: c-tau, style: conditioning, source: "Sec. 3.3"}
-  - {from: c-tau, to: "c-u1, c-u2, c-u3", style: conditioning, label: cross-attention at every step, source: "Sec. 3.3, Eq. 3"}
-  - {from: c-s1, to: "c-u1 -> c-s2 -> c-u2 -> ... -> c-s3 -> c-u3 -> c-s4", style: forward, source: "Sec. 3.2"}
-  - {from: c-s4, to: c-dec -> c-out, style: forward, source: "Sec. 3.2"}
+  - {from: c-tau, to: [c-u1, c-u2, c-u3], style: conditioning, label: cross-attention at every step, source: "Sec. 3.3, Eq. 3"}
+  - {from: c-s1, to: c-u1, style: forward, source: "Sec. 3.2"}
+  - {from: c-u1, to: c-s2, style: forward, source: "Sec. 3.2"}
+  - {from: c-s2, to: c-u2, style: forward, source: "Sec. 3.2"}
+  - {from: c-more, to: c-s3, style: forward, source: "Sec. 3.2"}
+  - {from: c-s3, to: c-u3, style: forward, source: "Sec. 3.2"}
+  - {from: c-u3, to: c-s4, style: forward, source: "Sec. 3.2"}
+  - {from: c-s4, to: c-dec, style: forward, source: "Sec. 3.2"}
+  - {from: c-dec, to: c-out, style: forward, source: "Sec. 3.2"}
 colors: {autoencoder: frozen blue, UNet and latent-space areas: proposed orange, condition path: aux purple, loss: loss}
 legend: none. Every line style is labelled where it occurs (condition, loss) and every region has its name.
 badges: none. The panel titles already say what is trained when.

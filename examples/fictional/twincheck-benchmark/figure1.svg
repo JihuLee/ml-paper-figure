@@ -17,21 +17,21 @@
 <text class="t-stage t-ours" x="26" y="37" text-anchor="start" fill="#9C4A18">(a) Build a TwinCheck pair</text>
 <text class="t-stage" x="396" y="37" text-anchor="start" fill="#1F2933">(b) Verify</text>
 <text class="t-stage" x="532" y="37" text-anchor="start" fill="#1F2933">(c) Evaluate</text>
-<path class="edge" d="M 72 148 L 72 232" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-<path class="edge" d="M 112 268 L 178 268" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-<path class="edge" d="M 228 179 L 228 150" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 228 205 L 228 232" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 284 106 L 312 106" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 276 268 L 312 268" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-<path class="edge" d="M 366 187 L 394 187" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path d="M 354 106 H 396" fill="none" stroke="#4B5768" stroke-width="1.6" data-lint="ignore"/>
-<path d="M 354 268 H 396" fill="none" stroke="#4B5768" stroke-width="1.6" data-lint="ignore"/>
-<path class="edge" d="M 412 288 L 412 314" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 488 187 L 502 187 Q 510 187 510 179 L 510 86 Q 510 78 518 78 L 528 78" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 558 104 L 558 132" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 558 174 L 558 202" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 614 104 L 614 132" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 614 174 L 614 202" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="report" data-to="table2" d="M 72 148 L 72 232" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" data-from="table2" data-to="chart2" d="M 112 268 L 178 268" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" data-from="q" data-to="report" d="M 228 179 L 228 150" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="q" data-to="chart2" d="M 228 205 L 228 232" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="report" data-to="ans1" d="M 284 106 L 312 106" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="chart2" data-to="ans2" d="M 276 268 L 312 268" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" data-from="card-a" data-to="annot" d="M 366 187 L 394 187" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path data-from="ans1" data-to="annot" d="M 354 106 H 396" fill="none" stroke="#4B5768" stroke-width="1.6" data-lint="ignore"/>
+<path data-from="ans2" data-to="annot" d="M 354 268 H 396" fill="none" stroke="#4B5768" stroke-width="1.6" data-lint="ignore"/>
+<path class="edge" data-from="annot" data-to="drop" d="M 412 288 L 412 314" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="annot" data-to="pairs" d="M 488 187 L 502 187 Q 510 187 510 179 L 510 86 Q 510 78 518 78 L 528 78" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="pairs" data-to="vlm" d="M 558 104 L 558 132" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="vlm" data-to="score" d="M 558 174 L 558 202" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="pairs" data-to="vlm" d="M 614 104 L 614 132" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="vlm" data-to="score" d="M 614 174 L 614 202" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
 <path id="report" d="M 28 50 H 280 Q 284 50 284 54 V 138 L 274 148 H 28 Q 24 148 24 144 V 54 Q 24 50 28 50 Z" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
 <path d="M 274 148 V 138 H 284" fill="none" stroke="#A3AEBD" stroke-width="1.2"/>
 <rect id="table1" x="32" y="72" width="80" height="68" rx="3" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2" />

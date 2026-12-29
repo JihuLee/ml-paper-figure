@@ -19,24 +19,24 @@
 <text class="t-stage" x="26" y="37" text-anchor="start" fill="#1F2933">(a) Standard MoE</text>
 <text class="t-stage t-ours" x="226" y="37" text-anchor="start" fill="#9C4A18">(b) Budgeted Expert Routing</text>
 <!-- edges -->
-<path class="edge" d="M 50 128 L 78 128" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 257 128 L 294 128" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 368 128 L 410 128" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 632 128 L 674 128" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-<path class="edge" d="M 784 128 L 819 128" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-<path class="edge" d="M 835 128 L 872 128" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 250 106 L 250 80 Q 250 72 258 72 L 698 72 Q 706 72 706 80 L 706 98" fill="none" stroke="#4B5768" stroke-width="1.2" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 730 156 L 730 182" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
-<path class="edge" d="M 881 150 L 881 182" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
-<path class="edge" d="M 50 268 L 78 268" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 257 268 L 294 268" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 368 268 L 410 268" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 632 268 L 674 268" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-<path class="edge" d="M 784 268 L 819 268" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-<path class="edge" d="M 835 268 L 872 268" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 250 290 L 250 316 Q 250 324 258 324 L 698 324 Q 706 324 706 316 L 706 298" fill="none" stroke="#4B5768" stroke-width="1.2" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 730 240 L 730 214" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
-<path class="edge" d="M 881 246 L 881 214" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<path class="edge" data-from="a-tok-e" data-to="a-exp-e" d="M 50 128 L 78 128" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="tok-e" data-to="router" d="M 257 128 L 294 128" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="router" data-to="sel-e" d="M 368 128 L 410 128" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="sel-e" data-to="exp-e" d="M 632 128 L 674 128" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" data-from="exp-e" data-to="sum-e" d="M 784 128 L 819 128" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" data-from="sum-e" data-to="out-e" d="M 835 128 L 872 128" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="tok-e" data-to="exp-e" d="M 250 106 L 250 80 Q 250 72 258 72 L 698 72 Q 706 72 706 80 L 706 98" fill="none" stroke="#4B5768" stroke-width="1.2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="exp-e" data-to="lbud" d="M 730 156 L 730 182" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<path class="edge" data-from="out-e" data-to="llm" d="M 881 150 L 881 182" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<path class="edge" data-from="a-tok-h" data-to="a-exp-h" d="M 50 268 L 78 268" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="tok-h" data-to="router" d="M 257 268 L 294 268" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="router" data-to="sel-h" d="M 368 268 L 410 268" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="sel-h" data-to="exp-h" d="M 632 268 L 674 268" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" data-from="exp-h" data-to="sum-h" d="M 784 268 L 819 268" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" data-from="sum-h" data-to="out-h" d="M 835 268 L 872 268" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="tok-h" data-to="exp-h" d="M 250 290 L 250 316 Q 250 324 258 324 L 698 324 Q 706 324 706 316 L 706 298" fill="none" stroke="#4B5768" stroke-width="1.2" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="exp-h" data-to="lbud" d="M 730 240 L 730 214" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<path class="edge" data-from="out-h" data-to="llm" d="M 881 246 L 881 214" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
 <!-- modules -->
 <g id="a-tok-e" class="vector">
 <rect x="36" y="106" width="14" height="44" rx="2" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>

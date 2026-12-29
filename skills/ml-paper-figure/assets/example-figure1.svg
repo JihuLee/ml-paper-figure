@@ -98,18 +98,18 @@
   <text class="t-stage" x="615" y="37">(c) Decoder &amp; Loss</text>
 
   <!-- ===== edges (under modules) ===== -->
-  <path id="e-img-enc" class="edge" d="M 68 140 L 92 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path id="e-enc-feat" class="edge" d="M 178 140 L 216 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path id="e-feat-head" class="edge" d="M 252 140 L 276 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path id="e-head-sample" class="edge" d="M 362 140 L 364 140 Q 372 140 372 132 L 372 108 Q 372 100 380 100 L 392 100" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path id="e-head-umap" class="edge" d="M 362 140 L 364 140 Q 372 140 372 148 L 372 172 Q 372 180 380 180 L 392 180" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path id="e-sample-gate" class="edge" d="M 494 100 L 508 100 Q 516 100 516 108 L 516 131" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path id="e-umap-gate" class="edge" d="M 494 180 L 508 180 Q 516 180 516 172 L 516 149" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path id="e-gate-out" class="edge" d="M 523 140 L 547 140" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path id="e-out-dec" class="edge" d="M 577 140 L 613 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path id="e-dec-yhat" class="edge" d="M 691 140 L 724 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path id="e-yhat-ltask" class="edge" d="M 746 200 L 746 218" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
-  <path id="e-head-lkl" class="edge" d="M 320 167 L 320 218" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+  <path id="e-img-enc" class="edge" data-from="img" data-to="enc" d="M 68 140 L 92 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path id="e-enc-feat" class="edge" data-from="enc" data-to="feat" d="M 178 140 L 216 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path id="e-feat-head" class="edge" data-from="feat" data-to="head" d="M 252 140 L 276 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path id="e-head-sample" class="edge" data-from="head" data-to="sample" d="M 362 140 L 364 140 Q 372 140 372 132 L 372 108 Q 372 100 380 100 L 392 100" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-head-umap" class="edge" data-from="head" data-to="umap" d="M 362 140 L 364 140 Q 372 140 372 148 L 372 172 Q 372 180 380 180 L 392 180" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-sample-gate" class="edge" data-from="sample" data-to="gate" d="M 494 100 L 508 100 Q 516 100 516 108 L 516 131" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-umap-gate" class="edge" data-from="umap" data-to="gate" d="M 494 180 L 508 180 Q 516 180 516 172 L 516 149" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-gate-out" class="edge" data-from="gate" data-to="gated" d="M 523 140 L 547 140" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-out-dec" class="edge" data-from="gated" data-to="dec" d="M 577 140 L 613 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path id="e-dec-yhat" class="edge" data-from="dec" data-to="yhat" d="M 691 140 L 724 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path id="e-yhat-ltask" class="edge" data-from="yhat" data-to="ltask" d="M 746 200 L 746 218" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+  <path id="e-head-lkl" class="edge" data-from="head" data-to="lkl" d="M 320 167 L 320 218" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
 
   <!-- ===== (a) frozen encoder ===== -->
   <use id="img" xlink:href="#thumb-patches" x="28" y="120"/>

@@ -28,6 +28,8 @@ The colours, outlines and corners here are those of the default style, `soft-pas
 |---|---|
 | `id="enc"` on modules, cards and important labels | issue messages name the element |
 | `class="edge"` + `fill="none"` on every connector | marks it for arrow checks; a missing `fill="none"` renders a black wedge (lint error `edge-filled`) |
+| `data-from="enc" data-to="dec"` on every connector | names the modules it joins (their `id`s, as in the blueprint); the lint compares it with the plan and checks that the arrow really starts and ends there |
+| `data-plan="ignore"` | arrows inside a mini picture, which the blueprint does not list |
 | `class="badge"` on badge `<use>` | excluded from alignment checks |
 | `class="legend"` on the legend group | legend line samples skip arrow-target checks |
 | `class="stack"` / `class="cuboid"` / `class="layers"` / `class="vector"` on composite shapes | excluded from alignment checks |
@@ -204,11 +206,11 @@ Worked examples (from the gallery):
 
 ```xml
 <!-- straight: source right edge x=76, target left edge x=140 → end at 138 -->
-<path class="edge" d="M 76 407 L 138 407" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="img" data-to="enc" d="M 76 407 L 138 407" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
 <!-- Z (H-V-H): (196,407) → target left edge (260,465), middle x = 228 -->
-<path class="edge" d="M 196 407 L 220 407 Q 228 407 228 415 L 228 457 Q 228 465 236 465 L 258 465" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+<path class="edge" data-from="head" data-to="map" d="M 196 407 L 220 407 Q 228 407 228 415 L 228 457 Q 228 465 236 465 L 258 465" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
 <!-- loss (dashed L): (316,465) → loss pill bottom (408,422) -->
-<path class="edge" d="M 316 465 L 400 465 Q 408 465 408 457 L 408 424" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<path class="edge" data-from="map" data-to="loss" d="M 316 465 L 400 465 Q 408 465 408 457 L 408 424" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
 ```
 
 Generate any of these with `svg_geom.py elbow x0,y0 x1,y1 --mode hvh --mid 228 --arrow --marker ah-proposed --stroke "#9C4A18"`
@@ -220,6 +222,7 @@ when the last run is too short for an arrowhead.
 - Ports are side midpoints: right `(x+w, y+h/2)`, left `(x, y+h/2)`, top `(x+w/2, y)`, bottom `(x+w/2, y+h)`. For two edges on one side use `h/3` and `2h/3`.
 - Fan-out from one port: separate paths that share the start point and split after a ≥ 8u common stub. The lint does not flag a shared start. Add a junction dot where a trunk splits: `<circle cx= cy= r="2.2" fill="<ink>"/>`, and start the second branch at the dot.
 - Arrows that end on a group of small items (patches, tokens, table cells) need a filled frame behind the items, outside any `data-lint="ignore"` group; otherwise the lint reports `arrow-tip-gap`.
+- In a fork or join, name each branch in full (`data-from="enc" data-to="a"`, `data-from="enc" data-to="b"`), even if it starts at the junction dot. A trunk drawn as its own path names all its targets: `data-to="a b"`.
 - Fan-in: separate paths into distinct ports, or merge onto an operator circle (§5.5).
 - Skip/residual connections arc over the spine: VHV upward with m = card.y + 48 or so, clear of titles.
 

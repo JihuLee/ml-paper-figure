@@ -21,20 +21,20 @@
   <text class="t-stage" x="26" y="37" text-anchor="start" fill="#4B5563">(a) Standard RAG</text>
   <text class="t-sub" x="26" y="58" text-anchor="start" fill="#6B7280">retrieves once, before generation</text>
   <text class="t-stage t-ours" x="26" y="137" text-anchor="start" fill="#9C4A18">(b) Retrieve When Unsure (ours)</text>
-  <path class="edge" d="M 340 46 L 406 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
-  <path class="edge" d="M 496 46 L 562 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
-  <path class="edge" d="M 610 46 L 676 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
-  <path class="edge" d="M 726 46 L 792 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
-  <path class="edge" d="M 72 253 L 98 253" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 148 253 L 176 253" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 334 219 L 796 219" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path class="edge" d="M 334 287 L 362 287" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path class="edge" d="M 436 287 L 462 287" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path class="edge" d="M 548 287 L 574 287" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 622 287 L 648 287" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 692 287 L 718 287" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 768 287 L 796 287" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 836 321 L 836 344 Q 836 352 828 352 L 132 352 Q 124 352 124 344 L 124 279" fill="none" stroke="#4B5768" stroke-width="1.2" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="a-q" data-to="a-ret" d="M 340 46 L 406 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
+  <path class="edge" data-from="a-ret" data-to="a-pas" d="M 496 46 L 562 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
+  <path class="edge" data-from="a-pas" data-to="a-lm" d="M 610 46 L 676 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
+  <path class="edge" data-from="a-lm" data-to="a-ans" d="M 726 46 L 792 46" fill="none" stroke="#8A95A3" stroke-width="1.6" marker-end="url(#ah-grey)"/>
+  <path class="edge" data-from="q" data-to="lm" d="M 72 253 L 98 253" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="lm" data-to="check" d="M 148 253 L 176 253" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="check" data-to="ans" d="M 334 219 L 796 219" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path class="edge" data-from="check" data-to="masked" d="M 334 287 L 362 287" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path class="edge" data-from="masked" data-to="ret" d="M 436 287 L 462 287" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path class="edge" data-from="ret" data-to="index" d="M 548 287 L 574 287" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="index" data-to="prompt" d="M 622 287 L 648 287" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="prompt" data-to="lm2" d="M 692 287 L 718 287" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="lm2" data-to="ans" d="M 768 287 L 796 287" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="ans" data-to="lm" d="M 836 321 L 836 344 Q 836 352 828 352 L 132 352 Q 124 352 124 344 L 124 279" fill="none" stroke="#4B5768" stroke-width="1.2" marker-end="url(#ah-data)"/>
   <rect id="a-q" x="300" y="24" width="40" height="44" rx="4" fill="#FFFFFF" stroke="#A3AEBD" stroke-width="1.2"/>
   <g data-lint="ignore">
     <rect x="307" y="32" width="26" height="4.5" rx="2" fill="#8E99A8"/>
