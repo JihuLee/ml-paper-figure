@@ -40,11 +40,11 @@
 <text class="t-sub" x="143" y="214" text-anchor="middle" fill="#222222">loss</text>
 <text class="t-sub" x="205.5" y="64" text-anchor="middle" fill="#1B559A">radius</text>
 <g data-lint="ignore"><path d="M197 75H214M197 71V79M214 71V79" fill="none" stroke="#1B559A" stroke-width="1.2"/></g>
-<path class="edge" d="M 440 136 L 473 136" fill="none" stroke="#222222" stroke-width="1.36" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 607 136 L 640 136" fill="none" stroke="#222222" stroke-width="1.36" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 410 224 L 402 224 Q 394 224 394 216 L 394 198" fill="none" stroke="#222222" stroke-width="1.36" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 505 224 L 513 224 Q 521 224 521 216 L 521 198" fill="none" stroke="#222222" stroke-width="1.36" marker-end="url(#ah-data)"/>
-<path class="edge" id="loop" d="M 708 196 L 708 248 Q 708 256 700 256 L 348 256 Q 340 256 340 248 L 340 198" fill="none" stroke="#222222" stroke-width="1.02" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="f1" data-to="f2" d="M 440 136 L 473 136" fill="none" stroke="#222222" stroke-width="1.36" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="f2" data-to="f3" d="M 607 136 L 640 136" fill="none" stroke="#222222" stroke-width="1.36" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="batch" data-to="f1" d="M 410 224 L 402 224 Q 394 224 394 216 L 394 198" fill="none" stroke="#222222" stroke-width="1.36" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="batch" data-to="f2" d="M 505 224 L 513 224 Q 521 224 521 216 L 521 198" fill="none" stroke="#222222" stroke-width="1.36" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="f3" data-to="f1" id="loop" d="M 708 196 L 708 248 Q 708 256 700 256 L 348 256 Q 340 256 340 248 L 340 198" fill="none" stroke="#222222" stroke-width="1.02" marker-end="url(#ah-data)"/>
 <text class="t-sub" x="596" y="250" text-anchor="middle" fill="#3A3A3A">new weights, until converged</text>
 <rect id="batch" x="410" y="212" width="95" height="24" rx="1.75" fill="#F3F3F3" stroke="#777777" stroke-width="1.02"/>
 <text class="t-sub" x="457.5" y="228.55" text-anchor="middle" fill="#222222">mini-batch</text>

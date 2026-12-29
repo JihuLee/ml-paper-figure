@@ -4,7 +4,7 @@
 figure: figure1
 target: icml                  # figure*, 6.75 in = 486 pt; viewBox 970 x 416 (2u = 1pt)
 flow: left-to-right across cards (problem -> method -> effect); card (b) is a server/client cycle (down left, up right)
-source: method.md (one paragraph; sentences numbered S1..S10 in order: S1 clients hold data ... S10 raw data never sent)
+source: "method.md (one paragraph; sentences numbered S1..S10 in order: S1 clients hold data ... S10 raw data never sent)"
 questions:
   - {q: "What goes in and what comes out?", a: "In: private data on K clients and the current global model (with control vectors). Out: an updated global model after each round; raw data stay on the clients.", source: "S1, S2, S8, S10", shown_by: "Private Data with lock, Global Model, up/down arrows"}
   - {q: "Which part is new, and how does it differ from the usual way?", a: "The control vectors (one at the server, one per client) and the correction they give in every local step. Plain averaging lets each client follow its own gradient and averages only the models.", source: "S3-S6", shown_by: "orange Correction frame and orange arrows; legend; (a) vs (c)"}

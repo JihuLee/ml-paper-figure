@@ -35,7 +35,7 @@ stages:
     modules:
       - {id: img2, kind: 4x4 patch picture (nothing removed), box: [26,229,68,68], source: "Fig. 1 caption: uncorrupted images, full sets of patches"}
       - {id: enc2, kind: layer stack, role: proposed, box: [298,229,90,68], label: "Encoder", source: "Fig. 1 caption"}
-      - {id: tasks, kind: three thumbnails (classification, detection, segmentation), label: "recognition tasks", source: "Fig. 1 caption; Sec. 1; Sec. 4"}
+      - {id: [task0, task1, task2], kind: three thumbnails (classification, detection, segmentation), label: "recognition tasks", source: "Fig. 1 caption; Sec. 1; Sec. 4"}
       - {id: dec2, kind: ghost, label: "Decoder", note: discarded, source: "Fig. 1 caption"}
 edges:
   - {from: img, to: masked, style: forward, source: "Sec. 3 Masking"}
@@ -48,9 +48,9 @@ edges:
   - {from: dec, to: pred, style: forward, source: "Sec. 3 Reconstruction target"}
   - {from: pred, to: loss, style: loss, source: "Sec. 3 Reconstruction target"}
   - {from: target, to: loss, style: loss, source: "Sec. 3 Reconstruction target"}
-  - {from: enc, to: enc2, style: weights carried over, label: kept, source: "Fig. 1 caption"}
+  - {from: enc, to: enc2, style: forward, label: kept, note: weights carried over, source: "Fig. 1 caption"}
   - {from: img2, to: enc2, style: forward, label: "all patches", source: "Fig. 1 caption"}
-  - {from: enc2, to: tasks, style: forward, source: "Fig. 1 caption"}
+  - {from: enc2, to: task0, style: forward, source: "Fig. 1 caption"}
 colors: {visible patches and encoder: proposed, decoder: train, mask tokens: aux, loss: loss}
 legend: none (every encoding is labelled where it appears)
 math: none; the drawing needs no symbols, so no $...$ label waits for TeX

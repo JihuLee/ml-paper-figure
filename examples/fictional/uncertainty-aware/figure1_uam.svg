@@ -77,17 +77,17 @@
   <text class="t-stage" x="612" y="37">(c) Decoder &amp; Loss</text>
 
   <!-- ===== edges (under modules) ===== -->
-  <path id="e-img-enc" class="edge" d="M 68 140 L 94 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path id="e-enc-feat" class="edge" d="M 184 140 L 234 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path id="e-feat-head" class="edge" d="M 270 140 L 296 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path id="e-head-sample" class="edge" d="M 382 140 Q 390 140 390 132 L 390 108 Q 390 100 398 100 L 410 100" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path id="e-head-umap" class="edge" d="M 382 140 Q 390 140 390 148 L 390 172 Q 390 180 398 180 L 410 180" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path id="e-sample-gate" class="edge" d="M 516 100 L 532 100 Q 540 100 540 108 L 540 131" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path id="e-umap-gate" class="edge" d="M 516 180 L 532 180 Q 540 180 540 172 L 540 149" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path id="e-gate-dec" class="edge" d="M 547 140 L 610 140" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path id="e-dec-yhat" class="edge" d="M 688 140 L 714 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path id="e-yhat-ltask" class="edge" d="M 736 160 L 736 212" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
-  <path id="e-head-lkl" class="edge" d="M 340 166 L 340 218 Q 340 226 348 226 L 612 226" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+  <path id="e-img-enc" class="edge" data-from="img" data-to="enc" d="M 68 140 L 94 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path id="e-enc-feat" class="edge" data-from="enc" data-to="feat" d="M 184 140 L 234 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path id="e-feat-head" class="edge" data-from="feat" data-to="head" d="M 270 140 L 296 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path id="e-head-sample" class="edge" data-from="head" data-to="sample" d="M 382 140 Q 390 140 390 132 L 390 108 Q 390 100 398 100 L 410 100" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-head-umap" class="edge" data-from="head" data-to="umap" d="M 382 140 Q 390 140 390 148 L 390 172 Q 390 180 398 180 L 410 180" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-sample-gate" class="edge" data-from="sample" data-to="gate" d="M 516 100 L 532 100 Q 540 100 540 108 L 540 131" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-umap-gate" class="edge" data-from="umap" data-to="gate" d="M 516 180 L 532 180 Q 540 180 540 172 L 540 149" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-gate-dec" class="edge" data-from="gate" data-to="dec" d="M 547 140 L 610 140" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path id="e-dec-yhat" class="edge" data-from="dec" data-to="yhat" d="M 688 140 L 714 140" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path id="e-yhat-ltask" class="edge" data-from="yhat" data-to="ltask" d="M 736 160 L 736 212" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+  <path id="e-head-lkl" class="edge" data-from="head" data-to="lkl" d="M 340 166 L 340 218 Q 340 226 348 226 L 612 226" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
 
   <!-- ===== (a) frozen encoder ===== -->
   <use id="img" xlink:href="#thumb-patches" x="28" y="120"/>

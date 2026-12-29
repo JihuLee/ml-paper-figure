@@ -139,7 +139,7 @@ LaTeX, the skill typesets the symbols in the figure ([example](skills/ml-paper-f
    badges, trapezoids, stacks and mini visualizations. `svg_geom.py` computes the exact paths. Math is written as
    LaTeX between `$…$` (`weights $w_{ij}$`) and typeset by LaTeX in the paper's math font and macros.
 3. **Render & critique.** `render_svg.py` lints the geometry (overflowing text, arrows through boxes, floating
-   arrowheads, near-misalignment, font size in printed pt, text contrast, arrow colors, math script sizes) and writes a debug overlay and a
+   arrowheads, near-misalignment, font size in printed pt, text contrast, arrow colors, math script sizes, arrows that are missing or reversed compared with the plan) and writes a debug overlay and a
    printed-size preview for the agent to inspect. At most three rounds.
    Then two independent readers check the content: a *source check* compares arrows, operators and symbols with the
    paper or code, and a *cold read* answers the planned questions from the printed-size image and the caption alone.
@@ -161,6 +161,7 @@ skills/ml-paper-figure/
 │   ├── render_svg.py            # lint, render (PNG/PDF), review images, PDF checks
 │   ├── tex_math.py              # $…$ math: paper preamble/macros, latex -> dvisvgm, pdflatex snippets for the PDF
 │   ├── caption_check.py         # symbols and panels drawn in the figure but missing from the caption
+│   ├── blueprint_check.py       # arrows and modules planned in the blueprint but missing or reversed in the drawing
 │   ├── style.py                 # style presets: list, show, restyle a finished figure
 │   └── svg_geom.py              # exact coordinates for paths, shapes, grids, labels
 └── assets/                      # primitives gallery, complete example figure, styles/ (one JSON file per preset)
@@ -195,6 +196,7 @@ python3 scripts/render_svg.py fig.svg --target cvpr-col --paper ../paper/main.te
 python3 scripts/render_svg.py fig.svg --export --font-dir ~/fonts/ttf               # keep real fonts: TrueType copies of .otf fonts
 python3 scripts/tex_math.py --paper ../paper/main.tex --show       # the math preamble and macros taken from the paper
 python3 scripts/caption_check.py fig.svg fig.caption.tex            # symbols and panels the caption never mentions
+python3 scripts/blueprint_check.py fig.svg fig.blueprint.md         # arrows and modules planned but not drawn, or reversed
 python3 scripts/style.py apply fig.svg --style textbook -o fig-textbook.svg         # the same figure in another style
 python3 scripts/svg_geom.py elbow 382,140 412,100 --mode hvh --mid 390 --arrow --marker ah-proposed
 ```

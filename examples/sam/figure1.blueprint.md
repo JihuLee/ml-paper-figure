@@ -31,7 +31,7 @@ edges:
   - {from: f2.right, to: f3.left, style: forward, role: data, source: "Algorithm 1"}
   - {from: batch.left, to: f1.bottom, style: forward, role: data, source: "Algorithm 1: gradient of the batch loss at w"}
   - {from: batch.right, to: f2.bottom, style: forward, role: data, source: "Algorithm 1: gradient of the same batch loss at the perturbed weights"}
-  - {from: f3.bottom, to: f1.bottom, style: control loop, label: "new weights, until converged", source: "Algorithm 1, while loop"}
+  - {from: f3.bottom, to: f1.bottom, style: loop, label: "new weights, until converged", source: "Algorithm 1, while loop"}
 colors: {card-b: proposed, SAM loss curve: proposed, everything else: grey}
 legend: none; lines are labelled directly
 math_words:                   # no LaTeX here; swap in when it is available

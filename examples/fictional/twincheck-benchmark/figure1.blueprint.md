@@ -20,7 +20,7 @@ stages:
       - {id: q, kind: prompt chip, role: data, box: [137, 179, 182, 26], label: "Which month is warmest?", source: "Construction (2); wording assumed"}
       - {id: table2, kind: data table, role: proposed, box: [32, 234, 80, 68], source: "Construction (3)"}
       - {id: chart2, kind: bar chart, role: proposed, box: [180, 234, 96, 68], label: "Edited chart", source: "Construction (3)"}
-      - {id: ans1/ans2, kind: answer chips, box: [314, 93, 40, 26], label: "Jul / Oct", source: "Construction (2), (3); values assumed"}
+      - {id: [ans1, ans2], kind: answer chips, box: [314, 93, 40, 26], label: "Jul / Oct", source: "Construction (2), (3); values assumed"}
   - id: b
     title: "(b) Verify"
     box: [382, 12, 120, 340]
@@ -42,7 +42,7 @@ edges:
   - {from: report.right, to: ans1.left, role: data, source: "Construction (2)"}
   - {from: chart2.right, to: ans2.left, role: proposed, source: "Construction (3)"}
   - {from: card-a.right, to: annot.left, note: "the pair goes to the annotators", role: data, source: "Construction (4)"}
-  - {between: "ans1/ans2 and the annotators' answers", kind: "'=' comparison, no arrowhead: annotators are not shown a or a'", source: "Construction (4)"}
+  - {from: [ans1, ans2], to: annot, style: compare, note: "'=' comparison, no arrowhead: annotators are not shown a or a'", source: "Construction (4)"}
   - {from: annot.bottom, to: drop.top, label: mismatch, role: data, source: "Construction (4)"}
   - {from: annot.right, to: pairs.left, role: data, source: "Construction (4)"}
   - {from: pairs.bottom, to: vlm.top, count: 2, source: "Evaluation, separately"}

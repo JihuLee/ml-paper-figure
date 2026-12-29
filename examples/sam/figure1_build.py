@@ -136,10 +136,10 @@ heads = ["Climb to edge", "Descent there", "Step from start"]
 # edges
 A1 = f'fill="none" stroke="{DATA}" stroke-width="1.36" marker-end="url(#ah-data)"'
 for i in (0, 1):
-    o.append(f'<path class="edge" d="M {FX[i]+FW} 136 L {FX[i+1]-2} 136" {A1}/>')
-o.append(f'<path class="edge" d="M 410 224 L 402 224 Q 394 224 394 216 L 394 198" {A1}/>')
-o.append(f'<path class="edge" d="M 505 224 L 513 224 Q 521 224 521 216 L 521 198" {A1}/>')
-o.append(f'<path class="edge" id="loop" d="M 708 196 L 708 248 Q 708 256 700 256 L 348 256 Q 340 256 340 248 L 340 198" {A1}/>')
+    o.append(f'<path class="edge" data-from="f{i+1}" data-to="f{i+2}" d="M {FX[i]+FW} 136 L {FX[i+1]-2} 136" {A1}/>')
+o.append(f'<path class="edge" data-from="batch" data-to="f1" d="M 410 224 L 402 224 Q 394 224 394 216 L 394 198" {A1}/>')
+o.append(f'<path class="edge" data-from="batch" data-to="f2" d="M 505 224 L 513 224 Q 521 224 521 216 L 521 198" {A1}/>')
+o.append(f'<path class="edge" data-from="f3" data-to="f1" id="loop" d="M 708 196 L 708 248 Q 708 256 700 256 L 348 256 Q 340 256 340 248 L 340 198" {A1}/>')
 text(596, 250, "new weights, until converged")
 o.append(f'<rect id="batch" x="410" y="212" width="95" height="24" rx="1.75" fill="{DATA_F}" stroke="{DATA_S}" stroke-width="1.02"/>')
 text(457.5, 228.55, "mini-batch", fill=DATA)

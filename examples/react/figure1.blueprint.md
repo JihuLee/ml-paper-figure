@@ -24,17 +24,21 @@ stages:
       - {id: question, kind: chat bubble, role: data, box: [186, 76, 100, 64], source: "App. C.1, Milhouse exemplar"}
       - {id: examples, kind: card stack, role: data, box: [191, 174, 90, 40], label: "Few-shot|examples", source: "Sec. 2 par. 3; Sec. 3.2"}
       - {id: llm, kind: lane + layer stack, role: frozen, badge: frozen, box: [314, 48, 462, 196], label: "Frozen LLM", source: "Sec. 2 par. 3"}
-      - {id: t1..t3, kind: bubble, role: proposed, box: [324|483|642, 76, 124, 64], source: "Sec. 2 par. 2; App. C.1"}
-      - {id: a1..a3, kind: chip, role: data, box: [324|483|642, 168, 124, 64], source: "Sec. 3.1; App. C.1"}
+      - {id: [t1, t2, t3], kind: bubble, role: proposed, box: [324|483|642, 76, 124, 64], source: "Sec. 2 par. 2; App. C.1"}
+      - {id: [a1, a2, a3], kind: chip, role: data, box: [324|483|642, 168, 124, 64], source: "Sec. 3.1; App. C.1"}
       - {id: env, kind: lane + search icon, role: aux, box: [186, 256, 446, 88], label: "Environment|Wikipedia API", source: "Sec. 3.1"}
-      - {id: o1..o2, kind: page, role: data, box: [324|483, 268, 124, 64], source: "App. C.1"}
+      - {id: [o1, o2], kind: page, role: data, box: [324|483, 268, 124, 64], source: "App. C.1"}
       - {id: answer, kind: bubble, role: data, box: [642, 268, 124, 64], source: "Sec. 3.1 finish[answer]"}
 edges:
   - {from: question.right, to: llm.left, style: forward, source: "Sec. 3.1 Domains"}
   - {from: examples.right, to: llm.left, style: forward, source: "Sec. 2 par. 3"}
-  - {from: tN.bottom, to: aN.top, style: forward, source: "Sec. 1 reason to act"}
-  - {from: aN.bottom, to: oN.top, style: forward, source: "Sec. 2 par. 1; Sec. 3.1"}
-  - {from: oN.right, to: tN+1.left, style: forward, source: "Sec. 1 act to reason; Sec. 3.2 thought-action-observation steps"}
+  - {from: t1.bottom, to: a1.top, style: forward, source: "Sec. 1 reason to act"}
+  - {from: t2.bottom, to: a2.top, style: forward, source: "Sec. 1 reason to act"}
+  - {from: t3.bottom, to: a3.top, style: forward, source: "Sec. 1 reason to act"}
+  - {from: a1.bottom, to: o1.top, style: forward, source: "Sec. 2 par. 1; Sec. 3.1"}
+  - {from: a2.bottom, to: o2.top, style: forward, source: "Sec. 2 par. 1; Sec. 3.1"}
+  - {from: o1.right, to: t2.left, style: forward, source: "Sec. 1 act to reason"}
+  - {from: o2.right, to: t3.left, style: forward, source: "Sec. 1 act to reason; Sec. 3.2 thought-action-observation steps"}
   - {from: a3.bottom, to: answer.top, style: forward, source: "Sec. 3.1 finish"}
 colors: {thoughts: proposed, llm: frozen, environment: aux, everything else: data}
 legend: [dashed cell = left out]

@@ -41,14 +41,14 @@ edges:
   - {from: a-lm, to: a-ans, style: forward, source: "sentence 1"}
   - {from: q.right, to: lm.left, style: forward, source: "sentence 3"}
   - {from: lm.right, to: check.left, style: forward, source: "sentence 4"}
-  - {from: check.right@y1, to: ans.left@y1, style: forward, label: "accept the draft", source: "sentence 5"}
-  - {from: check.right@y2, to: masked.left, style: forward, source: "sentence 6"}
+  - {from: check.right, to: ans.left, style: forward, label: "accept the draft", source: "sentence 5"}
+  - {from: check.right, to: masked.left, style: forward, source: "sentence 6"}
   - {from: masked, to: ret, style: forward, label: "query (under masked)", source: "sentence 6"}
   - {from: ret, to: index, style: forward, source: "sentence 6"}
   - {from: index, to: prompt, style: forward, source: "sentence 6"}
   - {from: prompt, to: lm2, style: forward, source: "sentence 7"}
-  - {from: lm2.right, to: ans.left@y2, style: forward, source: "sentence 7: no second check"}
-  - {from: ans.bottom, to: lm.bottom, style: forward, label: "next sentence, until end of sequence", source: "sentences 3, 8"}
+  - {from: lm2.right, to: ans.left, style: forward, source: "sentence 7: no second check"}
+  - {from: ans.bottom, to: lm.bottom, style: loop, label: "next sentence, until end of sequence", source: "sentences 3, 8"}
 colors: {check: proposed, masked: proposed, lm: frozen, ret: frozen, index: aux, a-*: data (grey)}
 legend: []                    # only one line style; colours explained by labels and caption
 notes: |

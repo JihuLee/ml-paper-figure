@@ -23,21 +23,21 @@
   <text class="t-stage" x="22" y="35" text-anchor="start" fill="#1F2933">(a) Filter PRs</text>
   <text class="t-stage" x="182" y="35" text-anchor="start" fill="#9C4A18">(b) Inside One Task Instance</text>
   <text class="t-stage" x="518" y="35" text-anchor="start" fill="#1F2933">(c) Score a Model Patch</text>
-  <path class="edge" d="M 124 93 L 124 107" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path class="edge" d="M 124 147 L 124 161" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path class="edge" d="M 124 177 L 124 191" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path class="edge" d="M 124 231 L 124 245" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path class="edge" d="M 130 254 L 166 254" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
-  <path class="edge" d="M 480 74 L 524 74" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 642 74 L 642 96" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="pr-me-1" data-to="gate-1" d="M 124 93 L 124 107" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path class="edge" data-from="gate-1" data-to="pr-me-2" d="M 124 147 L 124 161" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path class="edge" data-from="pr-me-2" data-to="gate-2" d="M 124 177 L 124 191" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path class="edge" data-from="gate-2" data-to="pr-me-3" d="M 124 231 L 124 245" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path class="edge" data-from="pr-me-3" data-to="card-b" d="M 130 254 L 166 254" fill="none" stroke="#9C4A18" stroke-width="2" marker-end="url(#ah-proposed)"/>
+  <path class="edge" data-from="input" data-to="lm" d="M 480 74 L 524 74" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="lm" data-to="patch-a" d="M 642 74 L 642 96" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
   <circle data-lint="ignore" cx="642" cy="74" r="2.4" fill="#4B5768"/>
-  <path class="edge" d="M 582 74 L 720 74 Q 728 74 728 82 L 728 96" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 642 140 L 642 178" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 728 140 L 728 178" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 294 153 L 451 153 Q 459 153 459 161 L 459 178" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 294 234 L 320 234" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 480 215.5 L 516 215.5" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-  <path class="edge" d="M 480 252.5 L 516 252.5" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="lm" data-to="patch-b" d="M 582 74 L 720 74 Q 728 74 728 82 L 728 96" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="patch-a" data-to="tab-c" d="M 642 140 L 642 178" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="patch-b" data-to="tab-c" d="M 728 140 L 728 178" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="code" data-to="tab-b" d="M 294 153 L 451 153 Q 459 153 459 161 L 459 178" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="tests" data-to="tab-b" d="M 294 234 L 320 234" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="tab-b" data-to="tab-c" d="M 480 215.5 L 516 215.5" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+  <path class="edge" data-from="tab-b" data-to="tab-c" d="M 480 252.5 L 516 252.5" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
   <text class="t-mod" x="84" y="57" text-anchor="middle" fill="#1F2933">≈90,000 PRs</text>
   <text class="t-sub" x="84" y="72.5" text-anchor="middle" fill="#4B5563">12 repositories</text>
   <g id="prs" data-lint="ignore">

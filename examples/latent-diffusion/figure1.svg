@@ -27,10 +27,10 @@
 <text class="t-stage" x="26" y="184" text-anchor="start" fill="#1F2933">(c) Sample</text>
 <text class="t-name" x="373" y="183" text-anchor="middle" fill="#9C4A18">Latent space: remove predicted noise, many steps</text>
 <text class="t-name" x="697" y="183" text-anchor="middle" fill="#1F2933">Pixel space: decode once</text>
-<path class="edge" d="M 74 90 L 92 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 134 90 L 154 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 188 90 L 208 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 250 90 L 268 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="a-img" data-to="a-enc" d="M 74 90 L 92 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="a-enc" data-to="a-z" d="M 134 90 L 154 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="a-z" data-to="a-dec" d="M 188 90 L 208 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="a-dec" data-to="a-rec" d="M 250 90 L 268 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
 <g id="a-img"><g data-lint="ignore" transform="translate(26 66) scale(1.0000)" clip-path="url(#clip48)">
 <rect x="0" y="0" width="48" height="48" fill="#CFE3F5"/>
 <circle cx="36" cy="11" r="5" fill="#F4C25B"/>
@@ -133,16 +133,16 @@
 <text class="t-sub" x="172" y="138" text-anchor="middle" fill="#6B7280">h×w×c</text>
 <text class="t-sub" x="294" y="127" text-anchor="middle" fill="#4B5563">decoded</text>
 <text class="t-sub" x="294" y="142" text-anchor="middle" fill="#4B5563">image</text>
-<path class="edge" d="M 386 113 L 402 113" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 430 113 L 452 113" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 486 113 L 502 113 Q 508 113 508 107 L 508 99" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 486 67 L 502 67 Q 508 67 508 73 L 508 81" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 515 90 L 532 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 570 90 L 590 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 640 90 L 660 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 486 47 L 744 47 Q 750 47 750 53 L 750 75" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
-<path class="edge" d="M 698 90 L 724 90" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
-<path class="edge" d="M 616 129 L 616 101" fill="none" stroke="#6A5A9B" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-aux)"/>
+<path class="edge" data-from="b-img" data-to="b-enc" d="M 386 113 L 402 113" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="b-enc" data-to="b-z" d="M 430 113 L 452 113" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="b-z" data-to="b-add" d="M 486 113 L 502 113 Q 508 113 508 107 L 508 99" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="b-eps" data-to="b-add" d="M 486 67 L 502 67 Q 508 67 508 73 L 508 81" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="b-add" data-to="b-zt" d="M 515 90 L 532 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="b-zt" data-to="b-unet" d="M 570 90 L 590 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="b-unet" data-to="b-pred" d="M 640 90 L 660 90" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="b-eps" data-to="b-loss" d="M 486 47 L 744 47 Q 750 47 750 53 L 750 75" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<path class="edge" data-from="b-pred" data-to="b-loss" d="M 698 90 L 724 90" fill="none" stroke="#A84B61" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-loss)"/>
+<path class="edge" data-from="b-cond" data-to="b-unet" d="M 616 129 L 616 101" fill="none" stroke="#6A5A9B" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-aux)"/>
 <g id="b-img"><g data-lint="ignore" transform="translate(356 98) scale(0.6250)" clip-path="url(#clip48)">
 <rect x="0" y="0" width="48" height="48" fill="#CFE3F5"/>
 <circle cx="36" cy="11" r="5" fill="#F4C25B"/>
@@ -437,22 +437,22 @@
 <text class="t-sub" x="490" y="60" text-anchor="start" fill="#4B5563">noise</text>
 <text class="t-sub" x="552" y="123" text-anchor="middle" fill="#4B5563">noisy latent</text>
 <text class="t-name" x="616" y="64" text-anchor="middle" fill="#1F2933">UNet</text>
-<text class="t-sub" x="616" y="142" text-anchor="middle" fill="#6A5A9B">condition</text>
+<text id="b-cond" class="t-sub" x="616" y="142" text-anchor="middle" fill="#6A5A9B">condition</text>
 <text class="t-sub" x="680" y="123" text-anchor="middle" fill="#4B5563">predicted</text>
 <text class="t-sub" x="680" y="138" text-anchor="middle" fill="#4B5563">noise</text>
-<path class="edge" d="M 192 228 L 210 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 260 228 L 278 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 320 228 L 338 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 408 228 L 424 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 466 228 L 484 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 534 228 L 552 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 594 228 L 630 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<path class="edge" d="M 678 228 L 700 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
-<g data-lint="ignore"><circle cx="393.5" cy="228" r="1.6" fill="#4B5768"/><circle cx="399" cy="228" r="1.6" fill="#4B5768"/><circle cx="404.5" cy="228" r="1.6" fill="#4B5768"/></g>
-<path class="edge" d="M 76 233 L 76 261" fill="none" stroke="#6A5A9B" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-aux)"/>
-<path class="edge" d="M 126 283 L 502 283 Q 510 283 510 275 L 510 239" fill="none" stroke="#6A5A9B" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-aux)"/>
-<path class="edge" d="M 236 283 L 236 239" fill="none" stroke="#6A5A9B" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-aux)"/>
-<path class="edge" d="M 364 283 L 364 239" fill="none" stroke="#6A5A9B" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-aux)"/>
+<path class="edge" data-from="c-s1" data-to="c-u1" d="M 192 228 L 210 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="c-u1" data-to="c-s2" d="M 260 228 L 278 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="c-s2" data-to="c-u2" d="M 320 228 L 338 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="c-more" data-to="c-s3" d="M 408 228 L 424 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="c-s3" data-to="c-u3" d="M 466 228 L 484 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="c-u3" data-to="c-s4" d="M 534 228 L 552 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="c-s4" data-to="c-dec" d="M 594 228 L 630 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<path class="edge" data-from="c-dec" data-to="c-out" d="M 678 228 L 700 228" fill="none" stroke="#4B5768" stroke-width="1.6" marker-end="url(#ah-data)"/>
+<g id="c-more" data-lint="ignore"><circle cx="393.5" cy="228" r="1.6" fill="#4B5768"/><circle cx="399" cy="228" r="1.6" fill="#4B5768"/><circle cx="404.5" cy="228" r="1.6" fill="#4B5768"/></g>
+<path class="edge" data-from="c-y" data-to="c-tau" d="M 76 233 L 76 261" fill="none" stroke="#6A5A9B" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-aux)"/>
+<path class="edge" data-from="c-tau" data-to="c-u3" d="M 126 283 L 502 283 Q 510 283 510 275 L 510 239" fill="none" stroke="#6A5A9B" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-aux)"/>
+<path class="edge" data-from="c-tau" data-to="c-u1" d="M 236 283 L 236 239" fill="none" stroke="#6A5A9B" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-aux)"/>
+<path class="edge" data-from="c-tau" data-to="c-u2" d="M 364 283 L 364 239" fill="none" stroke="#6A5A9B" stroke-width="1.4" stroke-dasharray="5 3.5" marker-end="url(#ah-aux)"/>
 <circle cx="236" cy="283" r="2.4" fill="#6A5A9B"/>
 <circle cx="364" cy="283" r="2.4" fill="#6A5A9B"/>
 <g id="c-s1"><rect x="152" y="208" width="40" height="40" rx="3" fill="#FFFFFF" stroke="#C8641F" stroke-width="1.3"/><g data-lint="ignore">
