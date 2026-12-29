@@ -1,7 +1,7 @@
 ---
 name: ml-paper-figure
 license: MIT
-description: 'Design publication-ready Figure 1 diagrams for ML/AI papers (NeurIPS, ICML, ICLR, CVPR, ECCV, ACL, AAAI): framework overviews, model-architecture schematics, method/pipeline and teaser figures. Produces one self-contained SVG plus a vector PDF for LaTeX \includegraphics and a high-res PNG, using a render-and-critique loop with an offline lint script. Use this skill whenever the user wants to draw, redesign or polish an overview/architecture/pipeline/method figure for a paper, poster or rebuttal, or hands over a Methods section, LaTeX/Markdown text or PyTorch model code and wants it turned into a diagram — even if they only say "make Figure 1", "draw my model" or "visualize this architecture", in any language. Not for plots of experimental results (bar/line charts, tables) or cloud-infrastructure diagrams.'
+description: 'Design publication-ready Figure 1 diagrams for ML/AI papers (NeurIPS, ICML, ICLR, CVPR, ECCV, ACL, AAAI): framework overviews, model-architecture schematics, method/pipeline and teaser figures. Produces one self-contained SVG plus a vector PDF for LaTeX \includegraphics and a high-res PNG, using a render-and-critique loop with an offline lint script. Use this skill whenever the user wants to draw, redesign or polish an overview/architecture/pipeline/method figure for a paper or rebuttal, or hands over a Methods section, LaTeX/Markdown text or PyTorch model code and wants it turned into a diagram — even if they only say "make Figure 1", "draw my model" or "visualize this architecture", in any language. Not for plots of experimental results (bar/line charts, tables) or cloud-infrastructure diagrams.'
 ---
 
 # ML Paper Figure 1
@@ -17,7 +17,8 @@ python3 "$SKILL_DIR/scripts/render_svg.py" --list-backends
 ```
 
 The script picks Chromium (Playwright), rsvg-convert, inkscape, cairosvg or resvg, whichever is installed. Exact geometry
-lint needs Chromium. Without it the checks are approximate, so lean harder on the visual review.
+lint needs Chromium. The last line of every run is the verdict: `PASS` (every check ran, no errors), `PARTIAL` (no errors, but
+the checks under `SKIPPED` did not run) or `FAIL`. `PARTIAL` is not a pass: check each skipped item by eye, and name them in the report.
 
 ## Reference files (read when the phase says so)
 
@@ -159,13 +160,13 @@ This produces `<name>.pdf` (vector, page size equals the printed width, so its t
     \caption{<text of <name>.caption.tex>}\label{fig:overview}
   \end{figure*}
   ```
-- a short report: the target and smallest printed font size (and the math base/script sizes, if any), critique rounds run and what changed, what the cold read and the source check found (and who did them), and any accepted warnings.
+- a short report: the target and smallest printed font size (and the math base/script sizes, if any), critique rounds run and what changed, what the cold read and the source check found (and who did them), any accepted warnings, and any checks the script skipped (`PARTIAL`).
 
 ## Quality bar (what "done" means)
 
 - A reader who has not seen the paper can say from the figure and its caption what goes in and out, what is new, and what the new part does.
 - Readable at the printed width: text ≥ 6pt, at most 4 font sizes, line weights ≥ 0.5pt.
-- Zero lint errors. No text overflow, overlaps, out-of-canvas elements, broken refs or emoji.
+- Zero lint errors, and no skipped check left unmentioned. No text overflow, overlaps, out-of-canvas elements, broken refs or emoji.
 - Every arrow starts and ends on a border, never runs through a module or label, and follows rounded orthogonal routes.
 - One style preset throughout, chosen before drawing.
 - One clear focal point (the contribution), consistent role colours, and a legend only for non-obvious encodings.
